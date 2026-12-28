@@ -52,7 +52,11 @@ class IosUpdateFragment : DashboardFragment() {
         }
         value("ios_update_android", Build.VERSION.RELEASE_OR_CODENAME)
         value("ios_update_patch", DeviceInfoUtils.getSecurityPatch())
-        value("ios_update_base", SystemProperties.get("ro.lineage.build.version"))
+        val baseVersion =
+            SystemProperties.get("ro.henshin.build.version").ifBlank {
+                SystemProperties.get("ro.lineage.build.version")
+            }
+        value("ios_update_base", baseVersion)
         value("ios_update_built", DateFormat.getMediumDateFormat(context).format(Date(Build.TIME)))
         // Installing a file still needs the updater of LineageOS.
         findPreference<Preference>("ios_update_file")?.apply {
