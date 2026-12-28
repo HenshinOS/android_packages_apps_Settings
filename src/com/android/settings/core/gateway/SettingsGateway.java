@@ -104,6 +104,7 @@ import com.android.settings.deviceinfo.PublicVolumeSettings;
 import com.android.settings.deviceinfo.StorageDashboardFragment;
 import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;
 import com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment;
+import com.android.settings.henshin.HenshinBatteryHealthFragment;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
 import com.android.settings.deviceinfo.legal.ModuleLicensesDashboard;
 import com.android.settings.display.AutoBrightnessSettings;
@@ -416,6 +417,7 @@ public class SettingsGateway {
             FirstDayOfWeekItemFragment.class.getName(),
             MeasurementSystemItemFragment.class.getName(),
             NumberingSystemLocaleListFragment.class.getName(),
+            HenshinBatteryHealthFragment.class.getName(),
             BatteryInfoFragment.class.getName(),
             UserAspectRatioDetails.class.getName(),
             ScreenTimeoutSettings.class.getName(),

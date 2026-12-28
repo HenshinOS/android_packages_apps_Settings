@@ -576,4 +576,28 @@
     <string name="henshin_aurora_app_meta_screen"><xliff:g id="screen" example="1h 20m">%1$s</xliff:g> screen</string>
     <string name="henshin_aurora_app_meta_bg"><xliff:g id="bg" example="18m">%1$s</xliff:g> bg</string>
     <string name="henshin_aurora_app_meta_both"><xliff:g id="screen" example="1h 20m">%1$s</xliff:g> screen · <xliff:g id="bg" example="18m">%2$s</xliff:g> bg</string>
+
+    <!-- Native Battery Health (Concept 3) -->
+    <string name="henshin_bh_title">Battery Health</string>
+    <string name="henshin_bh_measured_max">Measured Max</string>
+    <string name="henshin_bh_factory_design">Factory Design</string>
+    <string name="henshin_bh_status_optimal">Optimal</string>
+    <string name="henshin_bh_status_good">Good</string>
+    <string name="henshin_bh_status_service">Fair · Service</string>
+    <string name="henshin_bh_status_unknown">Unknown</string>
+    <string name="henshin_bh_cycle_count">Cycle Count</string>
+    <string name="henshin_bh_cycle_low">Low wear. Battery retains strong long-term capacity.</string>
+    <string name="henshin_bh_cycle_mid">Moderate wear. Typical Li-poly cells approach 80% around 500 to 800 cycles.</string>
+    <string name="henshin_bh_cycle_high">High cycle count. Typical Li-poly cells reach 80% around 500 to 800 cycles.</string>
+    <string name="henshin_bh_temperature">Temperature</string>
+    <string name="henshin_bh_voltage">Voltage</string>
+    <string name="henshin_bh_chemistry">Chemistry</string>
+    <string name="henshin_bh_raw_status">Raw Controller Status</string>
+    <string name="henshin_bh_raw_status_value"><xliff:g id="status" example="Good">%1$s</xliff:g> (kernel)</string>
+    <string name="henshin_bh_capacity_loss">Capacity Loss</string>
+    <string name="henshin_bh_manufacture_date">Manufacture Date</string>
+    <string name="henshin_bh_first_use_date">First Use Date</string>
+    <string name="henshin_bh_unavailable_hint">Maximum capacity is not reported by this kernel. Hardware health status is shown instead.</string>
+    <string name="henshin_bh_footer">Status is calculated from measured maximum capacity relative to factory design capacity. Cycle count may be non-zero due to factory inspection.</string>
+    <string name="henshin_bh_entry_summary"><xliff:g id="percent" example="66%">%1$s</xliff:g> · <xliff:g id="status" example="Fair · Service">%2$s</xliff:g></string>
 </resources>

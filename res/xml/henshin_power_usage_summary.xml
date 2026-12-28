@@ -47,7 +47,7 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="power_usage_summary_category">
         <Preference
-            android:fragment="com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment"
+            android:fragment="com.android.settings.henshin.HenshinBatteryHealthFragment"
             android:key="battery_info"
             android:title="@string/battery_info"
             settings:controller="com.android.settings.henshin.HenshinBatteryHealthController"

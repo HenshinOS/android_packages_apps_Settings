@@ -471,4 +471,28 @@
     <string name="henshin_aurora_app_meta_screen"><xliff:g id="screen" example="1j 20m">%1$s</xliff:g> layar</string>
     <string name="henshin_aurora_app_meta_bg"><xliff:g id="bg" example="18m">%1$s</xliff:g> latar</string>
     <string name="henshin_aurora_app_meta_both"><xliff:g id="screen" example="1j 20m">%1$s</xliff:g> layar · <xliff:g id="bg" example="18m">%2$s</xliff:g> latar</string>
+
+    <!-- Native Battery Health (Concept 3) -->
+    <string name="henshin_bh_title">Kesehatan Baterai</string>
+    <string name="henshin_bh_measured_max">Kapasitas Maks</string>
+    <string name="henshin_bh_factory_design">Kapasitas Desain</string>
+    <string name="henshin_bh_status_optimal">Optimal</string>
+    <string name="henshin_bh_status_good">Baik</string>
+    <string name="henshin_bh_status_service">Cukup · Servis</string>
+    <string name="henshin_bh_status_unknown">Tidak Diketahui</string>
+    <string name="henshin_bh_cycle_count">Jumlah Siklus</string>
+    <string name="henshin_bh_cycle_low">Keausan rendah. Kapasitas baterai masih sangat baik.</string>
+    <string name="henshin_bh_cycle_mid">Keausan sedang. Sel Li-poly umumnya mendekati 80% di 500 sampai 800 siklus.</string>
+    <string name="henshin_bh_cycle_high">Siklus tinggi. Sel Li-poly umumnya mencapai 80% di sekitar 500 sampai 800 siklus.</string>
+    <string name="henshin_bh_temperature">Suhu</string>
+    <string name="henshin_bh_voltage">Tegangan</string>
+    <string name="henshin_bh_chemistry">Kimia</string>
+    <string name="henshin_bh_raw_status">Status Controller</string>
+    <string name="henshin_bh_raw_status_value"><xliff:g id="status" example="Good">%1$s</xliff:g> (kernel)</string>
+    <string name="henshin_bh_capacity_loss">Penurunan Kapasitas</string>
+    <string name="henshin_bh_manufacture_date">Tanggal Produksi</string>
+    <string name="henshin_bh_first_use_date">Pemakaian Pertama</string>
+    <string name="henshin_bh_unavailable_hint">Kapasitas maksimum tidak dilaporkan kernel perangkat ini. Status kesehatan hardware ditampilkan sebagai gantinya.</string>
+    <string name="henshin_bh_footer">Status dihitung dari rasio kapasitas maksimum terhadap kapasitas desain pabrik. Jumlah siklus bisa tidak nol akibat inspeksi pabrik.</string>
+    <string name="henshin_bh_entry_summary"><xliff:g id="percent" example="66%">%1$s</xliff:g> · <xliff:g id="status" example="Cukup · Servis">%2$s</xliff:g></string>
 </resources>

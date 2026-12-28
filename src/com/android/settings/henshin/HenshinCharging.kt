@@ -95,11 +95,44 @@ class HenshinBatteryHealthController(context: Context, key: String) :
         else UNSUPPORTED_ON_DEVICE
 
     override fun updateState(preference: Preference) {
-        val status = health.summary
-        val known = status != mContext.getString(R.string.battery_health_unknown)
+        val intent = com.android.settingslib.fuelgauge.BatteryUtils.getBatteryIntent(mContext)
+        val maxUah = intent?.getIntExtra(android.os.BatteryManager.EXTRA_MAXIMUM_CAPACITY, -1) ?: -1
+        val designUah = intent?.getIntExtra(android.os.BatteryManager.EXTRA_DESIGN_CAPACITY, -1) ?: -1
+        val rawHealth =
+            intent?.getIntExtra(
+                android.os.BatteryManager.EXTRA_HEALTH,
+                android.os.BatteryManager.BATTERY_HEALTH_UNKNOWN,
+            ) ?: android.os.BatteryManager.BATTERY_HEALTH_UNKNOWN
+        val maxMah = if (maxUah > 0) maxUah / 1_000 else -1
+        val designMah = if (designUah > 0) designUah / 1_000 else -1
+        val pct =
+            if (maxMah > 0 && designMah > 0) ((maxMah * 100) / designMah).coerceIn(0, 100)
+            else null
+        val condition = HenshinBatteryHealthFragment.deriveCondition(pct, rawHealth)
+        val known = condition != HenshinBatteryHealthFragment.Condition.UNKNOWN
         preference.title =
             mContext.getString(if (known) R.string.henshin_battery_health else R.string.battery_info)
-        preference.summary = if (known) status else null
+        val label =
+            when (condition) {
+                HenshinBatteryHealthFragment.Condition.OPTIMAL ->
+                    mContext.getString(R.string.henshin_bh_status_optimal)
+                HenshinBatteryHealthFragment.Condition.GOOD ->
+                    mContext.getString(R.string.henshin_bh_status_good)
+                HenshinBatteryHealthFragment.Condition.SERVICE ->
+                    mContext.getString(R.string.henshin_bh_status_service)
+                HenshinBatteryHealthFragment.Condition.UNKNOWN -> null
+            }
+        preference.summary =
+            when {
+                pct != null && label != null ->
+                    mContext.getString(
+                        R.string.henshin_bh_entry_summary,
+                        Utils.formatPercentage(pct),
+                        label,
+                    )
+                label != null -> label
+                else -> null
+            }
     }
 }
 
