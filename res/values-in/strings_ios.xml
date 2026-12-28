@@ -410,4 +410,32 @@
     <string name="ios_glass_preview_tile_status">Terhubung</string>
     <string name="ios_glass_preview_pill">Volume · 70%</string>
     <string name="ios_glass_preview_drag_hint">Geser tile untuk uji lensa</string>
+    <string name="ios_performance_title">Performa</string>
+    <string name="ios_perf_mode_category">Mode performa</string>
+    <string name="ios_perf_mode_label">Profil aktif</string>
+    <string name="ios_perf_mode_saver">Hemat</string>
+    <string name="ios_perf_mode_balanced">Seimbang</string>
+    <string name="ios_perf_mode_boost">Performa</string>
+    <string name="ios_perf_mode_note">Menyesuaikan scheduler, uclamp, dan batas termal otomatis tanpa pengaturan manual CPU atau sysfs.</string>
+    <string name="ios_perf_fas_category">Stabilitas frame game</string>
+    <string name="ios_perf_fas_title">Frame-Aware Scheduling (FAS)</string>
+    <string name="ios_perf_fas_summary">Jaga FPS &amp; suhu stabil khusus saat bermain game</string>
+    <string name="ios_perf_fas_apps_title">Game terkelola</string>
+    <string name="ios_perf_fas_apps_empty">Belum ada game dipilih</string>
+    <plurals name="ios_perf_fas_apps_count">
+        <item quantity="other">%d aplikasi</item>
+    </plurals>
+    <string name="ios_perf_fas_note">Aktif hanya saat game terdaftar berjalan di latar depan. UI &amp; Liquid Glass tetap memakai ADPF + PowerHAL.</string>
+    <string name="ios_perf_memory_category">Memori &amp; visual</string>
+    <string name="ios_perf_memory_guard_title">Smart Memory Guard</string>
+    <string name="ios_perf_memory_guard_summary">Lindungi cache UI &amp; multitasking (le9uo)</string>
+    <string name="ios_perf_idle_zram_title">Auto Idle Memory Polish</string>
+    <string name="ios_perf_idle_zram_summary">Kompresi ulang halaman idle zRAM ke zstd</string>
+    <string name="ios_perf_status_category">Status saat ini</string>
+    <string name="ios_perf_status_profile">Profil</string>
+    <string name="ios_perf_status_temp">Suhu baterai</string>
+    <string name="ios_perf_status_fas">Status FAS</string>
+    <string name="ios_perf_fas_state_standby">Siaga</string>
+    <string name="ios_perf_fas_state_off">Mati</string>
+    <string name="ios_perf_status_note">Ringkasan read-only. Settings menulis kunci kebijakan aman; layanan vendor yang menerapkan ke kernel &amp; FAS.</string>
 </resources>

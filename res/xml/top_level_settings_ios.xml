@@ -149,6 +149,14 @@
             settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.ios.IosPerformanceFragment"
+            android:icon="@drawable/ios_glyph_performance"
+            android:key="top_level_ios_performance"
+            android:order="-25"
+            android:title="@string/ios_performance_title"
+            settings:highlightableMenuKey="@string/menu_key_battery"/>
+
+        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.communal.CommunalDashboardFragment"
             android:icon="@drawable/ia_settings_communal_expressive"
             android:key="top_level_communal"

@@ -514,4 +514,33 @@
     <string name="ios_glass_preview_tile_status">Connected</string>
     <string name="ios_glass_preview_pill">Volume · 70%</string>
     <string name="ios_glass_preview_drag_hint">Drag tile to test lens</string>
+    <string name="ios_performance_title">Performance</string>
+    <string name="ios_perf_mode_category">Performance mode</string>
+    <string name="ios_perf_mode_label">Active profile</string>
+    <string name="ios_perf_mode_saver">Saver</string>
+    <string name="ios_perf_mode_balanced">Balanced</string>
+    <string name="ios_perf_mode_boost">Boost</string>
+    <string name="ios_perf_mode_note">Automatically tunes scheduler, uclamp, and thermal ceiling without manual CPU or sysfs knobs.</string>
+    <string name="ios_perf_fas_category">Game frame pacing</string>
+    <string name="ios_perf_fas_title">Frame-Aware Scheduling (FAS)</string>
+    <string name="ios_perf_fas_summary">Smooth FPS and lower heat only while gaming</string>
+    <string name="ios_perf_fas_apps_title">Managed games</string>
+    <string name="ios_perf_fas_apps_empty">No games selected yet</string>
+    <plurals name="ios_perf_fas_apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="ios_perf_fas_note">Active only when a listed game is in foreground. UI and Liquid Glass continue using ADPF + PowerHAL.</string>
+    <string name="ios_perf_memory_category">Memory &amp; visuals</string>
+    <string name="ios_perf_memory_guard_title">Smart Memory Guard</string>
+    <string name="ios_perf_memory_guard_summary">Protects UI cache and multitasking (le9uo)</string>
+    <string name="ios_perf_idle_zram_title">Auto Idle Memory Polish</string>
+    <string name="ios_perf_idle_zram_summary">Recompresses idle zRAM pages to zstd</string>
+    <string name="ios_perf_status_category">Current status</string>
+    <string name="ios_perf_status_profile">Profile</string>
+    <string name="ios_perf_status_temp">Battery temp</string>
+    <string name="ios_perf_status_fas">FAS state</string>
+    <string name="ios_perf_fas_state_standby">Standby</string>
+    <string name="ios_perf_fas_state_off">Off</string>
+    <string name="ios_perf_status_note">Read-only summary. Settings writes safe policy keys; the vendor service applies kernel and FAS tuning.</string>
 </resources>
