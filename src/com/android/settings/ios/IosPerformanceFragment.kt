@@ -197,10 +197,10 @@ class IosPerformanceFragment : DashboardFragment() {
         const val KEY_MEMORY_GUARD = "henshin_memory_guard"
         const val KEY_IDLE_ZRAM_POLISH = "henshin_idle_zram_polish"
 
-        const val PROP_PERF_MODE = "persist.vendor.henshin.perf.mode"
-        const val PROP_FAS_ENABLED = "persist.vendor.henshin.fas.enabled"
-        const val PROP_MEMORY_GUARD = "persist.vendor.henshin.perf.memory_guard"
-        const val PROP_IDLE_ZRAM_POLISH = "persist.vendor.henshin.perf.idle_zram"
+        const val PROP_PERF_MODE = "persist.sys.henshin.perf.mode"
+        const val PROP_FAS_ENABLED = "persist.sys.henshin.fas.enabled"
+        const val PROP_MEMORY_GUARD = "persist.sys.henshin.perf.memory_guard"
+        const val PROP_IDLE_ZRAM_POLISH = "persist.sys.henshin.perf.idle_zram"
 
         const val MODE_SAVER = 0
         const val MODE_BALANCED = 1
