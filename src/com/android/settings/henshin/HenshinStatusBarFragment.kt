@@ -618,7 +618,7 @@ class HenshinStatusBarFragment : DashboardFragment() {
             HenshinStatusBarUtils.STYLE_IOS -> {
                 batteryStyle.isEnabled = false
                 batteryPercent.isEnabled = false
-                batteryNote.setTitle(R.string.henshin_status_bar_battery_henshin_note)
+                batteryNote.setTitle(R.string.henshin_status_bar_battery_classic_note)
                 batteryNote.isVisible = batteryCategory.isVisible
             }
             else -> {

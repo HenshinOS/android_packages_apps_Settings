@@ -361,7 +361,7 @@
     <string name="henshin_controls_style">Control center style</string>
     <string name="henshin_status_style">Status bar style</string>
     <string name="henshin_status_henshin" translatable="false">HenshinOS</string>
-    <string name="henshin_status_henshin" translatable="false">iOS</string>
+    <string name="henshin_status_classic" translatable="false">iOS</string>
     <string name="henshin_status_oem" translatable="false">Android</string>
     <string name="henshin_status_note">HenshinOS uses rounded fluid icons with a tucked network label and Liquid Capsule battery, iOS uses a solid capsule battery with the percent inside, and Android keeps the stock layout. It applies to the status bar at once.</string>
     <string name="henshin_status_bar_title">Status bar</string>
@@ -398,7 +398,7 @@
     <string name="henshin_status_bar_battery_percent_inside">Inside the icon</string>
     <string name="henshin_status_bar_battery_percent_next">Next to the icon</string>
     <string name="henshin_status_bar_battery_henshin_note">In HenshinOS style, the battery uses the Liquid Capsule; you can still choose Hidden, Inside, or Next to the icon for the percentage.</string>
-    <string name="henshin_status_bar_battery_henshin_note">In iOS style, the battery always uses the solid capsule with the percentage inside.</string>
+    <string name="henshin_status_bar_battery_classic_note">In iOS style, the battery always uses the solid capsule with the percentage inside.</string>
     <string name="henshin_status_bar_brightness_category">Brightness</string>
     <string name="henshin_status_bar_brightness_slider_title">Brightness slider</string>
     <string name="henshin_status_bar_brightness_never">Never show</string>

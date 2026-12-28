@@ -21,7 +21,7 @@
         android:textColor="@color/henshin_label"
         android:textSize="17sp" />
     <RadioButton
-        android:id="@+id/henshin_status_henshin"
+        android:id="@+id/henshin_status_classic"
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="wrap_content"
@@ -29,7 +29,7 @@
         android:gravity="center"
         android:button="@null"
         android:drawablePadding="8dp"
-        android:text="@string/henshin_status_henshin"
+        android:text="@string/henshin_status_classic"
         android:textColor="@color/henshin_label"
         android:textSize="17sp" />
     <RadioButton

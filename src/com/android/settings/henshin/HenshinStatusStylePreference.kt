@@ -52,7 +52,7 @@ class HenshinStatusStylePreference(context: Context, attrs: AttributeSet) :
         for ((style, id) in
             listOf(
                 STYLE_HENSHIN to R.id.henshin_status_henshin,
-                STYLE_IOS to R.id.henshin_status_henshin,
+                STYLE_IOS to R.id.henshin_status_classic,
                 STYLE_OEM to R.id.henshin_status_oem,
             )) {
             (holder.findViewById(id) as RadioButton).apply {

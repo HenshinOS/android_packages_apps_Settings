@@ -297,7 +297,7 @@
     <string name="henshin_status_bar_battery_percent_inside">Di dalam ikon</string>
     <string name="henshin_status_bar_battery_percent_next">Di samping ikon</string>
     <string name="henshin_status_bar_battery_henshin_note">Pada gaya HenshinOS, baterai memakai bentuk Liquid Capsule; persentase tetap bisa dipilih Tersembunyi, Di dalam ikon, atau Di samping ikon.</string>
-    <string name="henshin_status_bar_battery_henshin_note">Pada gaya iOS, baterai selalu memakai kapsul solid dengan persentase di dalamnya.</string>
+    <string name="henshin_status_bar_battery_classic_note">Pada gaya iOS, baterai selalu memakai kapsul solid dengan persentase di dalamnya.</string>
     <string name="henshin_status_bar_brightness_category">Kecerahan</string>
     <string name="henshin_status_bar_brightness_slider_title">Slider kecerahan</string>
     <string name="henshin_status_bar_brightness_never">Jangan tampilkan</string>
