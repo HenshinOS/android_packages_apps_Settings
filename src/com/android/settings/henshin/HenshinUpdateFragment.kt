@@ -5,9 +5,12 @@
 
 package com.android.settings.henshin
 
+import android.app.Activity
 import android.app.settings.SettingsEnums
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.SpannableStringBuilder
@@ -18,6 +21,7 @@ import android.text.style.BulletSpan
 import android.util.AttributeSet
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
@@ -33,6 +37,13 @@ import java.util.Date
 /** Software Update of HenshinOS. */
 @SearchIndexable
 class HenshinUpdateFragment : DashboardFragment() {
+    private val pickLocalUpdate =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                result.data?.data?.let(::launchUpdaterWithUri)
+            }
+        }
+
     override fun getLogTag() = "HenshinUpdate"
 
     override fun getMetricsCategory() = SettingsEnums.SETTINGS_SYSTEM_CATEGORY
@@ -53,13 +64,44 @@ class HenshinUpdateFragment : DashboardFragment() {
         value("henshin_update_patch", DeviceInfoUtils.getSecurityPatch())
         value("henshin_update_base", "LineageOS")
         value("henshin_update_built", DateFormat.getMediumDateFormat(context).format(Date(Build.TIME)))
-        // Installing a file still needs the updater of LineageOS.
+        // Open the system ZIP picker directly from Settings and pass the chosen URI
+        // straight to Updater's background verifier and A/B installer.
         findPreference<Preference>("henshin_update_file")?.apply {
-            intent = Intent(Intent.ACTION_MAIN).setClassName(UPDATER, "$UPDATER.UpdatesActivity")
-            val found = context.packageManager.resolveActivity(intent!!, 0) != null
+            val updaterIntent = Intent(Intent.ACTION_MAIN).setClassName(UPDATER, UPDATER_ACTIVITY)
+            val found = context.packageManager.resolveActivity(updaterIntent, 0) != null
             isVisible = found
             findPreference<Preference>("henshin_update_file_note")?.isVisible = found
+            if (found) {
+                setOnPreferenceClickListener {
+                    openLocalUpdatePicker()
+                    true
+                }
+            }
         }
+    }
+
+    private fun openLocalUpdatePicker() {
+        val ctx = requireContext()
+        val directIntent = Intent(ACTION_LOCAL_UPDATE).setClassName(UPDATER, UPDATER_ACTIVITY)
+        if (ctx.packageManager.resolveActivity(directIntent, 0) == null) {
+            startActivity(Intent(Intent.ACTION_MAIN).setClassName(UPDATER, UPDATER_ACTIVITY))
+            return
+        }
+        val pickerIntent =
+            Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType(MIME_ZIP)
+        pickLocalUpdate.launch(pickerIntent)
+    }
+
+    private fun launchUpdaterWithUri(uri: Uri) {
+        val installIntent =
+            Intent(ACTION_LOCAL_UPDATE)
+                .setClassName(UPDATER, UPDATER_ACTIVITY)
+                .setData(uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                .apply { clipData = ClipData.newRawUri("", uri) }
+        startActivity(installIntent)
     }
 
     /** Each line of [text] as an item whose further lines are indented as well. */
@@ -83,6 +125,9 @@ class HenshinUpdateFragment : DashboardFragment() {
 
     companion object {
         private const val UPDATER = "org.lineageos.updater"
+        private const val UPDATER_ACTIVITY = "$UPDATER.UpdatesActivity"
+        private const val ACTION_LOCAL_UPDATE = "$UPDATER.ACTION_LOCAL_UPDATE"
+        private const val MIME_ZIP = "application/zip"
 
         @JvmField val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.henshin_update)
     }
