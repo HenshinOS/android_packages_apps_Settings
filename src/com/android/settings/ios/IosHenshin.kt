@@ -20,7 +20,6 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.os.Build
-import android.os.SystemProperties
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.DecelerateInterpolator
@@ -70,12 +69,8 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
         (holder.findViewById(R.id.ios_henshin_android) as TextView).text =
             Build.VERSION.RELEASE_OR_CODENAME
         (holder.findViewById(R.id.ios_henshin_patch) as TextView).text = patchMonth()
-        val baseVersion =
-            SystemProperties.get(HENSHIN_VERSION).ifBlank {
-                SystemProperties.get(LINEAGE_VERSION)
-            }
         (holder.findViewById(R.id.ios_henshin_base) as TextView).text =
-            context.getString(R.string.ios_henshin_based_on, baseVersion).trim()
+            context.getString(R.string.ios_henshin_based_on)
     }
 
     /** "Dec 2026". The exact day is on the Android version page. */
@@ -88,8 +83,6 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
         }
 
     private companion object {
-        const val HENSHIN_VERSION = "ro.henshin.build.version"
-        const val LINEAGE_VERSION = "ro.lineage.build.version"
         const val EMPTY = "-"
     }
 }

@@ -204,7 +204,7 @@
     <string name="ios_henshin_tagline">Ubah pengalaman Android Anda</string>
     <string name="ios_henshin_version_label">Versi</string>
     <string name="ios_henshin_patch_label">Patch keamanan</string>
-    <string name="ios_henshin_based_on">Berbasis LineageOS %1$s</string>
+    <string name="ios_henshin_based_on">Berbasis LineageOS</string>
     <string name="ios_team_group_open">Keterbukaan</string>
     <string name="ios_team_role_llm">HenshinOS dibuat dengan bantuan model AI, mulai dari kode sampai ikon dan teks. Arah, pengujian, dan keputusannya tetap di tangan tim.</string>
     <string name="ios_team_name_unofficial">Proyek independen</string>
@@ -228,7 +228,7 @@
     <string name="ios_update_news">Desain baru untuk Setelan, terang dan gelap\nWaktu Pemakaian, lengkap dengan jam per hari dan per aplikasi\nTim di balik ROM ini, di halaman Mengenai\nTempat khusus untuk pembaruan</string>
     <string name="ios_update_installed">Build Terpasang</string>
     <string name="ios_update_patch">Pembaruan Keamanan</string>
-    <string name="ios_update_base">Basis LineageOS</string>
+    <string name="ios_update_base">Basis</string>
     <string name="ios_update_built">Tanggal Build</string>
     <string name="ios_update_file">Pasang dari Berkas</string>
     <string name="ios_update_file_note">Membuka aplikasi pembaruan LineageOS untuk memasang berkasnya. Pembaruan yang ditemukan aplikasi itu secara online adalah build LineageOS, bukan HenshinOS.</string>

@@ -10,7 +10,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.os.SystemProperties
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.format.DateFormat
@@ -52,11 +51,7 @@ class IosUpdateFragment : DashboardFragment() {
         }
         value("ios_update_android", Build.VERSION.RELEASE_OR_CODENAME)
         value("ios_update_patch", DeviceInfoUtils.getSecurityPatch())
-        val baseVersion =
-            SystemProperties.get("ro.henshin.build.version").ifBlank {
-                SystemProperties.get("ro.lineage.build.version")
-            }
-        value("ios_update_base", baseVersion)
+        value("ios_update_base", "LineageOS")
         value("ios_update_built", DateFormat.getMediumDateFormat(context).format(Date(Build.TIME)))
         // Installing a file still needs the updater of LineageOS.
         findPreference<Preference>("ios_update_file")?.apply {

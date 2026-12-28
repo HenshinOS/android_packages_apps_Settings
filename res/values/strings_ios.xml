@@ -284,7 +284,7 @@
     <string name="ios_henshin_version_label">Version</string>
     <string name="ios_henshin_android_label" translatable="false">Android</string>
     <string name="ios_henshin_patch_label">Security patch</string>
-    <string name="ios_henshin_based_on">Based on LineageOS %1$s</string>
+    <string name="ios_henshin_based_on">Based on LineageOS</string>
     <!-- Group about how the ROM is made -->
     <string name="ios_team_group_open">In the Open</string>
     <string name="ios_team_name_llm" translatable="false">Assisted by LLM</string>
@@ -311,7 +311,7 @@
     <string name="ios_update_news">A new design for Settings, in light and dark\nScreen Time, with the hours per day and per app\nThe team behind the ROM, on the About page\nA place of our own for updates</string>
     <string name="ios_update_installed">Installed Build</string>
     <string name="ios_update_patch">Security Update</string>
-    <string name="ios_update_base">LineageOS Base</string>
+    <string name="ios_update_base">Base</string>
     <string name="ios_update_built">Build Date</string>
     <string name="ios_update_file">Install from File</string>
     <string name="ios_update_file_note">Opens the updater of LineageOS, which installs the file. Updates that it finds online are builds of LineageOS, not of HenshinOS.</string>
