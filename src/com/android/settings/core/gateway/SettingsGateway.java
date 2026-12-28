@@ -105,6 +105,9 @@ import com.android.settings.deviceinfo.StorageDashboardFragment;
 import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;
 import com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment;
 import com.android.settings.henshin.HenshinBatteryHealthFragment;
+import com.android.settings.henshin.HenshinBatterySaverFragment;
+import com.android.settings.henshin.HenshinButtonsFragment;
+import com.android.settings.henshin.HenshinProfilesFragment;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
 import com.android.settings.deviceinfo.legal.ModuleLicensesDashboard;
 import com.android.settings.display.AutoBrightnessSettings;
@@ -418,6 +421,9 @@ public class SettingsGateway {
             MeasurementSystemItemFragment.class.getName(),
             NumberingSystemLocaleListFragment.class.getName(),
             HenshinBatteryHealthFragment.class.getName(),
+            HenshinBatterySaverFragment.class.getName(),
+            HenshinButtonsFragment.class.getName(),
+            HenshinProfilesFragment.class.getName(),
             BatteryInfoFragment.class.getName(),
             UserAspectRatioDetails.class.getName(),
             ScreenTimeoutSettings.class.getName(),

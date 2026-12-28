@@ -76,7 +76,7 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="henshin_battery_more">
         <Preference
-            android:fragment="com.android.settings.fuelgauge.batterysaver.BatterySaverSettings"
+            android:fragment="com.android.settings.henshin.HenshinBatterySaverFragment"
             android:key="battery_saver_summary"
             android:title="@string/henshin_battery_saver_options"
             settings:controller="com.android.settings.fuelgauge.BatterySaverController"

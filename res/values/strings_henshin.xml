@@ -600,4 +600,114 @@
     <string name="henshin_bh_unavailable_hint">Maximum capacity is not reported by this kernel. Hardware health status is shown instead.</string>
     <string name="henshin_bh_footer">Status is calculated from measured maximum capacity relative to factory design capacity. Cycle count may be non-zero due to factory inspection.</string>
     <string name="henshin_bh_entry_summary"><xliff:g id="percent" example="66%">%1$s</xliff:g> · <xliff:g id="status" example="Fair · Service">%2$s</xliff:g></string>
+
+    <!-- Unified Native Charging UI -->
+    <string name="henshin_chg_status_charging">Charging</string>
+    <string name="henshin_chg_status_full">Full</string>
+    <string name="henshin_chg_status_discharging">On Battery</string>
+    <string name="henshin_chg_status_not_charging">Plugged In</string>
+    <string name="henshin_chg_source_ac">AC adapter</string>
+    <string name="henshin_chg_source_usb">USB power</string>
+    <string name="henshin_chg_source_wireless">Wireless</string>
+    <string name="henshin_chg_source_battery">Unplugged</string>
+    <string name="henshin_chg_metric_power">Power</string>
+    <string name="henshin_chg_metric_current">Current</string>
+    <string name="henshin_chg_metric_voltage">Voltage</string>
+    <string name="henshin_chg_metric_temp">Temp</string>
+    <string name="henshin_chg_control_title">Charging Control</string>
+    <string name="henshin_chg_mode_off">Off</string>
+    <string name="henshin_chg_mode_limit">Limit</string>
+    <string name="henshin_chg_mode_auto">Auto</string>
+    <string name="henshin_chg_mode_schedule">Schedule</string>
+    <string name="henshin_chg_desc_off">Charges normally to 100% whenever plugged in.</string>
+    <string name="henshin_chg_desc_limit">Stops charging at your target percentage to reduce battery wear.</string>
+    <string name="henshin_chg_desc_auto">Pauses charging overnight and finishes before your target time.</string>
+    <string name="henshin_chg_desc_schedule">Active only between your chosen start and target times.</string>
+    <string name="henshin_chg_target_limit">Stop charging at</string>
+    <string name="henshin_chg_start_time">Start time</string>
+    <string name="henshin_chg_target_time">Target time</string>
+    <string name="henshin_chg_speed_title">Charging Speed</string>
+    <string name="henshin_chg_speed_slow">Normal</string>
+    <string name="henshin_chg_speed_fast">Fast</string>
+    <string name="henshin_chg_speed_super">Super Fast</string>
+    <string name="henshin_chg_speed_failed">Charging speed could not be changed.</string>
+    <string name="henshin_chg_mode_failed">Charging control could not be updated.</string>
+    <string name="henshin_chg_summary_off">Off</string>
+    <string name="henshin_chg_summary_auto">Auto</string>
+    <string name="henshin_chg_summary_schedule">Scheduled</string>
+    <string name="henshin_chg_footer">Unified directly with the device charging health HAL. Power, current, voltage, and temperature update live from Android battery telemetry.</string>
+
+    <!-- Native Battery Saver Upgrade (Non-Placebo AOSP Policies) -->
+    <string name="henshin_bs_title">Battery Saver Options</string>
+    <string name="henshin_bs_master_title">Battery Saver</string>
+    <string name="henshin_bs_master_on">Active now · policies applied</string>
+    <string name="henshin_bs_master_off">Ready · tap to activate immediately</string>
+    <string name="henshin_bs_preset_title">Saving Profile</string>
+    <string name="henshin_bs_preset_default">Default</string>
+    <string name="henshin_bs_preset_balanced">Balanced</string>
+    <string name="henshin_bs_preset_strict">Strict</string>
+    <string name="henshin_bs_preset_custom">Custom</string>
+    <string name="henshin_bs_preset_desc_default">Uses stock Android battery saver policy values.</string>
+    <string name="henshin_bs_preset_desc_balanced">Gentle savings: dark theme, no AOD, no haptics, mild dimming, deferred backups.</string>
+    <string name="henshin_bs_preset_desc_strict">Maximum standby: adds reduced animations, 50% dim, forced standby and background checks.</string>
+    <string name="henshin_bs_preset_desc_custom">Custom combination written directly to Android BATTERY_SAVER_CONSTANTS.</string>
+    <string name="henshin_bs_schedule_title">Auto Schedule</string>
+    <string name="henshin_bs_schedule_off">Manual only</string>
+    <string name="henshin_bs_schedule_on">Turns on automatically at <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+    <string name="henshin_bs_sticky_title">Turn off at 90%</string>
+    <string name="henshin_bs_sticky_desc">Turns off Battery Saver once charged to 90%.</string>
+    <string name="henshin_bs_rules_title">Active Saver Rules</string>
+    <string name="henshin_bs_rule_dim">Auto-dim screen</string>
+    <string name="henshin_bs_rule_dim_desc">Lowers display brightness factor while Battery Saver is active.</string>
+    <string name="henshin_bs_rule_dark">Force Dark Mode</string>
+    <string name="henshin_bs_rule_dark_desc">Switches UI to dark mode to save OLED display power.</string>
+    <string name="henshin_bs_rule_aod">Pause Always-On Display</string>
+    <string name="henshin_bs_rule_aod_desc">Turns off AOD while saving battery.</string>
+    <string name="henshin_bs_rule_haptics">Disable vibrations &amp; haptics</string>
+    <string name="henshin_bs_rule_haptics_desc">Mutes touch and system haptics.</string>
+    <string name="henshin_bs_rule_anim">Reduce animations</string>
+    <string name="henshin_bs_rule_anim_desc">Cuts transition animations to reduce GPU wake time.</string>
+    <string name="henshin_bs_rule_backup">Defer full backups</string>
+    <string name="henshin_bs_rule_backup_desc">Delays heavy cloud backup jobs until off saver.</string>
+    <string name="henshin_bs_rule_standby">Force app standby</string>
+    <string name="henshin_bs_rule_standby_desc">Places background apps into stricter standby bucket.</string>
+    <string name="henshin_bs_rule_bgcheck">Force background check</string>
+    <string name="henshin_bs_rule_bgcheck_desc">Limits legacy background services across apps.</string>
+    <string name="henshin_bs_footer">Every rule writes directly to AOSP Settings.Global.BATTERY_SAVER_CONSTANTS and is enforced natively by BatterySaverPolicy on all devices.</string>
+
+    <!-- Native Buttons & Gestures -->
+    <string name="henshin_buttons_title">Buttons &amp; Gestures</string>
+    <string name="henshin_btn_section_gestures">Screen &amp; Keyboard Gestures</string>
+    <string name="henshin_btn_three_finger">3-finger screenshot</string>
+    <string name="henshin_btn_three_finger_desc">Swipe down with three fingers to capture the screen.</string>
+    <string name="henshin_btn_three_finger_land">Allow in landscape</string>
+    <string name="henshin_btn_three_finger_land_desc">Disable while gaming or watching videos horizontally.</string>
+    <string name="henshin_btn_hide_ime">Hide keyboard bottom space</string>
+    <string name="henshin_btn_hide_ime_desc">Removes the empty bar under the keyboard so keys sit flush at the bottom.</string>
+    <string name="henshin_btn_section_power">Power Button</string>
+    <string name="henshin_btn_power_torch">Long-press power for torch</string>
+    <string name="henshin_btn_power_torch_desc">Toggle flashlight when holding the power button while screen is off.</string>
+    <string name="henshin_btn_torch_timeout">Auto-off timer</string>
+    <string name="henshin_btn_section_volume">Volume Keys</string>
+    <string name="henshin_btn_vol_music">Playback control</string>
+    <string name="henshin_btn_vol_music_desc">Long-press volume keys to skip tracks while screen is off.</string>
+    <string name="henshin_btn_vol_wake">Wake screen</string>
+    <string name="henshin_btn_vol_wake_desc">Press either volume button to wake the display.</string>
+    <string name="henshin_btn_vol_swap">Swap on rotation</string>
+    <string name="henshin_btn_vol_swap_desc">Reorient volume up and down when rotating the phone.</string>
+    <string name="henshin_btn_footer">All toggles connect directly to real Android and HenshinOS framework services across supported devices.</string>
+
+    <!-- Native System Profiles -->
+    <string name="henshin_profiles_title">System Profiles</string>
+    <string name="henshin_prof_master_on">Enabled · profiles apply automatically on triggers</string>
+    <string name="henshin_prof_master_off">Disabled · tap to enable system profiles</string>
+    <string name="henshin_prof_list_title">Available Profiles</string>
+    <string name="henshin_prof_active">Active</string>
+    <string name="henshin_prof_triggers"><xliff:g id="count" example="2">%1$d</xliff:g> triggers</string>
+    <string name="henshin_prof_no_triggers">Manual activation</string>
+    <string name="henshin_prof_edit_triggers">Edit triggers &amp; rules</string>
+    <string name="henshin_prof_reset">Reset all profiles</string>
+    <string name="henshin_prof_reset_confirm">Restore all system profiles back to default settings?</string>
+    <string name="henshin_prof_reset_done">Profiles reset to defaults</string>
+    <string name="henshin_prof_footer">Tap any profile card to activate immediately. Use Edit triggers &amp; rules to bind Wi-Fi or Bluetooth automation.</string>
 </resources>

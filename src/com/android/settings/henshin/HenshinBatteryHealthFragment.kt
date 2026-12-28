@@ -207,17 +207,19 @@ class HenshinBatteryHealthFragment : InstrumentedFragment() {
 
         arcGauge.setState(capacityPct, accentColor, endColor)
 
+        val pillTextColor =
+            if (androidx.core.graphics.ColorUtils.calculateLuminance(accentColor) > 0.45) {
+                Color.BLACK
+            } else {
+                Color.WHITE
+            }
         statusPill.text = pillLabel
-        statusPill.setTextColor(accentColor)
+        statusPill.setTextColor(pillTextColor)
         statusPill.background =
             GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
                 cornerRadius = 999f * resources.displayMetrics.density
-                setColor(withAlpha(accentColor, 0.14f))
-                setStroke(
-                    (1f * resources.displayMetrics.density).toInt().coerceAtLeast(1),
-                    withAlpha(accentColor, 0.45f),
-                )
+                setColor(accentColor)
             }
 
         if (maxMah > 0 && designMah > 0) {

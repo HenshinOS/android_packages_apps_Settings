@@ -495,4 +495,114 @@
     <string name="henshin_bh_unavailable_hint">Kapasitas maksimum tidak dilaporkan kernel perangkat ini. Status kesehatan hardware ditampilkan sebagai gantinya.</string>
     <string name="henshin_bh_footer">Status dihitung dari rasio kapasitas maksimum terhadap kapasitas desain pabrik. Jumlah siklus bisa tidak nol akibat inspeksi pabrik.</string>
     <string name="henshin_bh_entry_summary"><xliff:g id="percent" example="66%">%1$s</xliff:g> · <xliff:g id="status" example="Cukup · Servis">%2$s</xliff:g></string>
+
+    <!-- Unified Native Charging UI -->
+    <string name="henshin_chg_status_charging">Mengisi</string>
+    <string name="henshin_chg_status_full">Penuh</string>
+    <string name="henshin_chg_status_discharging">Baterai</string>
+    <string name="henshin_chg_status_not_charging">Terhubung</string>
+    <string name="henshin_chg_source_ac">Adaptor AC</string>
+    <string name="henshin_chg_source_usb">Daya USB</string>
+    <string name="henshin_chg_source_wireless">Nirkabel</string>
+    <string name="henshin_chg_source_battery">Tidak terhubung</string>
+    <string name="henshin_chg_metric_power">Daya</string>
+    <string name="henshin_chg_metric_current">Arus</string>
+    <string name="henshin_chg_metric_voltage">Tegangan</string>
+    <string name="henshin_chg_metric_temp">Suhu</string>
+    <string name="henshin_chg_control_title">Kontrol Pengisian</string>
+    <string name="henshin_chg_mode_off">Mati</string>
+    <string name="henshin_chg_mode_limit">Batas</string>
+    <string name="henshin_chg_mode_auto">Otomatis</string>
+    <string name="henshin_chg_mode_schedule">Jadwal</string>
+    <string name="henshin_chg_desc_off">Mengisi daya normal hingga 100% setiap kali terhubung.</string>
+    <string name="henshin_chg_desc_limit">Menghentikan pengisian pada persentase pilihan untuk memperlambat keausan baterai.</string>
+    <string name="henshin_chg_desc_auto">Menjeda pengisian semalaman dan menyelesaikannya sebelum jam target.</string>
+    <string name="henshin_chg_desc_schedule">Aktif hanya antara jam mulai dan jam target pilihan Anda.</string>
+    <string name="henshin_chg_target_limit">Hentikan di</string>
+    <string name="henshin_chg_start_time">Jam mulai</string>
+    <string name="henshin_chg_target_time">Jam target</string>
+    <string name="henshin_chg_speed_title">Kecepatan Pengisian</string>
+    <string name="henshin_chg_speed_slow">Normal</string>
+    <string name="henshin_chg_speed_fast">Cepat</string>
+    <string name="henshin_chg_speed_super">Super Cepat</string>
+    <string name="henshin_chg_speed_failed">Kecepatan pengisian tidak dapat diubah.</string>
+    <string name="henshin_chg_mode_failed">Kontrol pengisian tidak dapat diperbarui.</string>
+    <string name="henshin_chg_summary_off">Mati</string>
+    <string name="henshin_chg_summary_auto">Otomatis</string>
+    <string name="henshin_chg_summary_schedule">Terjadwal</string>
+    <string name="henshin_chg_footer">Terhubung langsung ke HAL charging health perangkat tanpa duplikasi. Daya, arus, tegangan, dan suhu diperbarui langsung dari telemetri Android.</string>
+
+    <!-- Native Battery Saver Upgrade (Non-Placebo AOSP Policies) -->
+    <string name="henshin_bs_title">Opsi Penghemat Baterai</string>
+    <string name="henshin_bs_master_title">Penghemat Baterai</string>
+    <string name="henshin_bs_master_on">Aktif sekarang · kebijakan diterapkan</string>
+    <string name="henshin_bs_master_off">Siap · ketuk untuk mengaktifkan</string>
+    <string name="henshin_bs_preset_title">Profil Hemat</string>
+    <string name="henshin_bs_preset_default">Bawaan</string>
+    <string name="henshin_bs_preset_balanced">Seimbang</string>
+    <string name="henshin_bs_preset_strict">Ketat</string>
+    <string name="henshin_bs_preset_custom">Kustom</string>
+    <string name="henshin_bs_preset_desc_default">Memakai kebijakan penghemat baterai bawaan Android.</string>
+    <string name="henshin_bs_preset_desc_balanced">Hemat seimbang: mode gelap, nonaktifkan AOD &amp; getar, redup ringan, tunda backup.</string>
+    <string name="henshin_bs_preset_desc_strict">Siaga maksimal: tambah kurangi animasi, redup 50%, paksa standby &amp; pembatasan latar belakang.</string>
+    <string name="henshin_bs_preset_desc_custom">Kombinasi kustom langsung ditulis ke Android BATTERY_SAVER_CONSTANTS.</string>
+    <string name="henshin_bs_schedule_title">Jadwal Otomatis</string>
+    <string name="henshin_bs_schedule_off">Manual saja</string>
+    <string name="henshin_bs_schedule_on">Aktif otomatis saat baterai <xliff:g id="percent" example="20%">%1$s</xliff:g></string>
+    <string name="henshin_bs_sticky_title">Matikan di 90%</string>
+    <string name="henshin_bs_sticky_desc">Penghemat baterai otomatis mati setelah terisi 90%.</string>
+    <string name="henshin_bs_rules_title">Aturan Penghematan Aktif</string>
+    <string name="henshin_bs_rule_dim">Redupkan layar otomatis</string>
+    <string name="henshin_bs_rule_dim_desc">Menurunkan faktor kecerahan layar saat penghemat aktif.</string>
+    <string name="henshin_bs_rule_dark">Paksa Mode Gelap</string>
+    <string name="henshin_bs_rule_dark_desc">Mengalihkan tampilan ke gelap untuk hemat daya OLED.</string>
+    <string name="henshin_bs_rule_aod">Jeda Always-On Display</string>
+    <string name="henshin_bs_rule_aod_desc">Mematikan AOD selama penghemat aktif.</string>
+    <string name="henshin_bs_rule_haptics">Matikan getar &amp; haptik</string>
+    <string name="henshin_bs_rule_haptics_desc">Menonaktifkan getar sentuhan dan sistem.</string>
+    <string name="henshin_bs_rule_anim">Kurangi animasi</string>
+    <string name="henshin_bs_rule_anim_desc">Memangkas animasi transisi untuk hemat GPU.</string>
+    <string name="henshin_bs_rule_backup">Tunda backup penuh</string>
+    <string name="henshin_bs_rule_backup_desc">Menunda backup cloud berat selama mode hemat.</string>
+    <string name="henshin_bs_rule_standby">Paksa app standby</string>
+    <string name="henshin_bs_rule_standby_desc">Menempatkan aplikasi latar ke bucket standby ketat.</string>
+    <string name="henshin_bs_rule_bgcheck">Paksa cek latar belakang</string>
+    <string name="henshin_bs_rule_bgcheck_desc">Membatasi layanan latar belakang lama lintas aplikasi.</string>
+    <string name="henshin_bs_footer">Setiap aturan langsung ditulis ke AOSP Settings.Global.BATTERY_SAVER_CONSTANTS dan dieksekusi native oleh BatterySaverPolicy di semua perangkat.</string>
+
+    <!-- Native Buttons & Gestures -->
+    <string name="henshin_buttons_title">Tombol &amp; Gestur</string>
+    <string name="henshin_btn_section_gestures">Gestur Layar &amp; Keyboard</string>
+    <string name="henshin_btn_three_finger">Screenshot 3 jari</string>
+    <string name="henshin_btn_three_finger_desc">Usap ke bawah dengan tiga jari untuk mengambil tangkapan layar.</string>
+    <string name="henshin_btn_three_finger_land">Izinkan di mode lanskap</string>
+    <string name="henshin_btn_three_finger_land_desc">Matikan agar tidak salah sentuh saat bermain game atau menonton.</string>
+    <string name="henshin_btn_hide_ime">Sembunyikan ruang bawah keyboard</string>
+    <string name="henshin_btn_hide_ime_desc">Hapus bar kosong di bawah keyboard agar tombol penuh sampai bawah layar.</string>
+    <string name="henshin_btn_section_power">Tombol Daya</string>
+    <string name="henshin_btn_power_torch">Tahan daya untuk senter</string>
+    <string name="henshin_btn_power_torch_desc">Nyalakan/matikan senter saat menahan tombol daya ketika layar mati.</string>
+    <string name="henshin_btn_torch_timeout">Timer mati otomatis</string>
+    <string name="henshin_btn_section_volume">Tombol Volume</string>
+    <string name="henshin_btn_vol_music">Kontrol musik</string>
+    <string name="henshin_btn_vol_music_desc">Tahan tombol volume untuk lewati lagu saat layar mati.</string>
+    <string name="henshin_btn_vol_wake">Bangunkan layar</string>
+    <string name="henshin_btn_vol_wake_desc">Tekan tombol volume untuk menyalakan layar.</string>
+    <string name="henshin_btn_vol_swap">Tukar saat rotasi</string>
+    <string name="henshin_btn_vol_swap_desc">Sesuaikan arah volume atas dan bawah saat layar berputar.</string>
+    <string name="henshin_btn_footer">Semua pengaturan langsung terhubung ke layanan sistem Android dan HenshinOS di berbagai perangkat.</string>
+
+    <!-- Native System Profiles -->
+    <string name="henshin_profiles_title">Profil Sistem</string>
+    <string name="henshin_prof_master_on">Aktif · profil diterapkan otomatis sesuai pemicu</string>
+    <string name="henshin_prof_master_off">Mati · ketuk untuk mengaktifkan profil sistem</string>
+    <string name="henshin_prof_list_title">Profil Tersedia</string>
+    <string name="henshin_prof_active">Aktif</string>
+    <string name="henshin_prof_triggers"><xliff:g id="count" example="2">%1$d</xliff:g> pemicu</string>
+    <string name="henshin_prof_no_triggers">Aktivasi manual</string>
+    <string name="henshin_prof_edit_triggers">Atur pemicu &amp; aturan</string>
+    <string name="henshin_prof_reset">Reset semua profil</string>
+    <string name="henshin_prof_reset_confirm">Kembalikan seluruh profil sistem ke pengaturan bawaan?</string>
+    <string name="henshin_prof_reset_done">Profil dikembalikan ke bawaan</string>
+    <string name="henshin_prof_footer">Ketuk kartu profil untuk mengaktifkan langsung. Gunakan Atur pemicu &amp; aturan untuk otomasi Wi-Fi atau Bluetooth.</string>
 </resources>

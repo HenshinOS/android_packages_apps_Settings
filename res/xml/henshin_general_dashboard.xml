@@ -104,6 +104,18 @@
             settings:controller="com.android.settings.inputmethod.KeyboardPreferenceController" />
 
         <com.android.settings.widget.HomepagePreference
+            android:key="henshin_buttons_native"
+            android:title="@string/henshin_buttons_title"
+            android:icon="@drawable/henshin_glyph_buttons"
+            android:fragment="com.android.settings.henshin.HenshinButtonsFragment" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="henshin_profiles_native"
+            android:title="@string/henshin_profiles_title"
+            android:icon="@drawable/henshin_glyph_profiles"
+            android:fragment="com.android.settings.henshin.HenshinProfilesFragment" />
+
+        <com.android.settings.widget.HomepagePreference
             android:key="date_time_settings"
             android:title="@string/date_and_time"
             android:icon="@drawable/henshin_glyph_time"

@@ -112,8 +112,12 @@ public class SystemDashboardFragment extends DashboardFragment {
         if (getResId(getContext()) == R.xml.henshin_general_dashboard
                 && tile.getIntent() != null
                 && tile.getIntent().getComponent() != null
-                && "org.lineageos.lineageparts.statusbar.StatusBarSettings".equals(
-                        tile.getIntent().getComponent().getClassName())) {
+                && ("org.lineageos.lineageparts.statusbar.StatusBarSettings".equals(
+                        tile.getIntent().getComponent().getClassName())
+                    || "org.lineageos.lineageparts.input.ButtonSettings".equals(
+                        tile.getIntent().getComponent().getClassName())
+                    || "org.lineageos.lineageparts.profiles.ProfilesSettings".equals(
+                        tile.getIntent().getComponent().getClassName()))) {
             return false;
         }
         return super.displayTile(tile);
