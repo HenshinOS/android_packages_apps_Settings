@@ -51,7 +51,7 @@ class HenshinSetupChrome : Application.ActivityLifecycleCallbacks {
         if (!HenshinPages.isSetupEnabled(activity)) return
         val layout = activity.window.decorView.findGlifLayout() ?: return
         if (HenshinPages.isWizard(activity) && !HenshinWizardStyle.knows(activity, layout)) return
-        activity.theme.applyStyle(R.style.ThemeOverlay_Ios_SetupDialogs, /* force= */ true)
+        activity.theme.applyStyle(R.style.ThemeOverlay_Henshin_SetupDialogs, /* force= */ true)
     }
 
     override fun onActivityResumed(activity: Activity) {
@@ -61,7 +61,7 @@ class HenshinSetupChrome : Application.ActivityLifecycleCallbacks {
         val isWizard = HenshinPages.isWizard(activity)
         if (isWizard && !HenshinWizardStyle.knows(activity, layout)) return
         // On the first start there is no layout yet where a fragment brings it.
-        activity.theme.applyStyle(R.style.ThemeOverlay_Ios_SetupDialogs, /* force= */ true)
+        activity.theme.applyStyle(R.style.ThemeOverlay_Henshin_SetupDialogs, /* force= */ true)
         val style = if (isWizard) HenshinWizardStyle(activity, layout) else PlainStyle(activity, layout)
         layout.setTag(R.id.henshin_setup_chrome, style)
         style.attach()

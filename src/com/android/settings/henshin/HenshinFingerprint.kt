@@ -551,8 +551,8 @@ class HenshinSensorView(context: Context, attrs: AttributeSet? = null) : View(co
         fun applyRingColors(activity: Activity) {
             if (!HenshinPages.isSetupEnabled(activity)) return
             activity.theme.applyStyle(
-                if (HenshinPages.isWizard(activity)) R.style.ThemeOverlay_Ios_Udfps_Wizard
-                else R.style.ThemeOverlay_Ios_Udfps,
+                if (HenshinPages.isWizard(activity)) R.style.ThemeOverlay_Henshin_Udfps_Wizard
+                else R.style.ThemeOverlay_Henshin_Udfps,
                 /* force= */ true,
             )
         }
