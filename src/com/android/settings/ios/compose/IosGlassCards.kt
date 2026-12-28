@@ -224,13 +224,15 @@ private fun GlassSample(
     val tileShape = RoundedRectangle(corner)
     val pillShape = RoundedRectangle(24.dp)
     val surface = MaterialTheme.colorScheme.surface
+    // Keep preview glass translucent so blur, refraction, and grid lines show through vividly.
+    // GlassStyle.Liquid defaults tintAlpha to 1f (opaque surface fallback in SystemUI).
+    val previewAlpha = (style.tintAlpha * 0.34f).coerceIn(0f, 0.55f)
     val ground =
-        style.surfaceColor?.let(::Color)
-            ?: (style.tint?.let(::Color) ?: surface).let {
-                it.copy(alpha = (it.alpha * style.tintAlpha).coerceIn(0f, 1f))
-            }
-    val textPrimary = if (night) Color(0xFFF8FAFC) else Color(0xFF0F172A)
-    val textSecondary = if (night) Color(0xFFCBD5E1) else Color(0xFF334155)
+        (style.surfaceColor?.let(::Color) ?: style.tint?.let(::Color) ?: surface).copy(
+            alpha = previewAlpha
+        )
+    val textPrimary = if (night) Color(0xFFFFFFFF) else Color(0xFF0F172A)
+    val textSecondary = if (night) Color(0xFFE2E8F0) else Color(0xFF1E293B)
     var offsetX by remember { mutableFloatStateOf(with(density) { 14.dp.toPx() }) }
     var offsetY by remember { mutableFloatStateOf(with(density) { 26.dp.toPx() }) }
     val tileW = 166.dp

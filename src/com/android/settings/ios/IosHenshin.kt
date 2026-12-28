@@ -26,6 +26,7 @@ import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.PathParser
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
@@ -102,6 +103,8 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
 class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 
     private val letter = PathParser.createPathFromPathData(LETTER)
+    private val emblem = ContextCompat.getDrawable(context, R.drawable.henshin_orbital_mark)
+    private val emblemRect = RectF(100f, 10f, 300f, 210f)
     private val ring =
         RectF(
             RING_X - RING_WIDTH / 2,
@@ -150,10 +153,10 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
                     ring.right,
                     0f,
                     intArrayOf(
-                        0xFF6DB3FF.toInt(),
-                        0xFF23508F.toInt(),
-                        0xFF4C9BFF.toInt(),
-                        0xFF9CCBFF.toInt(),
+                        0xFF14B8A6.toInt(),
+                        0xFF1D4ED8.toInt(),
+                        0xFF2563EB.toInt(),
+                        0xFF2DD4BF.toInt(),
                     ),
                     floatArrayOf(0f, .3f, .7f, 1f),
                     Shader.TileMode.CLAMP,
@@ -240,7 +243,15 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
         canvas.translate((width - WIDTH * scale) / 2, (height - HEIGHT * scale) / 2)
         canvas.scale(scale, scale)
         drawOrbit(canvas, front = false)
-        canvas.drawPath(letter, metal)
+        emblem?.let { d ->
+            d.setBounds(
+                emblemRect.left.toInt(),
+                emblemRect.top.toInt(),
+                emblemRect.right.toInt(),
+                emblemRect.bottom.toInt(),
+            )
+            d.draw(canvas)
+        } ?: canvas.drawPath(letter, metal)
         // Left to right in the upper half of the orbit, when the light is in front.
         val turn = ((angle % 360f) + 360f) % 360f
         if (turn > 180f) {
@@ -248,7 +259,10 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
             shift.setTranslate(x, 0f)
             sheenShader.setLocalMatrix(shift)
             sheen.shader = sheenShader
-            canvas.drawPath(letter, sheen)
+            canvas.save()
+            canvas.clipRect(emblemRect)
+            if (emblem == null) canvas.drawPath(letter, sheen)
+            canvas.restore()
         }
         drawOrbit(canvas, front = true)
     }
@@ -309,7 +323,7 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
         const val DURATION_MS = 6500L
         const val TAIL_STEPS = 22
         const val TAIL_DEGREES = 3.2f
-        const val GLOW = 0xFF4C9BFF.toInt()
+        const val GLOW = 0xFF14B8A6.toInt()
     }
 }
 
