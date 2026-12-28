@@ -8,9 +8,6 @@
     android:key="ios_glass_settings" android:title="@string/ios_glass_title">
     <com.android.settingslib.widget.UntitledPreferenceCategory>
         <com.android.settings.spa.preference.ComposePreference
-            android:key="ios_glass_preview"
-            settings:searchable="false" />
-        <com.android.settings.spa.preference.ComposePreference
             android:key="ios_glass_shape"
             settings:searchable="false" />
         <com.android.settings.spa.preference.ComposePreference

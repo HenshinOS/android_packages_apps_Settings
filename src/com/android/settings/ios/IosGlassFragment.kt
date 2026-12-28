@@ -9,10 +9,16 @@ import android.app.settings.SettingsEnums
 import android.content.Context
 import android.os.Bundle
 import android.provider.Settings
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.dashboard.DashboardFragment
@@ -24,6 +30,7 @@ import com.android.settings.ios.compose.GlassRefractionCard
 import com.android.settings.ios.compose.GlassShapeCard
 import com.android.settings.ios.compose.GlassShadowCard
 import com.android.settings.spa.preference.ComposePreference
+import com.android.settings.ios.compose.IosSettingsTheme
 
 class IosGlassFragment : DashboardFragment() {
     override fun getLogTag() = "IosGlass"
@@ -34,14 +41,19 @@ class IosGlassFragment : DashboardFragment() {
 
     private lateinit var editor: IosGlassEditor
 
+    private fun ensureEditor(savedInstanceState: Bundle?) {
+        if (!::editor.isInitialized) {
+            editor =
+                IosGlassEditor(
+                    savedInstanceState?.getString(STYLE_STATE)?.let { GlassStyle.parse(it) }
+                        ?: readStyle(requireContext())
+                )
+        }
+    }
+
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
-        editor =
-            IosGlassEditor(
-                savedInstanceState?.getString(STYLE_STATE)?.let { GlassStyle.parse(it) }
-                    ?: readStyle(requireContext())
-            )
-        card("ios_glass_preview") { GlassPreviewCard(it) }
+        ensureEditor(savedInstanceState)
         card("ios_glass_shape") { GlassShapeCard(it) }
         card("ios_glass_refraction") { GlassRefractionCard(it) }
         card("ios_glass_colors") { GlassColorsCard(it) }
@@ -63,12 +75,55 @@ class IosGlassFragment : DashboardFragment() {
         }
     }
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View {
+        ensureEditor(savedInstanceState)
+        val listRoot = super.onCreateView(inflater, container, savedInstanceState)
+        val wrapper =
+            LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams =
+                    ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                    )
+            }
+        val preview =
+            ComposeView(requireContext()).apply {
+                setViewCompositionStrategy(
+                    ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+                )
+                setContent { IosSettingsTheme { GlassPreviewCard(editor) } }
+            }
+        wrapper.addView(
+            preview,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+            ),
+        )
+        wrapper.addView(
+            listRoot,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                0,
+                1f,
+            ),
+        )
+        return wrapper
+    }
+
     private fun card(key: String, content: @Composable (IosGlassEditor) -> Unit) {
         findPreference<ComposePreference>(key)?.setContent { content(editor) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString(STYLE_STATE, editor.style.toText())
+        if (::editor.isInitialized) {
+            outState.putString(STYLE_STATE, editor.style.toText())
+        }
         super.onSaveInstanceState(outState)
     }
 

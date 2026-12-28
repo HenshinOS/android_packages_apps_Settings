@@ -7,7 +7,20 @@ package com.android.settings.ios.compose
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -99,11 +112,45 @@ private fun glassTitle(field: GlassColorField): String =
         }
     )
 
-/** The preview of the glass as it is now, and the presets that fill the page. */
+/** Sticky live preview of the glass: draggable tile, volume pill, scene/theme chips, and presets. */
 @Composable
 fun GlassPreviewCard(editor: IosGlassEditor) {
     val style = editor.style
+    val systemNight = isSystemInDarkTheme()
+    var previewDark by remember(systemNight) { mutableStateOf(systemNight) }
+    var gridScene by remember { mutableStateOf(true) }
     IosCategory {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PreviewChip(
+                label = stringResource(R.string.ios_glass_bg_soft),
+                selected = !gridScene,
+                onClick = { gridScene = false },
+            )
+            PreviewChip(
+                label = stringResource(R.string.ios_glass_bg_grid),
+                selected = gridScene,
+                onClick = { gridScene = true },
+            )
+            PreviewChip(
+                label =
+                    stringResource(
+                        if (previewDark) R.string.ios_glass_theme_dark
+                        else R.string.ios_glass_theme_light
+                    ),
+                selected = previewDark,
+                onClick = { previewDark = !previewDark },
+            )
+        }
+        GlassSample(
+            style = style,
+            night = previewDark,
+            grid = gridScene,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
         GlassChoiceRow(
             title = stringResource(R.string.ios_glass_preset),
             choices =
@@ -124,15 +171,39 @@ fun GlassPreviewCard(editor: IosGlassEditor) {
                     }
             },
         )
-        GlassSample(style, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
     }
 }
 
-/** One block of glass over a picture, which answers a press as the style asks. */
 @Composable
-private fun GlassSample(style: GlassStyle, modifier: Modifier = Modifier) {
-    val night = isSystemInDarkTheme()
-    val scene: DrawScope.() -> Unit = remember(night) { { drawScene(night) } }
+private fun PreviewChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    val bg =
+        if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.surfaceVariant
+    val fg =
+        if (selected) MaterialTheme.colorScheme.onPrimary
+        else MaterialTheme.colorScheme.onSurfaceVariant
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelSmall,
+        color = fg,
+        modifier =
+            Modifier.clip(RoundedCornerShape(10.dp))
+                .background(bg)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+    )
+}
+
+/** Interactive preview scene with a draggable Control Center tile and a volume pill. */
+@Composable
+private fun GlassSample(
+    style: GlassStyle,
+    night: Boolean,
+    grid: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
+    val scene: DrawScope.() -> Unit = remember(night, grid) { { drawScene(night, grid) } }
     val backdrop = rememberCanvasBackdrop(scene)
     val interaction = remember { MutableInteractionSource() }
     val isPressed by interaction.collectIsPressedAsState()
@@ -150,136 +221,247 @@ private fun GlassSample(style: GlassStyle, modifier: Modifier = Modifier) {
             label = "glassSink",
         )
     val corner = IosGlassIntensity.corner(style.corner)
-    val shape = RoundedRectangle(corner)
+    val tileShape = RoundedRectangle(corner)
+    val pillShape = RoundedRectangle(24.dp)
     val surface = MaterialTheme.colorScheme.surface
     val ground =
         style.surfaceColor?.let(::Color)
             ?: (style.tint?.let(::Color) ?: surface).let {
                 it.copy(alpha = (it.alpha * style.tintAlpha).coerceIn(0f, 1f))
             }
-    Box(
-        modifier
-            .fillMaxWidth()
-            .height(190.dp)
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-                translationY = sink.dp.toPx()
-            }
-            .drawBackdrop(
-                backdrop = backdrop,
-                shape = { shape },
-                effects = {
-                    blur(style.blur.dp.toPx())
-                    lens(
-                        style.refractionHeight.dp.toPx(),
-                        style.refractionAmount.dp.toPx(),
-                        depthEffect = style.depth,
-                        chromaticAberration = style.chromaticAberration,
-                    )
-                    colorControls(
-                        brightness = style.brightness,
-                        contrast = style.contrast,
-                        saturation = style.saturation,
-                    )
-                },
-                highlight = {
-                    if (!style.highlight) null
-                    else
-                        Highlight(
-                            width = style.highlightWidth.dp,
-                            blurRadius = style.highlightBlur.dp,
-                            alpha =
-                                if (night) style.highlightAlpha * .8f else style.highlightAlpha,
-                            style =
-                                style.highlightColor?.let { HighlightStyle.Default(color = Color(it)) }
-                                    ?: HighlightStyle.Default,
-                        )
-                },
-                shadow = {
-                    if (!style.shadow) null
-                    else
-                        Shadow(
-                            radius = style.shadowRadius.dp,
-                            offset = DpOffset(0.dp, style.shadowOffset.dp),
-                            color =
-                                (style.shadowColor?.let(::Color) ?: Color(0xFF0B1220)).copy(
-                                    alpha =
-                                        if (night) style.shadowAlpha * .6f else style.shadowAlpha
-                                ),
-                        )
-                },
-                onDrawSurface = { drawRect(ground) },
-                onDrawFront = {
-                    if (style.border) {
-                        val edge = style.borderColor?.let(::Color) ?: Color.White.copy(alpha = .35f)
-                        val line = 1.dp.toPx()
-                        drawRoundRect(
-                            color = edge.copy(alpha = edge.alpha * style.borderAlpha),
-                            topLeft = Offset(line / 2, line / 2),
-                            size = Size(size.width - line, size.height - line),
-                            cornerRadius = CornerRadius(corner.toPx()),
-                            style = Stroke(line),
-                        )
-                    }
-                    if (isPressed && style.touchHighlight) {
-                        drawRoundRect(
-                            color = Color.White.copy(alpha = .1f),
-                            cornerRadius = CornerRadius(corner.toPx()),
-                        )
-                    }
-                },
-            )
-            .clip(shape)
-            .clickable(interactionSource = interaction, indication = null) {}
+    val textPrimary = if (night) Color(0xFFF8FAFC) else Color(0xFF0F172A)
+    val textSecondary = if (night) Color(0xFFCBD5E1) else Color(0xFF334155)
+    var offsetX by remember { mutableFloatStateOf(with(density) { 14.dp.toPx() }) }
+    var offsetY by remember { mutableFloatStateOf(with(density) { 26.dp.toPx() }) }
+    val tileW = 166.dp
+    val tileH = 92.dp
+
+    BoxWithConstraints(
+        modifier.fillMaxWidth().height(172.dp).clip(RoundedRectangleShape(18.dp))
     ) {
-        Column(Modifier.padding(horizontal = 22.dp, vertical = 24.dp)) {
+        val maxXPx = with(density) { (maxWidth - tileW - 8.dp).toPx().coerceAtLeast(0f) }
+        val maxYPx = with(density) { (maxHeight - tileH - 8.dp).toPx().coerceAtLeast(0f) }
+
+        // Background scene drawn via rememberCanvasBackdrop (reused by both glass surfaces)
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize(), onDraw = scene)
+
+        // Volume pill reference (stationary right-bottom)
+        Box(
+            Modifier.align(Alignment.BottomEnd)
+                .padding(end = 14.dp, bottom = 14.dp)
+                .width(134.dp)
+                .height(44.dp)
+                .drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { pillShape },
+                    effects = {
+                        blur(style.blur.dp.toPx())
+                        lens(
+                            style.refractionHeight.dp.toPx(),
+                            style.refractionAmount.dp.toPx(),
+                            depthEffect = style.depth,
+                            chromaticAberration = style.chromaticAberration,
+                        )
+                        colorControls(
+                            brightness = style.brightness,
+                            contrast = style.contrast,
+                            saturation = style.saturation,
+                        )
+                    },
+                    onDrawSurface = { drawRect(ground) },
+                    onDrawFront = {
+                        if (style.border) {
+                            val edge =
+                                style.borderColor?.let(::Color) ?: Color.White.copy(alpha = .35f)
+                            val line = 1.dp.toPx()
+                            drawRoundRect(
+                                color = edge.copy(alpha = edge.alpha * style.borderAlpha),
+                                topLeft = Offset(line / 2, line / 2),
+                                size = Size(size.width - line, size.height - line),
+                                cornerRadius = CornerRadius(24.dp.toPx()),
+                                style = Stroke(line),
+                            )
+                        }
+                    },
+                )
+                .clip(pillShape),
+            contentAlignment = Alignment.Center,
+        ) {
             Text(
-                text = stringResource(R.string.ios_glass_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                text = stringResource(R.string.ios_glass_preview_pill),
+                style = MaterialTheme.typography.labelMedium,
+                color = textPrimary,
             )
-            Text(
-                text = stringResource(R.string.ios_glass_hint),
-                modifier = Modifier.padding(top = 6.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        }
+
+        // Draggable Control Center tile
+        Box(
+            Modifier.offset { IntOffset(offsetX.roundToInt(), offsetY.roundToInt()) }
+                .size(width = tileW, height = tileH)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                    translationY = sink.dp.toPx()
+                }
+                .pointerInput(maxXPx, maxYPx) {
+                    detectDragGestures { change, dragAmount ->
+                        change.consume()
+                        offsetX = (offsetX + dragAmount.x).coerceIn(0f, maxXPx)
+                        offsetY = (offsetY + dragAmount.y).coerceIn(0f, maxYPx)
+                    }
+                }
+                .drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { tileShape },
+                    effects = {
+                        blur(style.blur.dp.toPx())
+                        lens(
+                            style.refractionHeight.dp.toPx(),
+                            style.refractionAmount.dp.toPx(),
+                            depthEffect = style.depth,
+                            chromaticAberration = style.chromaticAberration,
+                        )
+                        colorControls(
+                            brightness = style.brightness,
+                            contrast = style.contrast,
+                            saturation = style.saturation,
+                        )
+                    },
+                    highlight = {
+                        if (!style.highlight) null
+                        else
+                            Highlight(
+                                width = style.highlightWidth.dp,
+                                blurRadius = style.highlightBlur.dp,
+                                alpha =
+                                    if (night) style.highlightAlpha * .8f else style.highlightAlpha,
+                                style =
+                                    style.highlightColor?.let {
+                                        HighlightStyle.Default(color = Color(it))
+                                    } ?: HighlightStyle.Default,
+                            )
+                    },
+                    shadow = {
+                        if (!style.shadow) null
+                        else
+                            Shadow(
+                                radius = style.shadowRadius.dp,
+                                offset = DpOffset(0.dp, style.shadowOffset.dp),
+                                color =
+                                    (style.shadowColor?.let(::Color) ?: Color(0xFF0B1220)).copy(
+                                        alpha =
+                                            if (night) style.shadowAlpha * .6f
+                                            else style.shadowAlpha
+                                    ),
+                            )
+                    },
+                    onDrawSurface = { drawRect(ground) },
+                    onDrawFront = {
+                        if (style.border) {
+                            val edge =
+                                style.borderColor?.let(::Color) ?: Color.White.copy(alpha = .35f)
+                            val line = 1.dp.toPx()
+                            drawRoundRect(
+                                color = edge.copy(alpha = edge.alpha * style.borderAlpha),
+                                topLeft = Offset(line / 2, line / 2),
+                                size = Size(size.width - line, size.height - line),
+                                cornerRadius = CornerRadius(corner.toPx()),
+                                style = Stroke(line),
+                            )
+                        }
+                        if (isPressed && style.touchHighlight) {
+                            drawRoundRect(
+                                color = Color.White.copy(alpha = .1f),
+                                cornerRadius = CornerRadius(corner.toPx()),
+                            )
+                        }
+                    },
+                )
+                .clip(tileShape)
+                .clickable(interactionSource = interaction, indication = null) {}
+        ) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        Modifier.size(30.dp).clip(CircleShape).background(Color(0xFF007AFF)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("W", style = MaterialTheme.typography.labelMedium, color = Color.White)
+                    }
+                    Column {
+                        Text(
+                            text = stringResource(R.string.ios_glass_preview_tile_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = textPrimary,
+                        )
+                        Text(
+                            text = stringResource(R.string.ios_glass_preview_tile_status),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = textSecondary,
+                        )
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.ios_glass_preview_drag_hint),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = textSecondary,
+                )
+            }
         }
     }
 }
 
-/** A lively picture behind the glass: color, light and lines to bend. */
-private fun DrawScope.drawScene(night: Boolean) {
-    drawRect(if (night) Color(0xFF161D2B) else Color(0xFFE9F0FA))
+/** A lively picture behind the glass: color, light, and optional high-contrast grid lines to bend. */
+private fun DrawScope.drawScene(night: Boolean, grid: Boolean) {
+    drawRect(if (night) Color(0xFF0F172A) else Color(0xFFE6EEFA))
     drawCircle(
-        color = Color(0xFF4C98F7).copy(alpha = .85f),
+        color = Color(0xFF3B82F6).copy(alpha = .85f),
         radius = size.minDimension * .62f,
-        center = Offset(size.width * .16f, size.height * .2f),
+        center = Offset(size.width * .16f, size.height * .22f),
     )
     drawCircle(
-        color = Color(0xFFFFB86B).copy(alpha = .85f),
-        radius = size.minDimension * .58f,
+        color = Color(0xFF14B8A6).copy(alpha = .75f),
+        radius = size.minDimension * .55f,
+        center = Offset(size.width * .56f, size.height * .82f),
+    )
+    drawCircle(
+        color = Color(0xFFF59E0B).copy(alpha = .78f),
+        radius = size.minDimension * .48f,
         center = Offset(size.width * .92f, size.height * .88f),
     )
     drawCircle(
-        color = Color(0xFFB388FF).copy(alpha = .7f),
-        radius = size.minDimension * .4f,
-        center = Offset(size.width * .74f, size.height * .08f),
+        color = Color(0xFF8B5CF6).copy(alpha = .72f),
+        radius = size.minDimension * .42f,
+        center = Offset(size.width * .78f, size.height * .10f),
     )
-    val bar = Color.White.copy(alpha = if (night) .26f else .72f)
-    for (i in 0..3) {
-        drawRoundRect(
-            color = bar,
-            topLeft = Offset(size.width * .1f, size.height * (.2f + i * .2f)),
-            size = Size(size.width * (.52f - i * .06f), size.height * .06f),
-            cornerRadius = CornerRadius(size.height * .03f),
+    if (grid) {
+        val lineColor = (if (night) Color.White else Color(0xFF0F172A)).copy(alpha = if (night) .18f else .14f)
+        val step = size.height / 6f
+        var x = step
+        while (x < size.width) {
+            drawLine(lineColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 2f)
+            x += step
+        }
+        var y = step
+        while (y < size.height) {
+            drawLine(lineColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 2f)
+            y += step
+        }
+        drawLine(
+            Color.White.copy(alpha = if (night) .45f else .75f),
+            Offset(size.width * .08f, size.height * .92f),
+            Offset(size.width * .88f, size.height * .08f),
+            strokeWidth = 6f,
+            cap = StrokeCap.Round,
         )
     }
     drawCircle(
-        color = Color.White.copy(alpha = if (night) .5f else .9f),
-        radius = size.minDimension * .07f,
-        center = Offset(size.width * .82f, size.height * .55f),
+        color = Color.White.copy(alpha = if (night) .55f else .9f),
+        radius = size.minDimension * .08f,
+        center = Offset(size.width * .85f, size.height * .26f),
     )
 }
 

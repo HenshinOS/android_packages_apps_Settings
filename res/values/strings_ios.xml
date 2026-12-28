@@ -506,4 +506,12 @@
     <string name="ios_magic_bar_cat_ringer">Ring, vibrate &amp; silent</string>
     <string name="ios_magic_bar_cat_privacy">Camera, mic &amp; location</string>
     <string name="ios_magic_bar_cat_rotation">Rotation lock</string>
+    <string name="ios_glass_bg_soft">Soft</string>
+    <string name="ios_glass_bg_grid">Grid</string>
+    <string name="ios_glass_theme_dark">Dark</string>
+    <string name="ios_glass_theme_light">Light</string>
+    <string name="ios_glass_preview_tile_title">Wi-Fi</string>
+    <string name="ios_glass_preview_tile_status">Connected</string>
+    <string name="ios_glass_preview_pill">Volume · 70%</string>
+    <string name="ios_glass_preview_drag_hint">Drag tile to test lens</string>
 </resources>

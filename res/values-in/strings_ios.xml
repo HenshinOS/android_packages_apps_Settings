@@ -402,4 +402,12 @@
     <string name="ios_magic_bar_cat_ringer">Dering, getar &amp; hening</string>
     <string name="ios_magic_bar_cat_privacy">Kamera, mikrofon &amp; lokasi</string>
     <string name="ios_magic_bar_cat_rotation">Kunci rotasi</string>
+    <string name="ios_glass_bg_soft">Halus</string>
+    <string name="ios_glass_bg_grid">Grid</string>
+    <string name="ios_glass_theme_dark">Gelap</string>
+    <string name="ios_glass_theme_light">Terang</string>
+    <string name="ios_glass_preview_tile_title">Wi-Fi</string>
+    <string name="ios_glass_preview_tile_status">Terhubung</string>
+    <string name="ios_glass_preview_pill">Volume · 70%</string>
+    <string name="ios_glass_preview_drag_hint">Geser tile untuk uji lensa</string>
 </resources>
