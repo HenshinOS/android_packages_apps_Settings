@@ -12,6 +12,7 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.widget.LinearLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -81,10 +82,16 @@ class IosGlassFragment : DashboardFragment() {
         savedInstanceState: Bundle?,
     ): View {
         ensureEditor(savedInstanceState)
+        val ctx = requireContext()
+        val pageBg = ctx.getColor(R.color.ios_bg)
+        val density = resources.displayMetrics.density
         val listRoot = super.onCreateView(inflater, container, savedInstanceState)
         val wrapper =
-            LinearLayout(requireContext()).apply {
+            LinearLayout(ctx).apply {
                 orientation = LinearLayout.VERTICAL
+                clipChildren = true
+                clipToPadding = true
+                setBackgroundColor(pageBg)
                 layoutParams =
                     ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -92,12 +99,18 @@ class IosGlassFragment : DashboardFragment() {
                     )
             }
         val preview =
-            ComposeView(requireContext()).apply {
+            ComposeView(ctx).apply {
+                setBackgroundColor(pageBg)
+                elevation = 8f * density
+                translationZ = 8f * density
+                clipToOutline = true
+                outlineProvider = ViewOutlineProvider.BOUNDS
                 setViewCompositionStrategy(
                     ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
                 )
                 setContent { IosSettingsTheme { GlassPreviewCard(editor) } }
             }
+        clipScrollHierarchy(listRoot)
         wrapper.addView(
             preview,
             LinearLayout.LayoutParams(
@@ -114,6 +127,30 @@ class IosGlassFragment : DashboardFragment() {
             ),
         )
         return wrapper
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        // Re-apply strict bounds clipping after SettingsPreferenceFragment configures RecyclerView.
+        listView?.let { clipBoundsStrictly(it) }
+        view.findViewById<ViewGroup>(android.R.id.list_container)?.let {
+            clipBoundsStrictly(it)
+        }
+        view.findViewById<ViewGroup>(R.id.container_material)?.let { clipBoundsStrictly(it) }
+    }
+
+    private fun clipScrollHierarchy(root: View) {
+        if (root is ViewGroup) clipBoundsStrictly(root)
+        root.findViewById<ViewGroup>(android.R.id.list_container)?.let {
+            clipBoundsStrictly(it)
+        }
+    }
+
+    private fun clipBoundsStrictly(group: ViewGroup) {
+        group.clipChildren = true
+        group.clipToPadding = true
+        group.clipToOutline = true
+        group.outlineProvider = ViewOutlineProvider.BOUNDS
     }
 
     private fun card(key: String, content: @Composable (IosGlassEditor) -> Unit) {

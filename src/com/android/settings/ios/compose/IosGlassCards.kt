@@ -239,7 +239,11 @@ private fun GlassSample(
     val tileH = 92.dp
 
     BoxWithConstraints(
-        modifier.fillMaxWidth().height(172.dp).clip(RoundedCornerShape(18.dp))
+        modifier
+            .fillMaxWidth()
+            .height(172.dp)
+            .graphicsLayer { clip = true }
+            .clip(RoundedCornerShape(18.dp))
     ) {
         val maxXPx = with(density) { (maxWidth - tileW - 8.dp).toPx().coerceAtLeast(0f) }
         val maxYPx = with(density) { (maxHeight - tileH - 8.dp).toPx().coerceAtLeast(0f) }
