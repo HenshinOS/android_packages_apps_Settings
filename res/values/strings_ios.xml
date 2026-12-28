@@ -314,7 +314,7 @@
     <string name="ios_update_base">Base</string>
     <string name="ios_update_built">Build Date</string>
     <string name="ios_update_file">Install from File</string>
-    <string name="ios_update_file_note">Opens the updater of LineageOS, which installs the file. Updates that it finds online are builds of LineageOS, not of HenshinOS.</string>
+    <string name="ios_update_file_note">Opens the local updater to install a downloaded HenshinOS package.</string>
 
     <!-- Empty result of a search in a list -->
     <string name="ios_search_no_results">No Results for “%1$s”</string>
