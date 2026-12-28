@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAlertDialogContent
+import com.android.settings.henshin.compose.HenshinAlertDialogContent
 import com.android.settingslib.spa.SpaDialogWindowTypeActivity
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
 import com.android.settingslib.wifi.WifiUtils
@@ -94,7 +94,7 @@ class SatelliteWarningDialogActivity : SpaDialogWindowTypeActivity() {
 
     @Composable
     override fun Content() {
-        IosAlertDialogContent(
+        HenshinAlertDialogContent(
             dismissButton = null,
             confirmButton = AlertDialogButton(
                 getButtonString()

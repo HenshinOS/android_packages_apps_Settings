@@ -28,7 +28,7 @@ import com.android.settings.R
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.applications.intentpicker.AppLaunchSettings
 import com.android.settings.applications.intentpicker.IntentPickerUtils
-import com.android.settings.ios.compose.IosPreference
+import com.android.settings.henshin.compose.HenshinPreference
 import com.android.settingslib.applications.AppUtils
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.asUser
@@ -49,7 +49,7 @@ fun AppOpenByDefaultPreference(app: ApplicationInfo) {
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder),
     )
-    IosPreference(object : PreferenceModel {
+    HenshinPreference(object : PreferenceModel {
         override val title = stringResource(R.string.launch_by_default)
         override val summary = { summary }
         override val enabled = { presenter.isEnabled() }

@@ -25,9 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.flags.Flags
-import com.android.settings.ios.compose.IosAppListItem
-import com.android.settings.ios.compose.IosAppList
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppListItem
+import com.android.settings.henshin.compose.HenshinAppList
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -71,10 +71,10 @@ object AllAppListPageProvider : SettingsPageProvider {
 
 @Composable
 fun AllAppListPage(
-    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { IosAppList() },
+    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { HenshinAppList() },
 ) {
     val resetAppDialogPresenter = rememberResetAppDialogPresenter()
-    IosAppListPage(
+    HenshinAppListPage(
         title = stringResource(R.string.all_apps),
         listModel = rememberContext(::AllAppListModel),
         showInstantApps = true,
@@ -162,7 +162,7 @@ class AllAppListModel(
         val enabled =
             !android.multiuser.Flags.hsuAppManagement() ||
                 HsuUtils.canControlHsuApp(context, record.app)
-        IosAppListItem(
+        HenshinAppListItem(
             onClick = if (enabled) AppInfoSettingsProvider.navigator(app = record.app) else null,
             enabled = enabled,
         )

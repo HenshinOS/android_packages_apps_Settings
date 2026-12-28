@@ -28,9 +28,9 @@ import com.android.settings.Utils
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.fuelgauge.AdvancedPowerUsageDetail
 import com.android.settings.fuelgauge.BatteryOptimizeUtils
-import com.android.settings.ios.compose.IosAppListItem
-import com.android.settings.ios.compose.IosAppList
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppListItem
+import com.android.settings.henshin.compose.HenshinAppList
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settings.spa.app.AppRecordWithSize
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.spa.app.rememberResetAppDialogPresenter
@@ -75,9 +75,9 @@ object BatteryOptimizationModeAppListPageProvider : SettingsPageProvider {
 
 @Composable
 fun BatteryOptimizationModeAppList(
-    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { IosAppList() },
+    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { HenshinAppList() },
 ) {
-    IosAppListPage(
+    HenshinAppListPage(
         title = stringResource(R.string.app_battery_usage_title),
         listModel = rememberContext(::BatteryOptimizationModeAppListModel),
         appList = appList,
@@ -138,7 +138,7 @@ class BatteryOptimizationModeAppListModel(
 
     @Composable
     override fun AppListItemModel<AppRecordWithSize>.AppItem() {
-        IosAppListItem(onClick = {
+        HenshinAppListItem(onClick = {
             val args = bundleOf(
                 AdvancedPowerUsageDetail.EXTRA_PACKAGE_NAME to record.app.packageName,
                 AdvancedPowerUsageDetail.EXTRA_POWER_USAGE_PERCENT to Utils.formatPercentage(0),

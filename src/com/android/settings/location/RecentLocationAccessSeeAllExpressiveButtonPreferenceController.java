@@ -20,7 +20,7 @@ import android.content.Context;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.core.SubSettingLauncher;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settingslib.widget.SectionButtonPreference;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
@@ -66,7 +66,7 @@ public class RecentLocationAccessSeeAllExpressiveButtonPreferenceController exte
         if (mPreference != null) {
             // The iOS page ends the list of recent apps with a row instead.
             mPreference.setVisible(enabled && SettingsThemeHelper.isExpressiveTheme(mContext)
-                    && !IosPages.isEnabled(mContext));
+                    && !HenshinPages.isEnabled(mContext));
         }
     }
 }

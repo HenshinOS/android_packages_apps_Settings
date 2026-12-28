@@ -35,7 +35,7 @@ import com.android.settings.SettingsActivity;
 import com.android.settings.SetupWizardUtils;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.accessibility.PreferenceAdapterInSuw;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.utils.SettingsDividerItemDecoration;
 
 import com.google.android.setupdesign.GlifPreferenceLayout;
@@ -162,8 +162,8 @@ public class ChooseLockPatternSize extends SettingsActivity {
 
         @Override
         protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {
-            if ((!IosPages.isSetupEnabled(requireActivity())
-                    || IosPages.isWizard(requireActivity()))
+            if ((!HenshinPages.isSetupEnabled(requireActivity())
+                    || HenshinPages.isWizard(requireActivity()))
                     && ThemeHelper.shouldApplyGlifExpressiveStyle(requireContext())) {
                 return new PreferenceAdapterInSuw(preferenceScreen);
             }

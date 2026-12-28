@@ -38,7 +38,7 @@ import com.android.settings.R;
 import com.android.settings.RingtonePreference;
 import com.android.settings.core.OnActivityResultListener;
 import com.android.settings.dashboard.DashboardFragment;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
@@ -93,7 +93,7 @@ public class ConfigureNotificationSettings extends DashboardFragment implements
     @Override
     protected void displayResourceTilesToScreen(PreferenceScreen screen) {
         super.displayResourceTilesToScreen(screen);
-        if (!IosPages.isEnabled(screen.getContext())) {
+        if (!HenshinPages.isEnabled(screen.getContext())) {
             return;
         }
         Preference lock = screen.findPreference("configure_notifications_lock");
@@ -113,7 +113,7 @@ public class ConfigureNotificationSettings extends DashboardFragment implements
             return;
         }
         PreferenceCategory alerts = new PreferenceCategory(screen.getContext());
-        alerts.setTitle(R.string.ios_important_alerts);
+        alerts.setTitle(R.string.henshin_important_alerts);
         for (String key : List.of("flash_notifications_preference",
                 "app_and_notif_cell_broadcast_settings")) {
             Preference row = advanced.findPreference(key);

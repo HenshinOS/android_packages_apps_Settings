@@ -22,7 +22,7 @@ import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settings.spa.app.backgroundinstall.BackgroundInstalledAppsPageProvider
 import com.android.settings.spa.app.specialaccess.SpecialAppAccessPageProvider
 import com.android.settingslib.spa.framework.common.SettingsEntry
@@ -43,7 +43,7 @@ object AppsMainPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        IosRegularScaffold(title = getTitle(arguments)) {
+        HenshinRegularScaffold(title = getTitle(arguments)) {
             AllAppListPageProvider.buildInjectEntry().build().UiLayout()
             SpecialAppAccessPageProvider.EntryItem()
             BackgroundInstalledAppsPageProvider.EntryItem()

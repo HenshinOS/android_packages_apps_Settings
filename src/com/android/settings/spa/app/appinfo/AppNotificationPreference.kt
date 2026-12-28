@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
-import com.android.settings.ios.compose.IosPreference
+import com.android.settings.henshin.compose.HenshinPreference
 import com.android.settings.notification.app.AppNotificationSettings
 import com.android.settings.spa.notification.AppNotificationRepository
 import com.android.settings.spa.notification.IAppNotificationRepository
@@ -50,7 +50,7 @@ fun AppNotificationPreference(
     }.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder)
     )
-    IosPreference(object : PreferenceModel {
+    HenshinPreference(object : PreferenceModel {
         override val title = stringResource(R.string.notifications_label)
         override val summary = { summary }
         override val enabled = { app.installed }

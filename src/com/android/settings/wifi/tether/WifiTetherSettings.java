@@ -41,7 +41,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.SettingsActivity;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
-import com.android.settings.ios.IosPreferenceGroups;
+import com.android.settings.henshin.HenshinPreferenceGroups;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.SettingsMainSwitchBar;
@@ -283,11 +283,11 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
 
     @Override
     protected void displayResourceTilesToScreen(PreferenceScreen screen) {
-        IosPreferenceGroups.group(screen, KEY_WIFI_TETHER_NETWORK_NAME, KEY_WIFI_TETHER_SECURITY,
+        HenshinPreferenceGroups.group(screen, KEY_WIFI_TETHER_NETWORK_NAME, KEY_WIFI_TETHER_SECURITY,
                 KEY_WIFI_HOTSPOT_SECURITY, KEY_WIFI_TETHER_NETWORK_PASSWORD);
-        IosPreferenceGroups.group(screen, KEY_WIFI_TETHER_MAXIMIZE_COMPATIBILITY,
+        HenshinPreferenceGroups.group(screen, KEY_WIFI_TETHER_MAXIMIZE_COMPATIBILITY,
                 KEY_WIFI_HOTSPOT_SPEED, KEY_INSTANT_HOTSPOT);
-        IosPreferenceGroups.group(screen, KEY_WIFI_TETHER_AUTO_OFF);
+        HenshinPreferenceGroups.group(screen, KEY_WIFI_TETHER_AUTO_OFF);
         super.displayResourceTilesToScreen(screen);
     }
 

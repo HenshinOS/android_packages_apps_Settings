@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_appearance_screen"
+    android:title="@string/henshin_appearance_title">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <com.android.settings.henshin.HenshinThemePickerPreference
+            android:key="henshin_theme_picker"
+            android:selectable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_automatic"
+            android:persistent="false"
+            android:title="@string/henshin_theme_auto" />
+        <Preference
+            android:key="henshin_dark_options"
+            android:title="@string/henshin_theme_options"
+            android:fragment="com.android.settings.display.darkmode.DarkModeSettingsFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference android:key="henshin_schedule_note" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference
+            android:key="henshin_glass"
+            android:fragment="com.android.settings.henshin.HenshinGlassFragment"
+            android:title="@string/henshin_glass_title" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_status_category"
+        android:title="@string/henshin_status_style">
+        <com.android.settings.henshin.HenshinStatusStylePreference
+            android:key="henshin_status"
+            android:title="@string/henshin_status_style"
+            settings:keywords="@string/keywords_shade_panels" />
+        <Preference
+            android:key="henshin_status_bar"
+            android:title="@string/henshin_status_bar_title"
+            android:fragment="com.android.settings.henshin.HenshinStatusBarFragment" />
+        <Preference
+            android:key="henshin_magic_bar"
+            android:title="@string/henshin_magic_bar_title"
+            android:fragment="com.android.settings.henshin.HenshinMagicBarFragment" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference android:key="henshin_status_note" />
+
+    <PreferenceCategory
+        android:key="henshin_panels_category"
+        android:title="@string/shade_panels_title">
+        <com.android.settings.henshin.HenshinPanelsPreference
+            android:key="henshin_panels"
+            android:title="@string/shade_panels_title"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference android:key="henshin_panels_note" />
+
+    <PreferenceCategory
+        android:key="henshin_controls_category"
+        android:title="@string/henshin_controls_style">
+        <com.android.settings.henshin.HenshinControlsPreference
+            android:key="henshin_controls"
+            android:title="@string/henshin_controls_style"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_material_category"
+        android:title="@string/henshin_panel_material">
+        <com.android.settings.henshin.HenshinMaterialPreference
+            android:key="henshin_material"
+            android:title="@string/henshin_panel_material"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_shape_category"
+        android:title="@string/henshin_controls_shape">
+        <com.android.settings.henshin.HenshinControlsShapePreference
+            android:key="henshin_shape"
+            android:title="@string/henshin_controls_shape"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_controls_note"
+        android:title="@string/henshin_controls_note"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference
+            android:key="henshin_size"
+            android:title="@string/henshin_text_size"
+            android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_bold"
+            android:persistent="false"
+            android:title="@string/henshin_text_bold" />
+        <Preference
+            android:key="henshin_zoom"
+            android:title="@string/henshin_display_zoom"
+            android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

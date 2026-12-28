@@ -22,7 +22,7 @@ import android.os.Bundle;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
@@ -46,7 +46,7 @@ public class BatteryInfoFragment extends DashboardFragment {
     @Override
     protected int getPreferenceScreenResId() {
         // iOS style: the same rows in groups
-        return IosPages.select(getContext(), R.xml.ios_battery_info, R.xml.battery_info);
+        return HenshinPages.select(getContext(), R.xml.henshin_battery_info, R.xml.battery_info);
     }
 
     @Override

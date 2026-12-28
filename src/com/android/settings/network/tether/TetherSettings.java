@@ -59,8 +59,8 @@ import com.android.settings.Utils;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
 import com.android.settings.datausage.DataSaverBackend;
 import com.android.settings.flags.Flags;
-import com.android.settings.ios.IosCardHeaderPreference;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinCardHeaderPreference;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.wifi.WifiUtils;
 import com.android.settings.wifi.tether.WifiTetherPreferenceController;
@@ -156,7 +156,7 @@ public class TetherSettings extends RestrictedDashboardFragment
 
     @Override
     protected int getPreferenceScreenResId() {
-        return IosPages.select(getContext(), R.xml.ios_tether, R.xml.tether_prefs);
+        return HenshinPages.select(getContext(), R.xml.henshin_tether, R.xml.tether_prefs);
     }
 
     @SuppressWarnings("NullAway")
@@ -305,9 +305,9 @@ public class TetherSettings extends RestrictedDashboardFragment
         final int description = wifiManager != null && wifiManager.isStaApConcurrencySupported()
                 ? R.string.tethering_footer_info_sta_ap_concurrency
                 : R.string.tethering_footer_info;
-        if (topIntroPreference instanceof IosCardHeaderPreference) {
+        if (topIntroPreference instanceof HenshinCardHeaderPreference) {
             topIntroPreference.setSummary(description);
-            requireActivity().setTitle(R.string.ios_personal_hotspot_title);
+            requireActivity().setTitle(R.string.henshin_personal_hotspot_title);
         } else {
             topIntroPreference.setTitle(description);
         }

@@ -31,7 +31,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.core.SubSettingLauncher;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.notification.modes.ZenModesListAddModePreferenceController.ModeType;
 import com.android.settings.notification.modes.ZenModesListAddModePreferenceController.OnAddModeListener;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -73,8 +73,8 @@ public class ZenModesListFragment extends ZenModesFragmentBase {
     @Override
     protected void displayResourceTilesToScreen(PreferenceScreen screen) {
         Preference add = screen.findPreference(KEY_ADD_MODE);
-        if (add != null && IosPages.isEnabled(screen.getContext())) {
-            add.setLayoutResource(R.layout.ios_add_button);
+        if (add != null && HenshinPages.isEnabled(screen.getContext())) {
+            add.setLayoutResource(R.layout.henshin_add_button);
         }
         super.displayResourceTilesToScreen(screen);
     }

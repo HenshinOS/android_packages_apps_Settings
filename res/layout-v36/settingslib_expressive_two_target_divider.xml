@@ -17,5 +17,5 @@
     <View
         android:layout_width="1px"
         android:layout_height="28dp"
-        android:background="@color/ios_separator" />
+        android:background="@color/henshin_separator" />
 </LinearLayout>

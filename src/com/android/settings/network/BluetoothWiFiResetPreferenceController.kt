@@ -30,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.ResetNetworkRequest
 import com.android.settings.Utils
-import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
+import com.android.settings.henshin.compose.rememberIosAlertDialogPresenter
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton

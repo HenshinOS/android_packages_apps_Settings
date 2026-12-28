@@ -22,7 +22,7 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
@@ -40,7 +40,7 @@ object NotificationMainPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        IosRegularScaffold(title = getTitle(arguments)) {
+        HenshinRegularScaffold(title = getTitle(arguments)) {
             AppListNotificationsPageProvider.AllApps.EntryItem()
         }
     }

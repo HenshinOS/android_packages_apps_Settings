@@ -32,7 +32,7 @@ import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricUtils;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 
 import com.google.android.setupcompat.template.FooterBarMixin;
 import com.google.android.setupcompat.template.FooterButton;
@@ -65,10 +65,10 @@ public class FingerprintEnrollFinish extends BiometricEnrollBase {
                 mFingerprintManager.getSensorPropertiesInternal();
         mCanAssumeSfps = props != null && props.size() == 1 && props.get(0).isAnySidefpsType();
         if (mCanAssumeSfps) {
-            setContentView(IosPages.selectSetup(this, R.layout.ios_fingerprint_finish,
+            setContentView(HenshinPages.selectSetup(this, R.layout.henshin_fingerprint_finish,
                     R.layout.sfps_enroll_finish));
         } else {
-            setContentView(IosPages.selectSetup(this, R.layout.ios_fingerprint_finish,
+            setContentView(HenshinPages.selectSetup(this, R.layout.henshin_fingerprint_finish,
                     R.layout.fingerprint_enroll_finish));
         }
         setHeaderText(R.string.security_settings_fingerprint_enroll_finish_title);

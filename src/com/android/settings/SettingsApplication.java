@@ -38,7 +38,7 @@ import com.android.settings.development.DeveloperOptionsActivityLifecycle;
 import com.android.settings.flags.Flags;
 import com.android.settings.fuelgauge.BatterySettingsStorage;
 import com.android.settings.homepage.SettingsHomepageActivity;
-import com.android.settings.ios.IosSetupChrome;
+import com.android.settings.henshin.HenshinSetupChrome;
 import com.android.settings.localepicker.LocaleNotificationDataManager;
 import com.android.settings.metrics.SettingsMetricsLogger;
 import com.android.settings.msds.MSDLPlayerWrapper;
@@ -124,7 +124,7 @@ public class SettingsApplication extends Application {
         }
 
         registerActivityLifecycleCallbacks(new DeveloperOptionsActivityLifecycle());
-        registerActivityLifecycleCallbacks(new IosSetupChrome());
+        registerActivityLifecycleCallbacks(new HenshinSetupChrome());
 
         MSDLPlayerWrapper.INSTANCE.createPlayer(this);
     }

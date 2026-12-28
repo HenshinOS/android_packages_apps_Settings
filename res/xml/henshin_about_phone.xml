@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="my_device_info_pref_screen"
+    android:title="@string/henshin_about_title">
+
+    <com.android.settings.henshin.HenshinBannerPreference
+        android:key="henshin_page_header_about"
+        android:title="@string/henshin_about_header_title"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="basic_info_category">
+        <com.android.settings.widget.ValidatedEditTextPreference
+            android:key="device_name"
+            settings:layout="@layout/henshin_about_value"
+            android:widgetLayout="@layout/henshin_disclosure"
+            android:title="@string/henshin_name_title"
+            android:dialogTitle="@string/my_device_info_device_name_preference_title"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController" />
+
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_team"
+            android:widgetLayout="@layout/henshin_disclosure"
+            android:title="@string/henshin_team_title"
+            android:summary="@string/henshin_team_value"
+            android:fragment="com.android.settings.henshin.HenshinTeamFragment" />
+
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_maintainer"
+            android:title="@string/henshin_maintainer_title"
+            android:selectable="false"
+            settings:controller="com.android.settings.henshin.HenshinMaintainerController" />
+
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_version"
+            android:widgetLayout="@layout/henshin_disclosure"
+            android:title="@string/henshin_version_label"
+            android:fragment="com.android.settings.henshin.HenshinUpdateFragment"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.henshin.HenshinVersionController" />
+
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="firmware_version"
+            android:widgetLayout="@layout/henshin_disclosure"
+            android:title="@string/firmware_version"
+            android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController" />
+
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="device_model"
+            android:widgetLayout="@layout/henshin_disclosure"
+            android:title="@string/henshin_model_title"
+            android:fragment="com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.HardwareInfoPreferenceController" />
+
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="hardware_info_device_serial"
+            android:title="@string/status_serial_number"
+            android:selectable="false"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.hardwareinfo.SerialNumberPreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_storage_info"
+        settings:controller="com.android.settings.henshin.HenshinStorageInfoController">
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_capacity"
+            android:title="@string/henshin_capacity"
+            android:selectable="false" />
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_available"
+            android:title="@string/henshin_available"
+            android:selectable="false" />
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_used"
+            android:title="@string/henshin_used"
+            android:selectable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="device_identifiers_category">
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="wifi_mac_address"
+            android:title="@string/henshin_wifi_address"
+            settings:enableCopying="true" />
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="bt_address"
+            android:title="@string/henshin_bluetooth_address"
+            settings:enableCopying="true" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="henshin_android">
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="build_number"
+            android:title="@string/build_number"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController" />
+        <com.android.settings.widget.HomepagePreference
+            android:key="trusted_credentials"
+            android:icon="@drawable/henshin_glyph_safety"
+            android:title="@string/henshin_certificate_trust"
+            android:singleLineTitle="false"
+            android:fragment="com.android.settings.TrustedCredentialsSettings" />
+        <com.android.settings.widget.HomepagePreference
+            android:key="henshin_android_details"
+            android:icon="@drawable/henshin_glyph_about"
+            android:title="@string/henshin_android_details"
+            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment">
+            <extra android:name="henshin_android_details" android:value="true" />
+        </com.android.settings.widget.HomepagePreference>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <!-- Keep the group targeted by the LineageParts Contributors tile. -->
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="legal_category" />
+</PreferenceScreen>

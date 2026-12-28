@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_team_screen"
+    android:title="@string/henshin_team_title">
+    <com.android.settings.henshin.HenshinTeamBannerPreference
+        android:key="henshin_team_banner"
+        android:title="@string/henshin_team_value"
+        android:summary="@string/henshin_team_tagline"
+        settings:searchable="false" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="henshin_team_about">
+        <com.android.settings.henshin.HenshinTeamStoryPreference
+            android:key="henshin_team_story"
+            android:title="@string/henshin_team_story_title"
+            android:summary="@string/henshin_team_story"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_team_group_makers"
+        android:title="@string/henshin_team_group_makers">
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_gustyx"
+            android:title="@string/henshin_team_name_gustyx"
+            android:summary="@string/henshin_team_role_build" />
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_pavel"
+            android:title="@string/henshin_team_name_pavel"
+            android:summary="@string/henshin_team_role_tree" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_team_group_sponsors"
+        android:title="@string/henshin_team_group_sponsors">
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_zorro"
+            android:title="@string/henshin_team_name_zorro"
+            android:summary="@string/henshin_team_role_sponsor" />
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_reza"
+            android:title="@string/henshin_team_name_reza"
+            android:summary="@string/henshin_team_role_sponsor" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_team_group_testers"
+        android:title="@string/henshin_team_group_testers">
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_refan"
+            android:title="@string/henshin_team_name_refan"
+            android:summary="@string/henshin_team_role_tester" />
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_achmadh"
+            android:title="@string/henshin_team_name_achmadh"
+            android:summary="@string/henshin_team_role_tester" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_team_group_base"
+        android:title="@string/henshin_team_group_base">
+        <Preference
+            android:key="henshin_team_lineage"
+            android:icon="@drawable/henshin_lineage_logo"
+            android:title="@string/henshin_team_name_lineage"
+            android:summary="@string/henshin_team_role_lineage">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://lineageos.org" />
+        </Preference>
+        <Preference
+            android:key="henshin_team_aosp"
+            android:icon="@drawable/henshin_glyph_developer"
+            android:title="@string/henshin_team_name_aosp"
+            android:summary="@string/henshin_team_role_aosp">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="https://source.android.com" />
+        </Preference>
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_backdrop"
+            android:icon="@drawable/henshin_glyph_appearance"
+            android:title="@string/henshin_team_name_backdrop"
+            android:summary="@string/henshin_team_role_backdrop" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_team_group_open"
+        android:title="@string/henshin_team_group_open">
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_llm"
+            android:icon="@drawable/henshin_glyph_sparkle"
+            android:title="@string/henshin_team_name_llm"
+            android:summary="@string/henshin_team_role_llm" />
+        <com.android.settings.henshin.HenshinTeamMemberPreference
+            android:key="henshin_team_unofficial"
+            android:icon="@drawable/henshin_glyph_legal"
+            android:title="@string/henshin_team_name_unofficial"
+            android:summary="@string/henshin_team_role_unofficial" />
+    </PreferenceCategory>
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_team_thanks"
+        android:title="@string/henshin_team_thanks"
+        settings:searchable="false" />
+</PreferenceScreen>

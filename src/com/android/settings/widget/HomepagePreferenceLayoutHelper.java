@@ -24,7 +24,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.flags.Flags;
-import com.android.settings.ios.IosHomepageRow;
+import com.android.settings.henshin.HenshinHomepageRow;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 /** Helper for homepage preference to manage layout. */
@@ -52,7 +52,7 @@ public class HomepagePreferenceLayoutHelper {
         mPreference = preference; // iOS style
         preference.setLayoutResource(
                 SettingsThemeHelper.isExpressiveTheme(preference.getContext())
-                        ? R.layout.homepage_preference_ios // iOS style
+                        ? R.layout.homepage_preference_henshin // iOS style
                         : R.layout.homepage_preference);
     }
 
@@ -119,7 +119,7 @@ public class HomepagePreferenceLayoutHelper {
         setTextPaddingStart(mTextPaddingStart);
         setAlert(mAlertValue);
         if (SettingsThemeHelper.isExpressiveTheme(holder.itemView.getContext())) {
-            IosHomepageRow.bind(holder, mPreference); // iOS style
+            HenshinHomepageRow.bind(holder, mPreference); // iOS style
         }
     }
 }

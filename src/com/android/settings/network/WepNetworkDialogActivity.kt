@@ -27,7 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import com.android.settings.R
 import com.android.settings.core.SubSettingLauncher
-import com.android.settings.ios.compose.IosAlertDialogContent
+import com.android.settings.henshin.compose.HenshinAlertDialogContent
 import com.android.settings.wifi.ConfigureWifiSettings
 import com.android.settingslib.spa.SpaDialogWindowTypeActivity
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
@@ -40,7 +40,7 @@ class WepNetworkDialogActivity : SpaDialogWindowTypeActivity() {
     override fun Content() {
         val context = LocalContext.current
         val wifiManager = context.getSystemService(WifiManager::class.java)
-        IosAlertDialogContent(
+        HenshinAlertDialogContent(
             confirmButton = AlertDialogButton(
                 getString(R.string.wifi_settings_ssid_block_button_close)
             ) { finish() },

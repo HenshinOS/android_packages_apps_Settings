@@ -18,10 +18,10 @@
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android">
 
     <style name="Transparent.Expressive">
-        <!-- iOS style: glass alerts (styles_ios_dialog.xml) -->
-        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
+        <!-- iOS style: glass alerts (styles_henshin_dialog.xml) -->
+        <item name="alertDialogTheme">@style/Theme.Henshin.AlertDialog</item>
         <!-- For AlertDialog -->
-        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
+        <item name="android:alertDialogTheme">@style/Theme.Henshin.AlertDialog.Platform</item>
     </style>
 
     <style name="Theme.Settings.Expressive" parent="Theme.SettingsBase.Expressive">
@@ -33,8 +33,8 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <!-- Default color of a plain TextView, also in preference dialogs. The Material value is
              almost invisible on the iOS cards. -->
-        <item name="android:textColorTertiary">@color/ios_detail</item>
-        <!-- iOS style: round activity indicators (styles_ios_progress.xml) -->
+        <item name="android:textColorTertiary">@color/henshin_detail</item>
+        <!-- iOS style: round activity indicators (styles_henshin_progress.xml) -->
         <item name="android:progressBarStyle">@style/Ios.ProgressBar</item>
         <item name="android:progressBarStyleInverse">@style/Ios.ProgressBar</item>
         <item name="android:progressBarStyleLarge">@style/Ios.ProgressBar.Large</item>
@@ -66,10 +66,10 @@
         <item name="preferenceBackgroundColor">@drawable/preference_background</item>
 
         <!-- For AndroidX AlertDialog -->
-        <!-- iOS style: glass alerts (styles_ios_dialog.xml) -->
-        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
+        <!-- iOS style: glass alerts (styles_henshin_dialog.xml) -->
+        <item name="alertDialogTheme">@style/Theme.Henshin.AlertDialog</item>
         <!-- For AlertDialog -->
-        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
+        <item name="android:alertDialogTheme">@style/Theme.Henshin.AlertDialog.Platform</item>
 
         <item name="*android:lockPatternStyle">@style/LockPatternStyleExpressive</item>
 
@@ -124,7 +124,7 @@
         <item name="android:buttonBarNeutralButtonStyle">@style/Widget.SettingsLib.DialogButton</item>
     </style>
 
-    <style name="Theme.Ios.Crop" parent="Theme.SubSettings.Expressive">
+    <style name="Theme.Henshin.Crop" parent="Theme.SubSettings.Expressive">
         <item name="android:windowBackground">@android:color/black</item>
     </style>
 </resources>

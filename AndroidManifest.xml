@@ -267,7 +267,7 @@
                   android:launchMode="singleTask"
                   android:taskAffinity=""
                   android:excludeFromRecents="true"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform"/>
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform"/>
 
         <activity android:name=".SubSettings"
                   android:exported="false"
@@ -706,7 +706,7 @@
                   android:excludeFromRecents="true"
                   android:exported="true"
                   android:permission="android.permission.NETWORK_STACK"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform">
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform">
             <!-- TODO: Consider removing below two intent filters.
                  It seems like below two intent filters can be removed because when the notification
                  is clicked, this activity will be launched anyway. -->
@@ -1787,15 +1787,15 @@
         </activity>
 
         <!-- iOS style: takes the place of the updater of LineageOS (priority 2) for this action. -->
-        <activity android:name=".Settings$IosUpdateActivity"
-                  android:label="@string/ios_software_update_title"
+        <activity android:name=".Settings$HenshinUpdateActivity"
+                  android:label="@string/henshin_software_update_title"
                   android:exported="true">
             <intent-filter android:priority="3">
                 <action android:name="android.settings.SYSTEM_UPDATE_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
-                       android:value="com.android.settings.ios.IosUpdateFragment" />
+                       android:value="com.android.settings.henshin.HenshinUpdateFragment" />
             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
                        android:value="@string/menu_key_system" />
         </activity>
@@ -3591,7 +3591,7 @@
 
         <activity android:name="com.android.settings.development.DSULoader"
                   android:label="Select DSU Package"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform"
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform"
                   android:exported="true" >
             <intent-filter>
                 <action android:name="android.settings.development.START_DSU_LOADER"/>
@@ -3600,7 +3600,7 @@
         </activity>
         <activity android:name=".development.DSUTermsOfServiceActivity"
                   android:label="Terms of Service"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform" />
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform" />
 
         <activity android:name=".development.storage.BlobInfoListView"
                   android:label="@string/shared_data_title" />
@@ -3730,7 +3730,7 @@
                   android:excludeFromRecents="true"
                   android:permission="android.permission.BLUETOOTH_CONNECT"
                   android:exported="true"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform">
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform">
             <intent-filter android:priority="1">
                 <action android:name="android.bluetooth.device.action.CONNECTION_ACCESS_REQUEST" />
                 <action android:name="android.bluetooth.device.action.CONNECTION_ACCESS_CANCEL" />
@@ -3749,7 +3749,7 @@
 
         <activity android:name="ActivityPicker"
                 android:label="@string/activity_picker_label"
-                android:theme="@style/Theme.Ios.AlertDialog.Platform"
+                android:theme="@style/Theme.Henshin.AlertDialog.Platform"
                 android:exported="true"
                 android:finishOnCloseSystemDialogs="true">
             <intent-filter android:priority="1">
@@ -3790,7 +3790,7 @@
         <!-- Standard picker for widgets -->
         <activity android:name="AppWidgetPickActivity"
                 android:label="@string/widget_picker_title"
-                android:theme="@style/Theme.Ios.AlertDialog.Platform"
+                android:theme="@style/Theme.Henshin.AlertDialog.Platform"
                 android:exported="true"
                 android:finishOnCloseSystemDialogs="true">
             <intent-filter android:priority="1">
@@ -3800,7 +3800,7 @@
         </activity>
 
         <activity android:name="AllowBindAppWidgetActivity"
-                android:theme="@style/Theme.Ios.AlertDialog.Platform"
+                android:theme="@style/Theme.Henshin.AlertDialog.Platform"
                 android:finishOnCloseSystemDialogs="true"
                 android:exported="true"
                 android:excludeFromRecents="true">
@@ -4128,7 +4128,7 @@
                   android:label="@string/nfc_payment_set_default_label"
                   android:excludeFromRecents="true"
                   android:exported="true"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform">
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform">
             <intent-filter android:priority="1">
                 <action android:name="android.nfc.cardemulation.action.ACTION_CHANGE_DEFAULT" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -4590,7 +4590,7 @@
         <!-- Confirmation dialog for enabling notification access from CompanionDeviceManager -->
         <activity android:name=".notification.NotificationAccessConfirmationActivity"
                   android:taskAffinity=".notification.NotificationAccessConfirmationActivity"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform" />
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform" />
 
         <receiver android:name="com.android.settingslib.bluetooth.BluetoothDiscoverableTimeoutReceiver"
             android:exported="true">
@@ -4649,7 +4649,7 @@
 
         <activity
             android:name=".wifi.RequestToggleWiFiActivity"
-            android:theme="@style/Theme.Ios.AlertDialog.Platform"
+            android:theme="@style/Theme.Henshin.AlertDialog.Platform"
             android:excludeFromRecents="true"
             android:exported="true"
             android:permission="android.permission.CHANGE_WIFI_STATE">
@@ -5135,7 +5135,7 @@
                   android:targetActivity="Settings$WebViewAppPickerActivity"
                   android:exported="true"
                   android:excludeFromRecents="true"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform">
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform">
             <intent-filter>
                 <action android:name="android.settings.WEBVIEW_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -5215,9 +5215,9 @@
         <!-- Answers crop requests of the avatar picker and Contacts. The activity only accepts
              system apps that pass files of their own provider. -->
         <activity
-            android:name=".ios.IosCropActivity"
-            android:label="@string/ios_crop_title"
-            android:theme="@style/Theme.Ios.Crop"
+            android:name=".henshin.HenshinCropActivity"
+            android:label="@string/henshin_crop_title"
+            android:theme="@style/Theme.Henshin.Crop"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode"
             android:excludeFromRecents="true"
             android:exported="true">
@@ -5671,10 +5671,10 @@
         </activity>
 
         <activity android:name=".homepage.contextualcards.ContextualCardFeedbackDialog"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform" />
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform" />
 
         <activity android:name=".homepage.contextualcards.FaceReEnrollDialog"
-                  android:theme="@style/Theme.Ios.AlertDialog.Platform" />
+                  android:theme="@style/Theme.Henshin.AlertDialog.Platform" />
 
         <activity
             android:name="Settings$WifiCallingDisclaimerActivity"

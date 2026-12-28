@@ -56,8 +56,8 @@ import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.BiometricsOnboardingProto;
 import com.android.settings.biometrics.metrics.BiometricsLogger;
-import com.android.settings.ios.IosFaceView;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinFaceView;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settings.password.SetupSkipDialog;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -90,7 +90,7 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
     private LottieAnimationView mIllustrationLottie;
     private View mIllustrationAccessibility;
     /** The drawing of the iOS page, which has none of the illustrations above. */
-    @Nullable private IosFaceView mIosFace;
+    @Nullable private HenshinFaceView mIosFace;
     private Intent mResultIntent;
     private boolean mAccessibilityEnabled;
     protected Intent mExtraInfoIntent;
@@ -103,8 +103,8 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                     if (mIosFace != null) {
                         setDescriptionText(isChecked
-                                ? R.string.ios_face_education_message_accessibility
-                                : R.string.ios_face_education_message);
+                                ? R.string.henshin_face_education_message_accessibility
+                                : R.string.henshin_face_education_message);
                         mIosFace.setTurning(!isChecked);
                         return;
                     }
@@ -161,9 +161,9 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(IosPages.selectSetup(this, R.layout.ios_face_enroll_education,
+        setContentView(HenshinPages.selectSetup(this, R.layout.henshin_face_enroll_education,
                 R.layout.face_enroll_education));
-        mIosFace = findViewById(R.id.ios_face);
+        mIosFace = findViewById(R.id.henshin_face);
 
         setTitle(R.string.security_settings_face_enroll_education_title);
         setDescriptionText(R.string.security_settings_face_enroll_education_message);

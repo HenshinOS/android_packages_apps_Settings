@@ -26,7 +26,7 @@
         android:title="@string/category_name_brightness"
         android:order="-200">
 
-        <com.android.settings.ios.IosBrightnessPreference
+        <com.android.settings.henshin.HenshinBrightnessPreference
             android:key="@string/preference_key_brightness_level"
             android:title="@string/brightness"
             android:persistent="false"

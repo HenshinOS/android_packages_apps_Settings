@@ -24,7 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
@@ -40,7 +40,7 @@ object AboutPhonePageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        IosRegularScaffold(title = getTitle(arguments)) {
+        HenshinRegularScaffold(title = getTitle(arguments)) {
             BasicInfoCategory.CategoryItems()
         }
     }

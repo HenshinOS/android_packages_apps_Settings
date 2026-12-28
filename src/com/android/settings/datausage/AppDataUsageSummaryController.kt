@@ -24,8 +24,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.datausage.lib.DataUsageFormatter
 import com.android.settings.datausage.lib.NetworkUsageDetailsData
-import com.android.settings.ios.compose.IosCategory
-import com.android.settings.ios.compose.IosPreference
+import com.android.settings.henshin.compose.HenshinCategory
+import com.android.settings.henshin.compose.HenshinPreference
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
@@ -59,19 +59,19 @@ class AppDataUsageSummaryController(context: Context, preferenceKey: String) :
 
     @Composable
     override fun Content() {
-        IosCategory {
+        HenshinCategory {
             val totalUsage by totalUsageFlow.collectAsStateWithLifecycle(emptyDataUsage)
             val foregroundUsage by foregroundUsageFlow.collectAsStateWithLifecycle(emptyDataUsage)
             val backgroundUsage by backgroundUsageFlow.collectAsStateWithLifecycle(emptyDataUsage)
-            IosPreference(object : PreferenceModel {
+            HenshinPreference(object : PreferenceModel {
                 override val title = stringResource(R.string.total_size_label)
                 override val summary = { totalUsage }
             })
-            IosPreference(object : PreferenceModel {
+            HenshinPreference(object : PreferenceModel {
                 override val title = stringResource(R.string.data_usage_label_foreground)
                 override val summary = { foregroundUsage }
             })
-            IosPreference(object : PreferenceModel {
+            HenshinPreference(object : PreferenceModel {
                 override val title = stringResource(R.string.data_usage_label_background)
                 override val summary = { backgroundUsage }
             })

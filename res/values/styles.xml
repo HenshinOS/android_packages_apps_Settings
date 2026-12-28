@@ -422,7 +422,7 @@
     <style name="BiometricEnrollIntroTitle">
         <item name="android:paddingVertical">24dp</item>
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
-        <item name="android:textColor">@color/ios_label</item>
+        <item name="android:textColor">@color/henshin_label</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -430,7 +430,7 @@
     <style name="BiometricEnrollIntroMessage">
         <item name="android:lineSpacingMultiplier">1.2</item>
         <item name="android:paddingBottom">16dp</item>
-        <item name="android:textColor">@color/ios_detail</item>
+        <item name="android:textColor">@color/henshin_detail</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -444,7 +444,7 @@
 
     <style name="ActionPrimaryButton" parent="android:Widget.DeviceDefault.Button.Colored">
         <item name="android:theme">@style/RoundedCornerThemeOverlay</item>
-        <item name="android:textColor">@color/ios_on_accent</item>
+        <item name="android:textColor">@color/henshin_on_accent</item>
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">@*android:string/config_bodyFontFamilyMedium</item>
     </style>
@@ -497,18 +497,18 @@
 
     <!-- iOS style: blue lines, red for a wrong pattern -->
     <style name="LockPatternStyle">
-        <item name="*android:regularColor">@color/ios_accent</item>
-        <item name="*android:successColor">@color/ios_accent</item>
-        <item name="*android:errorColor">@color/ios_red</item>
-        <item name="*android:dotColor">@color/ios_label</item>
+        <item name="*android:regularColor">@color/henshin_accent</item>
+        <item name="*android:successColor">@color/henshin_accent</item>
+        <item name="*android:errorColor">@color/henshin_red</item>
+        <item name="*android:dotColor">@color/henshin_label</item>
     </style>
 
     <style name="LockPatternStyleExpressive">
-        <item name="*android:regularColor">@color/ios_accent</item>
-        <item name="*android:successColor">@color/ios_accent</item>
-        <item name="*android:errorColor">@color/ios_red</item>
-        <item name="*android:dotColor">@color/ios_label</item>
-        <item name="*android:dotActivatedColor">@color/ios_thumb</item>
+        <item name="*android:regularColor">@color/henshin_accent</item>
+        <item name="*android:successColor">@color/henshin_accent</item>
+        <item name="*android:errorColor">@color/henshin_red</item>
+        <item name="*android:dotColor">@color/henshin_label</item>
+        <item name="*android:dotActivatedColor">@color/henshin_thumb</item>
         <item name="*android:keepDotActivated">false</item>
         <item name="*android:enlargeVertexEntryArea">true</item>
     </style>
@@ -1102,12 +1102,12 @@
     </style>
 
     <style name="ScreenLockPasswordHintTextFontStyleError">
-        <item name="android:textColor">@color/ios_red</item>
+        <item name="android:textColor">@color/henshin_red</item>
         <item name="android:fontFamily">variable-body-medium</item>
     </style>
 
     <style name="ScreenLockPasswordHintTextFontStyle">
-        <item name="android:textColor">@color/ios_detail</item>
+        <item name="android:textColor">@color/henshin_detail</item>
         <item name="android:fontFamily">variable-body-medium</item>
     </style>
 

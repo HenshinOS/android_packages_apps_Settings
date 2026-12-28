@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.core.os.bundleOf
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.development.compat.PlatformCompatDashboard
-import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.henshin.compose.HenshinAppListItem
 import com.android.settingslib.spa.framework.util.filterItem
 import com.android.settingslib.spa.framework.util.mapItem
 import com.android.settingslib.spaprivileged.model.app.AppListModel
@@ -58,7 +58,7 @@ class PlatformCompatAppListModel(
 
     @Composable
     override fun AppListItemModel<PlatformCompatAppRecord>.AppItem() {
-        IosAppListItem { navigateToAppCompat(app = record.app) }
+        HenshinAppListItem { navigateToAppCompat(app = record.app) }
     }
 
     private fun navigateToAppCompat(app: ApplicationInfo) {

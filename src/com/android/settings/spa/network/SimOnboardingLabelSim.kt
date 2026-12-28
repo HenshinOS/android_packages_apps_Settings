@@ -31,7 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
+import com.android.settings.henshin.compose.rememberIosAlertDialogPresenter
 import com.android.settings.network.SimOnboardingService
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton

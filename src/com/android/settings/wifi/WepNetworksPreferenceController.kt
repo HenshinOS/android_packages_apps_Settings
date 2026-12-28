@@ -27,8 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAlertDialog
-import com.android.settings.ios.compose.IosSwitchRow
+import com.android.settings.henshin.compose.HenshinAlertDialog
+import com.android.settings.henshin.compose.HenshinSwitchRow
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.framework.compose.OverridableFlow
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
@@ -60,7 +60,7 @@ class WepNetworksPreferenceController(context: Context, preferenceKey: String) :
 
         var openDialog by rememberSaveable { mutableStateOf(false) }
 
-        IosSwitchRow(
+        HenshinSwitchRow(
             object : SwitchPreferenceModel {
                 override val title = stringResource(R.string.wifi_allow_wep_networks)
                 override val summary = { getSummary(isWepSupported) }
@@ -90,7 +90,7 @@ class WepNetworksPreferenceController(context: Context, preferenceKey: String) :
         )
 
         if (openDialog) {
-            IosAlertDialog(
+            HenshinAlertDialog(
                 onDismissRequest = { openDialog = false },
                 confirmButton =
                     AlertDialogButton(stringResource(R.string.sim_action_yes)) {

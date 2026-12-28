@@ -17,7 +17,7 @@
 
 <!-- iOS style: overrides the SettingsLib layout of the same name with the liquid glass
      switch. Otherwise identical. -->
-<com.android.settings.ios.IosLiquidSwitch
+<com.android.settings.henshin.HenshinLiquidSwitch
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:theme="@style/Theme.Material3.DynamicColors.DayNight"
     android:id="@+id/switchWidget"

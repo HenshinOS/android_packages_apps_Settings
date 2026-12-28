@@ -55,7 +55,7 @@
 
     <!-- Toggle -->
     <!-- iOS style: liquid glass switch -->
-    <com.android.settings.ios.IosLiquidSwitch
+    <com.android.settings.henshin.HenshinLiquidSwitch
         android:layout_alignParentEnd="true"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

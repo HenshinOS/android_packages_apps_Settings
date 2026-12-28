@@ -76,8 +76,8 @@ import com.android.settings.SetupRedactionInterstitial;
 import com.android.settings.Utils;
 import com.android.settings.accessibility.shared.utils.SetupWizardUtilKt;
 import com.android.settings.flags.Flags;
-import com.android.settings.ios.IosPages;
-import com.android.settings.ios.IosPasscode;
+import com.android.settings.henshin.HenshinPages;
+import com.android.settings.henshin.HenshinPasscode;
 import com.android.settings.widget.FocusIndicatorDrawable;
 import com.android.settings.widget.ImeAwareTextInputEditText;
 import com.android.settingslib.animation.AppearAnimationUtils;
@@ -150,7 +150,7 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
         private CharSequence mCheckBoxLabel;
         private boolean mIsExpressiveStyle;
         /** The dots and the keypad of the iOS style page, or null. */
-        @Nullable private IosPasscode mPasscode;
+        @Nullable private HenshinPasscode mPasscode;
 
         // Focus ring indicator dimensions
         private static final int FOCUS_RING_HORIZONTAL_PADDING_ADJUSTMENT_DP = -12;
@@ -178,11 +178,11 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
                 default -> R.layout.confirm_lock_password;
             };
             // Whoever got the phone back after a reset has to pass the page of Android.
-            final boolean isIos = (mFrp ? IosPages.isEnabled(activity)
-                            : IosPages.isSetupEnabled(activity))
+            final boolean isIos = (mFrp ? HenshinPages.isEnabled(activity)
+                            : HenshinPages.isSetupEnabled(activity))
                     && activity.getConfirmCredentialTheme() != ConfirmCredentialTheme.DARK;
             if (isIos) {
-                layoutId = R.layout.ios_confirm_lock_password;
+                layoutId = R.layout.henshin_confirm_lock_password;
             }
             View view = inflater.inflate(layoutId, container, false);
             mGlifLayout = view.findViewById(R.id.setup_wizard_layout);
@@ -297,7 +297,7 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
                 mPasswordEntry.setContentDescription(
                         getContext().getString(R.string.unlock_accessibility_pin_area));
             }
-            mPasscode = mIsAlpha ? null : IosPasscode.attach(activity, view, mPasswordEntry,
+            mPasscode = mIsAlpha ? null : HenshinPasscode.attach(activity, view, mPasswordEntry,
                     /* isNew= */ false, getKnownPinLength(), this::handleNext);
             // Can't set via XML since setInputType resets the fontFamily to null
             mPasswordEntry.setTypeface(Typeface.create(

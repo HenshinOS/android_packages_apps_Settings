@@ -47,9 +47,9 @@ import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.deviceinfo.storage.AutomaticStorageManagementSwitchPreferenceController;
 import com.android.settings.deviceinfo.storage.DiskInitFragment;
-import com.android.settings.deviceinfo.storage.IosStorageAppsPreferenceController;
-import com.android.settings.deviceinfo.storage.IosStorageSearch;
-import com.android.settings.deviceinfo.storage.IosStorageUsage;
+import com.android.settings.deviceinfo.storage.HenshinStorageAppsPreferenceController;
+import com.android.settings.deviceinfo.storage.HenshinStorageSearch;
+import com.android.settings.deviceinfo.storage.HenshinStorageUsage;
 import com.android.settings.deviceinfo.storage.ManageStoragePreferenceController;
 import com.android.settings.deviceinfo.storage.NonCurrentUserController;
 import com.android.settings.deviceinfo.storage.StorageAsyncLoader;
@@ -61,9 +61,9 @@ import com.android.settings.deviceinfo.storage.StorageUsageProgressBarPreference
 import com.android.settings.deviceinfo.storage.StorageUtils;
 import com.android.settings.deviceinfo.storage.UserIconLoader;
 import com.android.settings.deviceinfo.storage.VolumeSizesLoader;
-import com.android.settings.ios.IosPages;
-import com.android.settings.ios.IosPreferenceGroups;
-import com.android.settings.ios.IosStorageSummaryPreference;
+import com.android.settings.henshin.HenshinPages;
+import com.android.settings.henshin.HenshinPreferenceGroups;
+import com.android.settings.henshin.HenshinStorageSummaryPreference;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.applications.StorageStatsSource;
 import com.android.settingslib.core.AbstractPreferenceController;
@@ -96,10 +96,10 @@ public class StorageDashboardFragment extends DashboardFragment
     private static final String SUMMARY_PREF_KEY = "storage_summary";
     private static final String FREE_UP_SPACE_PREF_KEY = "free_up_space";
     private static final String STORAGE_MANAGER_PREF_KEY = "toggle_asm";
-    private static final String IOS_SUMMARY_PREF_KEY = "ios_storage_summary";
-    private static final String IOS_DETAILS_PREF_KEY = "ios_storage_details";
+    private static final String HENSHIN_SUMMARY_PREF_KEY = "henshin_storage_summary";
+    private static final String HENSHIN_DETAILS_PREF_KEY = "henshin_storage_details";
     // Just before the storage category preferences, which use 100 to 200.
-    private static final int IOS_DETAILS_ORDER = 99;
+    private static final int HENSHIN_DETAILS_ORDER = 99;
     private static final String SELECTED_STORAGE_ENTRY_KEY = "selected_storage_entry_key";
     private static final String TARGET_PREFERENCE_GROUP_KEY = "pref_non_current_users";
     private static final int STORAGE_JOB_ID = 0;
@@ -118,10 +118,10 @@ public class StorageDashboardFragment extends DashboardFragment
     private StorageSelectionPreferenceController mStorageSelectionController;
     private StorageUsageProgressBarPreferenceController mStorageUsageProgressBarController;
     private Preference mAndroidStorageSummary;
-    private IosStorageSummaryPreference mIosStorageSummary;
+    private HenshinStorageSummaryPreference mIosStorageSummary;
     private PreferenceCategory mIosStorageDetails;
-    private IosStorageAppsPreferenceController mIosStorageAppsController;
-    private IosStorageSearch mIosStorageSearch;
+    private HenshinStorageAppsPreferenceController mIosStorageAppsController;
+    private HenshinStorageSearch mIosStorageSearch;
     private List<NonCurrentUserController> mNonCurrentUsers;
     private boolean mIsWorkProfile;
     private int mUserId;
@@ -349,7 +349,7 @@ public class StorageDashboardFragment extends DashboardFragment
             }
         });
         mStorageUsageProgressBarController = use(StorageUsageProgressBarPreferenceController.class);
-        mIosStorageAppsController = use(IosStorageAppsPreferenceController.class);
+        mIosStorageAppsController = use(HenshinStorageAppsPreferenceController.class);
         if (mIosStorageAppsController != null) {
             mIosStorageAppsController.setAllAppsAction(() -> {
                 final Preference apps = new Preference(requireContext());
@@ -455,9 +455,9 @@ public class StorageDashboardFragment extends DashboardFragment
         if (screen == null) {
             return;
         }
-        if (!IosPages.isEnabled(requireContext())) {
+        if (!HenshinPages.isEnabled(requireContext())) {
             // The app list belongs to the iOS page; keep the Android rows unchanged otherwise.
-            final Preference iosApps = screen.findPreference(IosStorageAppsPreferenceController.KEY);
+            final Preference iosApps = screen.findPreference(HenshinStorageAppsPreferenceController.KEY);
             if (iosApps != null) {
                 screen.removePreference(iosApps);
             }
@@ -466,11 +466,11 @@ public class StorageDashboardFragment extends DashboardFragment
         final Context context = screen.getContext();
         // The Android row stays for public volumes, which have no app or category sizes.
         mAndroidStorageSummary = screen.findPreference(SUMMARY_PREF_KEY);
-        mIosStorageSummary = new IosStorageSummaryPreference(context);
-        mIosStorageSummary.setKey(IOS_SUMMARY_PREF_KEY);
+        mIosStorageSummary = new HenshinStorageSummaryPreference(context);
+        mIosStorageSummary.setKey(HENSHIN_SUMMARY_PREF_KEY);
         mIosStorageSummary.setOrder(mAndroidStorageSummary.getOrder());
         screen.addPreference(mIosStorageSummary);
-        IosPreferenceGroups.group(screen, IOS_SUMMARY_PREF_KEY);
+        HenshinPreferenceGroups.group(screen, HENSHIN_SUMMARY_PREF_KEY);
 
         // A plain row with the same key, so ManageStoragePreferenceController handles its clicks.
         final Preference card = screen.findPreference(FREE_UP_SPACE_PREF_KEY);
@@ -487,15 +487,15 @@ public class StorageDashboardFragment extends DashboardFragment
         storageManager.setOrder(card.getOrder());
         screen.removePreference(card);
         screen.addPreference(row);
-        IosPreferenceGroups.section(screen, R.string.ios_storage_recommendations,
+        HenshinPreferenceGroups.section(screen, R.string.henshin_storage_recommendations,
                 FREE_UP_SPACE_PREF_KEY, STORAGE_MANAGER_PREF_KEY);
 
         // StorageItemPreferenceController sorts its rows on the screen itself, so this category
         // only heads them.
         mIosStorageDetails = new PreferenceCategory(context);
-        mIosStorageDetails.setKey(IOS_DETAILS_PREF_KEY);
-        mIosStorageDetails.setTitle(R.string.ios_storage_details);
-        mIosStorageDetails.setOrder(IOS_DETAILS_ORDER);
+        mIosStorageDetails.setKey(HENSHIN_DETAILS_PREF_KEY);
+        mIosStorageDetails.setTitle(R.string.henshin_storage_details);
+        mIosStorageDetails.setOrder(HENSHIN_DETAILS_ORDER);
         screen.addPreference(mIosStorageDetails);
         updateIosStorageUi();
     }
@@ -504,7 +504,7 @@ public class StorageDashboardFragment extends DashboardFragment
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         if (mIosStorageAppsController != null) {
-            mIosStorageSearch = IosStorageSearch.attach(this, mIosStorageAppsController);
+            mIosStorageSearch = HenshinStorageSearch.attach(this, mIosStorageAppsController);
         }
     }
 
@@ -578,10 +578,10 @@ public class StorageDashboardFragment extends DashboardFragment
             audio = cache.audioSize;
             system = cache.systemSize;
         }
-        final IosStorageUsage usage = IosStorageUsage.from(
+        final HenshinStorageUsage usage = HenshinStorageUsage.from(
                 total, used, apps, games, images, videos, audio, system);
         mIosStorageSummary.setStorage(
-                getString(R.string.ios_storage_this_device), total, used, usage);
+                getString(R.string.henshin_storage_this_device), total, used, usage);
     }
 
     @Override
@@ -592,8 +592,8 @@ public class StorageDashboardFragment extends DashboardFragment
                 null /* volume */, new StorageManagerVolumeProvider(sm));
         controllers.add(mPreferenceController);
 
-        if (IosPages.isEnabled(context)) {
-            controllers.add(new IosStorageAppsPreferenceController(context, this));
+        if (HenshinPages.isEnabled(context)) {
+            controllers.add(new HenshinStorageAppsPreferenceController(context, this));
         }
 
         mNonCurrentUsers = NonCurrentUserController.getNonCurrentUserControllers(context,

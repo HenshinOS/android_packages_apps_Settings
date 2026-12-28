@@ -32,7 +32,7 @@ import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.contract.KEY_BRIGHTNESS_LEVEL
 import com.android.settings.core.SettingsBaseActivity
-import com.android.settings.ios.IosBrightnessPreference
+import com.android.settings.henshin.HenshinBrightnessPreference
 import com.android.settings.metrics.PreferenceActionMetricsProvider
 import com.android.settings.restriction.PreferenceRestrictionMixin
 import com.android.settingslib.RestrictedPreference
@@ -114,7 +114,7 @@ class BrightnessLevelPreference :
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
-        if (preference is IosBrightnessPreference && preference.inline) {
+        if (preference is HenshinBrightnessPreference && preference.inline) {
             preference.intent = null
             preference.onPreferenceClickListener = null
         } else {

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: replace the dynamic (Monet) SettingsLib tokens with the fixed
+         palette. Must match the library qualifiers (values-v34, values-night-v34). -->
+    <color name="settingslib_materialColorBackground">@color/henshin_bg</color>
+    <color name="settingslib_materialColorError">@color/henshin_red</color>
+    <color name="settingslib_materialColorErrorContainer">@color/henshin_card</color>
+    <color name="settingslib_materialColorOnBackground">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnError">@color/henshin_thumb</color>
+    <color name="settingslib_materialColorOnErrorContainer">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnPrimary">@color/henshin_thumb</color>
+    <color name="settingslib_materialColorOnPrimaryContainer">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnPrimaryFixed">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnPrimaryFixedVariant">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnSecondary">@color/henshin_thumb</color>
+    <color name="settingslib_materialColorOnSecondaryContainer">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnSecondaryFixed">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnSecondaryFixedVariant">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnSurface">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnSurfaceInverse">@color/henshin_label_inverse</color>
+    <color name="settingslib_materialColorOnSurfaceVariant">@color/henshin_label_secondary</color>
+    <color name="settingslib_materialColorOnTertiary">@color/henshin_thumb</color>
+    <color name="settingslib_materialColorOnTertiaryContainer">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnTertiaryFixed">@color/henshin_label</color>
+    <color name="settingslib_materialColorOnTertiaryFixedVariant">@color/henshin_label</color>
+    <color name="settingslib_materialColorOutline">@color/henshin_separator</color>
+    <color name="settingslib_materialColorOutlineVariant">@color/henshin_separator</color>
+    <color name="settingslib_materialColorPrimary">@color/henshin_accent</color>
+    <color name="settingslib_materialColorPrimaryContainer">@color/henshin_card</color>
+    <color name="settingslib_materialColorPrimaryFixed">@color/henshin_accent</color>
+    <color name="settingslib_materialColorPrimaryFixedDim">@color/henshin_accent</color>
+    <color name="settingslib_materialColorPrimaryInverse">@color/henshin_accent_inverse</color>
+    <color name="settingslib_materialColorSecondary">@color/henshin_label_secondary</color>
+    <color name="settingslib_materialColorSecondaryContainer">@color/henshin_switch_off</color>
+    <color name="settingslib_materialColorSecondaryFixed">@color/henshin_label_secondary</color>
+    <color name="settingslib_materialColorSecondaryFixedDim">@color/henshin_label_secondary</color>
+    <color name="settingslib_materialColorSurface">@color/henshin_bg</color>
+    <color name="settingslib_materialColorSurfaceBright">@color/henshin_card</color>
+    <color name="settingslib_materialColorSurfaceContainer">@color/henshin_bg</color>
+    <color name="settingslib_materialColorSurfaceContainerHigh">@color/henshin_pressed</color>
+    <color name="settingslib_materialColorSurfaceContainerHighest">@color/henshin_switch_off</color>
+    <color name="settingslib_materialColorSurfaceContainerLow">@color/henshin_bg</color>
+    <color name="settingslib_materialColorSurfaceContainerLowest">@color/henshin_bg</color>
+    <color name="settingslib_materialColorSurfaceDim">@color/henshin_bg</color>
+    <color name="settingslib_materialColorSurfaceInverse">@color/henshin_bg_inverse</color>
+    <color name="settingslib_materialColorSurfaceVariant">@color/henshin_switch_off</color>
+    <color name="settingslib_materialColorTertiary">@color/henshin_switch_on</color>
+    <color name="settingslib_materialColorTertiaryContainer">@color/henshin_card</color>
+    <color name="settingslib_materialColorTertiaryFixed">@color/henshin_switch_on</color>
+    <color name="settingslib_materialColorTertiaryFixedDim">@color/henshin_switch_on</color>
+</resources>

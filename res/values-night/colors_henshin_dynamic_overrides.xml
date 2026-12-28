@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: replace the dynamic (Monet) materialColor* tokens of the systemui
+         dynamiccolors library with the fixed palette. Same qualifiers as the library
+         (values, values-night); no framework color references. -->
+    <color name="materialColorBackground">@color/henshin_dark_bg</color>
+    <color name="materialColorControlActivated">@color/henshin_dark_accent</color>
+    <color name="materialColorControlHighlight">@color/henshin_dark_pressed</color>
+    <color name="materialColorControlNormal">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorError">@color/henshin_dark_red</color>
+    <color name="materialColorErrorContainer">@color/henshin_dark_card</color>
+    <color name="materialColorErrorDim">@color/henshin_dark_red</color>
+    <color name="materialColorInverseOnSurface">@color/henshin_dark_label_inverse</color>
+    <color name="materialColorInversePrimary">@color/henshin_dark_accent_inverse</color>
+    <color name="materialColorInverseSurface">@color/henshin_dark_bg_inverse</color>
+    <color name="materialColorOnBackground">@color/henshin_dark_label</color>
+    <color name="materialColorOnError">@color/henshin_dark_thumb</color>
+    <color name="materialColorOnErrorContainer">@color/henshin_dark_label</color>
+    <color name="materialColorOnPrimary">@color/henshin_dark_thumb</color>
+    <color name="materialColorOnPrimaryContainer">@color/henshin_dark_label</color>
+    <color name="materialColorOnPrimaryFixed">@color/henshin_dark_label</color>
+    <color name="materialColorOnPrimaryFixedVariant">@color/henshin_dark_label</color>
+    <color name="materialColorOnSecondary">@color/henshin_dark_thumb</color>
+    <color name="materialColorOnSecondaryContainer">@color/henshin_dark_label</color>
+    <color name="materialColorOnSecondaryFixed">@color/henshin_dark_label</color>
+    <color name="materialColorOnSecondaryFixedVariant">@color/henshin_dark_label</color>
+    <color name="materialColorOnSurface">@color/henshin_dark_label</color>
+    <color name="materialColorOnSurfaceVariant">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorOnTertiary">@color/henshin_dark_thumb</color>
+    <color name="materialColorOnTertiaryContainer">@color/henshin_dark_label</color>
+    <color name="materialColorOnTertiaryFixed">@color/henshin_dark_label</color>
+    <color name="materialColorOnTertiaryFixedVariant">@color/henshin_dark_label</color>
+    <color name="materialColorOutline">@color/henshin_dark_separator</color>
+    <color name="materialColorOutlineVariant">@color/henshin_dark_separator</color>
+    <color name="materialColorPaletteKeyColorError">@color/henshin_dark_red</color>
+    <color name="materialColorPaletteKeyColorNeutral">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorPaletteKeyColorNeutralVariant">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorPaletteKeyColorPrimary">@color/henshin_dark_accent</color>
+    <color name="materialColorPaletteKeyColorSecondary">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorPaletteKeyColorTertiary">@color/henshin_dark_switch_on</color>
+    <color name="materialColorPrimary">@color/henshin_dark_accent</color>
+    <color name="materialColorPrimaryContainer">@color/henshin_dark_card</color>
+    <color name="materialColorPrimaryDim">@color/henshin_dark_accent</color>
+    <color name="materialColorPrimaryFixed">@color/henshin_dark_accent</color>
+    <color name="materialColorPrimaryFixedDim">@color/henshin_dark_accent</color>
+    <color name="materialColorScrim">@color/henshin_dark_black</color>
+    <color name="materialColorSecondary">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorSecondaryContainer">@color/henshin_dark_switch_off</color>
+    <color name="materialColorSecondaryDim">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorSecondaryFixed">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorSecondaryFixedDim">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorShadow">@color/henshin_dark_black</color>
+    <color name="materialColorSurface">@color/henshin_dark_bg</color>
+    <color name="materialColorSurfaceBright">@color/henshin_dark_card</color>
+    <color name="materialColorSurfaceContainer">@color/henshin_dark_bg</color>
+    <color name="materialColorSurfaceContainerHigh">@color/henshin_dark_pressed</color>
+    <color name="materialColorSurfaceContainerHighest">@color/henshin_dark_switch_off</color>
+    <color name="materialColorSurfaceContainerLow">@color/henshin_dark_bg</color>
+    <color name="materialColorSurfaceContainerLowest">@color/henshin_dark_bg</color>
+    <color name="materialColorSurfaceDim">@color/henshin_dark_bg</color>
+    <color name="materialColorSurfaceTint">@color/henshin_dark_clear</color>
+    <color name="materialColorSurfaceVariant">@color/henshin_dark_switch_off</color>
+    <color name="materialColorTertiary">@color/henshin_dark_switch_on</color>
+    <color name="materialColorTertiaryContainer">@color/henshin_dark_card</color>
+    <color name="materialColorTertiaryDim">@color/henshin_dark_switch_on</color>
+    <color name="materialColorTertiaryFixed">@color/henshin_dark_switch_on</color>
+    <color name="materialColorTertiaryFixedDim">@color/henshin_dark_switch_on</color>
+    <color name="materialColorTextHintInverse">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorTextPrimaryInverse">@color/henshin_dark_label_inverse</color>
+    <color name="materialColorTextPrimaryInverseDisableOnly">@color/henshin_dark_label_inverse</color>
+    <color name="materialColorTextSecondaryAndTertiaryInverse">@color/henshin_dark_label_secondary</color>
+    <color name="materialColorTextSecondaryAndTertiaryInverseDisabled">@color/henshin_dark_label_secondary</color>
+</resources>

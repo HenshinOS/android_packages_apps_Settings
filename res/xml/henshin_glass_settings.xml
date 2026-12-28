@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_glass_settings" android:title="@string/henshin_glass_title">
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_shape"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_refraction"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_colors"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_light"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_shadow"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_interaction"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_glass_note" android:title="@string/henshin_glass_hint" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference android:key="henshin_default" android:title="@string/henshin_glass_reset" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference android:key="henshin_apply" android:title="@string/henshin_glass_apply" />
+        <Preference android:key="henshin_cancel" android:title="@string/cancel" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

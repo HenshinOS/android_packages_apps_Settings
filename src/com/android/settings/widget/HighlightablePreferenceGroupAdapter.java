@@ -49,9 +49,9 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
-import com.android.settings.ios.IosGroupCorners;
+import com.android.settings.henshin.HenshinGroupCorners;
 import com.android.settings.accessibility.AccessibilityUtil;
-import com.android.settings.ios.IosRowBinder;
+import com.android.settings.henshin.HenshinRowBinder;
 import com.android.settingslib.widget.Expandable;
 import com.android.settingslib.widget.SettingsPreferenceGroupAdapter;
 import com.android.settingslib.widget.SettingsThemeHelper;
@@ -71,7 +71,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     @VisibleForTesting @DrawableRes final int mHighlightBackgroundRes;
     @VisibleForTesting boolean mHighlightVisible;
 
-    private final IosGroupCorners mGroupCorners = new IosGroupCorners(this);
+    private final HenshinGroupCorners mGroupCorners = new HenshinGroupCorners(this);
     private final Context mContext;
     private final PreferenceGroup mRootGroup;
     private final @DrawableRes int mNormalBackgroundRes;
@@ -158,7 +158,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         super.onBindViewHolder(holder, position);
         final Preference preference = getItem(position);
         if (preference != null && SettingsThemeHelper.isExpressiveTheme(mContext)) {
-            IosRowBinder.bind(holder, preference); // iOS style: chevron and trailing value
+            HenshinRowBinder.bind(holder, preference); // iOS style: chevron and trailing value
         }
         updateBackground(holder, position);
     }

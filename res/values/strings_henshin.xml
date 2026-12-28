@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Homepage row that opens the mobile network (SIM) list. [CHAR LIMIT=40] -->
+    <string name="henshin_cellular_title">Cellular</string>
+    <!-- Homepage row that opens hotspot and tethering settings. [CHAR LIMIT=40] -->
+    <string name="henshin_personal_hotspot_title">Personal Hotspot</string>
+    <!-- Homepage row that opens the remaining network settings (VPN, private DNS, ...). [CHAR LIMIT=40] -->
+    <string name="henshin_other_networks_title">Other networks</string>
+    <!-- Homepage row that opens display settings. [CHAR LIMIT=40] -->
+    <string name="henshin_display_brightness_title">Display &amp; Brightness</string>
+    <string name="henshin_appearance_title">Appearance</string>
+    <string name="henshin_theme_light">Light</string>
+    <string name="henshin_theme_dark">Dark</string>
+    <string name="henshin_theme_auto">Automatic</string>
+    <string name="henshin_theme_options">Dark Mode Options</string>
+    <string name="henshin_theme_saver">Battery Saver is controlling Dark Mode.</string>
+    <string name="henshin_text_size">Text Size</string>
+    <string name="henshin_text_bold">Bold Text</string>
+    <string name="henshin_display_zoom">Display Zoom</string>
+    <string name="henshin_glass_title">Liquid Glass</string>
+    <string name="henshin_glass_hint">Customize the shape, color, light and motion of glass in Settings, volume and Control Center.</string>
+    <string name="henshin_glass_clear">Clear</string>
+    <string name="henshin_glass_opaque">More Opaque</string>
+    <string name="henshin_glass_reset">Restore Default</string>
+    <string name="henshin_glass_apply">Apply</string>
+    <string name="henshin_glass_preset">Preset</string>
+    <string name="henshin_glass_preset_liquid">Liquid</string>
+    <string name="henshin_glass_preset_vibrant">Vibrant</string>
+    <string name="henshin_glass_preset_gaussian">Gaussian</string>
+    <string name="henshin_glass_preset_custom">Custom</string>
+    <string name="henshin_glass_shape">Shape and blur</string>
+    <string name="henshin_glass_corner">Corner roundness</string>
+    <string name="henshin_glass_blur">Background blur</string>
+    <string name="henshin_glass_saturation">Color saturation</string>
+    <string name="henshin_glass_brightness">Brightness</string>
+    <string name="henshin_glass_contrast">Contrast</string>
+    <string name="henshin_glass_tint_opacity">Tint opacity</string>
+    <string name="henshin_glass_refraction">Refraction</string>
+    <string name="henshin_glass_refraction_height">Refraction height</string>
+    <string name="henshin_glass_refraction_amount">Refraction amount</string>
+    <string name="henshin_glass_depth">Depth effect</string>
+    <string name="henshin_glass_chromatic">Chromatic aberration</string>
+    <string name="henshin_glass_colors">Colors</string>
+    <string name="henshin_glass_tint_color">Tint</string>
+    <string name="henshin_glass_surface_color">Surface</string>
+    <string name="henshin_glass_highlight_color">Highlight</string>
+    <string name="henshin_glass_shadow_color">Shadow</string>
+    <string name="henshin_glass_border_color">Border</string>
+    <string name="henshin_glass_color_theme">Theme</string>
+    <string name="henshin_glass_color_clear">Clear</string>
+    <string name="henshin_glass_light_edges">Light and edges</string>
+    <string name="henshin_glass_highlight">Highlight</string>
+    <string name="henshin_glass_highlight_width">Highlight width</string>
+    <string name="henshin_glass_highlight_blur">Highlight softness</string>
+    <string name="henshin_glass_highlight_opacity">Highlight opacity</string>
+    <string name="henshin_glass_border">Border</string>
+    <string name="henshin_glass_border_opacity">Border opacity</string>
+    <string name="henshin_glass_shadows">Shadow</string>
+    <string name="henshin_glass_shadow_enabled">Show shadow</string>
+    <string name="henshin_glass_shadow_radius">Shadow softness</string>
+    <string name="henshin_glass_shadow_offset">Shadow offset</string>
+    <string name="henshin_glass_shadow_opacity">Shadow opacity</string>
+    <string name="henshin_glass_interaction">Interaction</string>
+    <string name="henshin_glass_press_scale">Press scale</string>
+    <string name="henshin_glass_press_depth">Press depth</string>
+    <string name="henshin_glass_elastic">Elastic release</string>
+    <string name="henshin_glass_drag">Page drag response</string>
+    <string name="henshin_glass_stiffness">Spring stiffness</string>
+    <string name="henshin_glass_damping">Spring damping</string>
+    <string name="henshin_glass_touch_highlight">Touch highlight</string>
+    <string name="henshin_glass_color_picker">Choose color</string>
+    <string name="henshin_glass_color_alpha">Opacity</string>
+    <string name="henshin_glass_color_hue">Hue</string>
+    <string name="henshin_glass_restore">Restore</string>
+    <string name="henshin_bluetooth_description">Connect headphones, speakers, keyboards and other nearby Bluetooth accessories.</string>
+    <string name="henshin_my_devices">My Devices</string>
+    <string name="henshin_general_description">Manage software updates, storage, language, keyboard, and other device settings.</string>
+    <string name="henshin_about_title">About</string>
+    <string name="henshin_software_update_title">Software Update</string>
+    <string name="henshin_device_management_title">Device Management</string>
+    <string name="henshin_autofill_passwords_title">AutoFill &amp; Passwords</string>
+    <string name="henshin_profile_summary">Accounts, passwords &amp; users</string>
+    <!-- Below the account name on the homepage card. "Google" is a brand name. [CHAR LIMIT=40] -->
+    <string name="henshin_profile_summary_google">Google Account, passwords &amp; users</string>
+    <string name="henshin_google_account">Google Account</string>
+    <string name="henshin_device_profile">Device profile</string>
+    <string name="henshin_other_title">Other Settings</string>
+    <string name="henshin_reset_title">Transfer or Reset</string>
+    <string name="henshin_shutdown_title">Shut Down</string>
+    <string name="henshin_name_title">Name</string>
+    <string name="henshin_model_title">Model Number</string>
+    <!-- ROM name in the About header. Not translated. -->
+    <string name="henshin_about_header_title" translatable="false">HenshinOS</string>
+    <string name="henshin_empty_value" translatable="false">-</string>
+    <string name="henshin_capacity">Capacity</string>
+    <string name="henshin_available">Available</string>
+    <string name="henshin_used">Used</string>
+    <string name="henshin_wifi_address">Wi-Fi Address</string>
+    <string name="henshin_bluetooth_address">Bluetooth</string>
+    <string name="henshin_certificate_trust">Certificate Trust Settings</string>
+    <string name="henshin_android_details">Android Details</string>
+    <!-- Description in the Wi-Fi page card. [CHAR LIMIT=NONE] -->
+    <string name="henshin_wifi_description">Connect to Wi-Fi, view available networks, and manage settings for joining networks and nearby hotspots.</string>
+    <!-- Note below the Wi-Fi card. [CHAR LIMIT=NONE] -->
+    <string name="henshin_wifi_note">Location accuracy, Quick Share and casting use Wi-Fi.</string>
+    <!-- Description in the Cellular page card. [CHAR LIMIT=NONE] -->
+    <string name="henshin_cellular_description">Manage mobile data, your SIMs, and calling options for this phone.</string>
+    <!-- Cellular page row that opens the network settings of the data SIM. [CHAR LIMIT=40] -->
+    <string name="henshin_cellular_options">Cellular Data Options</string>
+    <!-- Cellular page group that lists the SIMs. [CHAR LIMIT=20] -->
+    <string name="henshin_sims_title">SIMs</string>
+    <!-- Disabled row shown when no SIM is inserted. [CHAR LIMIT=30] -->
+    <string name="henshin_no_sim">No SIM</string>
+    <!-- Cellular page row that downloads an eSIM. [CHAR LIMIT=30] -->
+    <string name="henshin_add_esim">Add eSIM</string>
+    <!-- Cellular page row that opens the SIM lock settings. [CHAR LIMIT=30] -->
+    <string name="henshin_sim_pin">SIM PIN</string>
+    <!-- Note below the Cellular card. [CHAR LIMIT=NONE] -->
+    <string name="henshin_cellular_note">Turn off mobile data to restrict all data to Wi-Fi, including email, web browsing and push notifications.</string>
+    <!-- Battery page. Title above the chart with the battery use per day. [CHAR LIMIT=40] -->
+    <string name="henshin_daily_usage_title">Daily Usage</string>
+    <!-- Headline above the battery chart. The time is the current time. [CHAR LIMIT=NONE] -->
+    <string name="henshin_usage_similar">You\'re using a similar amount of battery today as you usually do by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="henshin_usage_higher">You\'re using more battery today than you usually do by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="henshin_usage_lower">You\'re using less battery today than you usually do by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <!-- Headline while there are not yet two complete days to compare with. [CHAR LIMIT=NONE] -->
+    <string name="henshin_usage_range">Battery use recorded today between <xliff:g id="start" example="6:00 AM">%1$s</xliff:g> and <xliff:g id="end" example="9:41 AM">%2$s</xliff:g>. More data is needed for a comparison.</string>
+    <string name="henshin_usage_today_empty">Nothing was measured today yet.</string>
+    <string name="henshin_usage_empty">Battery use appears here after the phone has been in use for a few hours.</string>
+    <string name="henshin_usage_loading">Loading battery use…</string>
+    <!-- Label of the usual battery use, above a percentage and next to a line. [CHAR LIMIT=16] -->
+    <string name="henshin_usage_average_label">Average</string>
+    <!-- Label of the battery use of today, above a percentage. [CHAR LIMIT=16] -->
+    <string name="henshin_usage_today_label">Today</string>
+    <!-- Chart legend: the light part of a bar is the whole day. [CHAR LIMIT=24] -->
+    <string name="henshin_usage_legend_day">All day</string>
+    <!-- Chart legend: the dark part of a bar is the use up to the current time. [CHAR LIMIT=24] -->
+    <string name="henshin_usage_legend_by">Daily by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g></string>
+    <!-- Spoken for one bar of the chart. [CHAR LIMIT=NONE] -->
+    <string name="henshin_usage_day"><xliff:g id="weekday" example="Monday">%1$s</xliff:g>: <xliff:g id="percent" example="32%">%2$s</xliff:g></string>
+    <string name="henshin_usage_day_empty"><xliff:g id="weekday" example="Monday">%1$s</xliff:g>: no data</string>
+    <!-- Title above the apps that used most battery in the given time. [CHAR LIMIT=60] -->
+    <string name="henshin_usage_activity_title">App and system activity · <xliff:g id="period" example="6:00 AM—9:41 AM">%1$s</xliff:g></string>
+    <string name="henshin_usage_app_share">Share of app usage</string>
+    <string name="henshin_usage_system_share">Share of system usage</string>
+    <string name="henshin_usage_duration"><xliff:g id="category">%1$s</xliff:g> · <xliff:g id="duration">%2$s</xliff:g></string>
+    <!-- Row that opens all battery usage details. [CHAR LIMIT=40] -->
+    <string name="henshin_view_all_battery_usage">View All Battery Usage</string>
+    <!-- Line in the battery card with the time of the last full charge. [CHAR LIMIT=NONE] -->
+    <string name="henshin_last_full_charge">Last fully charged: <xliff:g id="time" example="Dec 15, 9:41 AM">%1$s</xliff:g></string>
+    <string name="henshin_battery_health">Battery Health</string>
+    <string name="henshin_charging_title">Charging</string>
+    <string name="henshin_battery_saver_options">Battery Saver Options</string>
+    <!-- Note below the Battery Saver switch. [CHAR LIMIT=NONE] -->
+    <string name="henshin_battery_saver_note">Battery Saver temporarily reduces background activity, some visual effects and network use. It turns off while the phone is charging.</string>
+    <string name="henshin_charge_limit">Charge Limit</string>
+    <!-- Notes below the charge limit slider. [CHAR LIMIT=NONE] -->
+    <string name="henshin_charge_limit_off">The phone charges to 100%. A lower limit slows battery aging if the phone is often plugged in.</string>
+    <string name="henshin_charge_limit_on">Charging stops at about <xliff:g id="percent" example="80%">%1$s</xliff:g>. This slows battery aging.</string>
+    <string name="henshin_charge_limit_failed">The charge limit could not be changed.</string>
+    <string name="henshin_important_alerts">Important alerts</string>
+    <!-- Storage page. Title of the capacity card when the internal volume is selected. [CHAR LIMIT=30] -->
+    <string name="henshin_storage_this_device">This storage</string>
+    <!-- Used and free space in the capacity card. [CHAR LIMIT=NONE] -->
+    <string name="henshin_storage_used_free">%1$s used · %2$s free</string>
+    <string name="henshin_storage_total">Total %1$s</string>
+    <string name="henshin_storage_loading">Calculating…</string>
+    <!-- Legend labels under the capacity bar. [CHAR LIMIT=16] -->
+    <string name="henshin_storage_apps_category">Apps</string>
+    <string name="henshin_storage_media_category">Media</string>
+    <string name="henshin_storage_system_category">System</string>
+    <string name="henshin_storage_other_category">Other</string>
+    <!-- Spoken description of the category bar. [CHAR LIMIT=NONE] -->
+    <string name="henshin_storage_bar_description">Apps %1$s, Media %2$s, System %3$s, Other %4$s, %5$s free</string>
+    <string name="henshin_storage_bar_loading">Calculating storage use</string>
+    <!-- Group title above the ways to free up space. [CHAR LIMIT=24] -->
+    <string name="henshin_storage_recommendations">Recommendations</string>
+    <!-- Group title above the size of each file category. [CHAR LIMIT=24] -->
+    <string name="henshin_storage_details">Details</string>
+    <!-- Group title above the largest apps. [CHAR LIMIT=24] -->
+    <string name="henshin_storage_apps_section">Largest apps</string>
+    <string name="henshin_storage_all_apps">See All Apps</string>
+    <!-- Bottom search field. [CHAR LIMIT=30] -->
+    <string name="henshin_storage_search">Search apps</string>
+    <string name="henshin_storage_search_clear">Clear search</string>
+    <string name="henshin_storage_no_apps">No apps found</string>
+    <!-- Last use below an app name. [CHAR LIMIT=NONE] -->
+    <string name="henshin_storage_last_used">Last used %1$s</string>
+    <!-- Title of the page that crops a profile photo. [CHAR LIMIT=30] -->
+    <string name="henshin_crop_title">Move and Scale</string>
+    <!-- Button that accepts the cropped photo. [CHAR LIMIT=12] -->
+    <string name="henshin_crop_choose">Choose</string>
+    <string name="henshin_crop_photo">Photo. Drag to move it, pinch or double-tap to zoom.</string>
+    <string name="henshin_crop_failed">This photo could not be opened.</string>
+
+    <!-- Title of the page about the time spent in apps -->
+    <string name="henshin_screen_time_title">Screen Time</string>
+    <!-- Below the title of Screen Time -->
+    <string name="henshin_screen_time_intro">See how long you use your phone and set limits when you need them. Parents can also manage a child\'s phone.</string>
+    <!-- Label above the average time per day -->
+    <string name="henshin_screen_time_average">Daily Average</string>
+    <!-- Marks the line of the average in a chart. [CHAR LIMIT=8] -->
+    <string name="henshin_screen_time_average_short">avg</string>
+    <!-- While the usage is being read -->
+    <string name="henshin_screen_time_loading">Calculating…</string>
+    <!-- No usage has been recorded yet -->
+    <string name="henshin_screen_time_empty">No record yet</string>
+    <!-- Spoken for one bar of the chart: weekday, time -->
+    <string name="henshin_screen_time_day">%1$s, %2$s</string>
+    <!-- Spoken for a day without a record -->
+    <string name="henshin_screen_time_no_record">no record</string>
+    <!-- Title of the page with the time per app -->
+    <string name="henshin_screen_time_apps">App Activity</string>
+    <!-- Label of the sum of the week -->
+    <string name="henshin_screen_time_week">Last 7 Days</string>
+    <!-- Above the list of apps, most used first -->
+    <string name="henshin_screen_time_most_used">Most Used</string>
+    <!-- Above the rows that limit the use -->
+    <string name="henshin_screen_time_limits">Limits &amp; Restrictions</string>
+    <!-- Opens the timers of the apps -->
+    <string name="henshin_screen_time_timers">App Limits</string>
+    <string name="henshin_screen_time_timers_summary">Set a daily time for each app</string>
+    <!-- Opens the bedtime schedule -->
+    <string name="henshin_screen_time_bedtime">Downtime</string>
+    <string name="henshin_screen_time_bedtime_summary">Silence the phone at night</string>
+    <!-- Opens the mode that pauses distracting apps -->
+    <string name="henshin_screen_time_focus">Focus Mode</string>
+    <string name="henshin_screen_time_focus_summary">Pause distracting apps</string>
+    <!-- Opens parental controls -->
+    <string name="henshin_screen_time_parents">Parental Controls</string>
+    <string name="henshin_screen_time_parents_summary">Limit apps and content for a child</string>
+    <!-- Opens the app Digital Wellbeing. Do not translate the name -->
+    <string name="henshin_screen_time_wellbeing">Digital Wellbeing</string>
+    <string name="henshin_screen_time_wellbeing_summary">Unlocks, notifications and more</string>
+    <!-- Note below the rows -->
+    <string name="henshin_screen_time_note">The home screen is not counted. Days before the first record are not part of the average.</string>
+    <!-- Short durations: hours and minutes, hours, minutes, seconds. [CHAR LIMIT=8] -->
+    <string name="henshin_screen_time_hours_minutes">%1$dh %2$dm</string>
+    <string name="henshin_screen_time_hours">%1$dh</string>
+    <string name="henshin_screen_time_minutes">%1$dm</string>
+    <string name="henshin_screen_time_seconds">%1$ds</string>
+
+    <!-- Names of people and projects. Not translated. -->
+    <string name="henshin_team_value" translatable="false">Xtra Manager Softwares</string>
+    <string name="henshin_team_name_gustyx" translatable="false">GustyxPower</string>
+    <string name="henshin_team_name_pavel" translatable="false">Pavelc4</string>
+    <string name="henshin_team_name_zorro" translatable="false">Zorro-</string>
+    <string name="henshin_team_name_reza" translatable="false">Muhammad Reza</string>
+    <string name="henshin_team_name_refan" translatable="false">Refan Lintang Marthando</string>
+    <string name="henshin_team_name_achmadh" translatable="false">Achmadh</string>
+    <string name="henshin_team_name_lineage" translatable="false">LineageOS Team</string>
+    <string name="henshin_team_name_aosp" translatable="false">Android Open Source Project</string>
+    <string name="henshin_team_name_backdrop" translatable="false">Backdrop by Kyant</string>
+    <!-- Row on About and title of the page about the people behind the ROM -->
+    <string name="henshin_team_title">Team</string>
+    <!-- Below the name of the team -->
+    <string name="henshin_team_tagline">Many hands, one flag.</string>
+    <string name="henshin_team_story_title">We fly the same flag</string>
+    <string name="henshin_team_story">We come from different places and bring different skills. Some write the code, some keep the lights on, some try it first and report what breaks. What holds us together is simple: we want this phone to feel new again, and we would rather build it together than alone.</string>
+    <!-- Group titles -->
+    <string name="henshin_team_group_makers">Makers</string>
+    <string name="henshin_team_group_sponsors">Sponsors</string>
+    <string name="henshin_team_group_testers">Supporters &amp; Testers</string>
+    <string name="henshin_team_group_base">Built On</string>
+    <!-- What each person does -->
+    <string name="henshin_team_role_build">Build · turns code into something you can flash</string>
+    <!-- "Device Tree" is the name of the source that describes the phone -->
+    <string name="henshin_team_role_tree">Device Tree · teaches the ROM to know this phone</string>
+    <string name="henshin_team_role_sponsor">Keeps the flag flying</string>
+    <string name="henshin_team_role_tester">First to try, first to report</string>
+    <string name="henshin_team_role_lineage">The base of everything here. Without their work, this ROM would not exist.</string>
+    <string name="henshin_team_role_aosp">The open code where it all began</string>
+    <string name="henshin_team_role_backdrop">The library behind the liquid glass</string>
+    <!-- Last line of the page -->
+    <string name="henshin_team_thanks">And you, who chose to install it. Thank you for flying this flag with us.</string>
+
+    <!-- Below the logo of HenshinOS on About -->
+    <string name="henshin_tagline">Transform your Android experience</string>
+    <!-- Labels below the HenshinOS version, the Android version and the month of the security patch -->
+    <string name="henshin_version_label">Version</string>
+    <string name="henshin_android_label" translatable="false">Android</string>
+    <string name="henshin_patch_label">Security patch</string>
+    <string name="henshin_based_on">Based on LineageOS</string>
+    <!-- Group about how the ROM is made -->
+    <string name="henshin_team_group_open">In the Open</string>
+    <string name="henshin_team_name_llm" translatable="false">Assisted by LLM</string>
+    <string name="henshin_team_role_llm">HenshinOS is made with the help of AI models, from code to icons and texts. The team sets the direction, tests the result and makes the decisions.</string>
+    <string name="henshin_team_name_unofficial">Independent project</string>
+    <string name="henshin_team_role_unofficial">HenshinOS is a community ROM. It is not affiliated with or endorsed by LineageOS, Google or the maker of this phone.</string>
+
+    <!-- Software Update of HenshinOS -->
+    <string name="henshin_update_version" translatable="false">HenshinOS %1$s</string>
+    <string name="henshin_update_unavailable">The update service is not open yet. New versions will show up here once it is ready.</string>
+    <string name="henshin_update_checking">Checking for updates…</string>
+    <string name="henshin_update_latest">Your software is up to date.</string>
+    <string name="henshin_update_failed">Unable to check for updates. Check your internet connection.</string>
+    <string name="henshin_update_available">Update available · %1$s</string>
+    <string name="henshin_update_downloading">Downloading, %1$s done</string>
+    <string name="henshin_update_ready">Ready to install. Your phone will restart.</string>
+    <string name="henshin_update_action_check">Check for Updates</string>
+    <string name="henshin_update_action_download">Download and Install</string>
+    <string name="henshin_update_action_cancel">Cancel Download</string>
+    <string name="henshin_update_action_restart">Restart Now</string>
+    <string name="henshin_update_action_retry">Try Again</string>
+    <string name="henshin_update_preview">Design preview</string>
+    <string name="henshin_update_news_title">New in %1$s</string>
+    <string name="henshin_update_news">A new design for Settings, in light and dark\nScreen Time, with the hours per day and per app\nThe team behind the ROM, on the About page\nA place of our own for updates</string>
+    <string name="henshin_update_installed">Installed Build</string>
+    <string name="henshin_update_patch">Security Update</string>
+    <string name="henshin_update_base">Base</string>
+    <string name="henshin_update_built">Build Date</string>
+    <string name="henshin_update_file">Install from File</string>
+    <string name="henshin_update_file_note">Opens the local updater to install a downloaded HenshinOS package.</string>
+
+    <!-- Empty result of a search in a list -->
+    <string name="henshin_search_no_results">No Results for “%1$s”</string>
+    <string name="henshin_search_no_results_hint">Check the spelling or try a new search.</string>
+
+    <string name="henshin_maintainer_title" translatable="false">Maintainer</string>
+    <!-- Kind of build, on the logo card of About -->
+    <string name="henshin_official" translatable="false">Official</string>
+    <string name="henshin_community" translatable="false">Community</string>
+    <string name="henshin_official_description">Official build, approved by the HenshinOS team</string>
+    <string name="henshin_community_description">Community build, not reviewed by the HenshinOS team</string>
+
+    <!-- PIN keypad, for screen readers -->
+    <string name="henshin_passcode_entered">%1$d digits entered</string>
+    <string name="henshin_passcode_delete">Delete</string>
+
+    <!-- Face setup. AOSP leaves the advice of these pages empty -->
+    <string name="henshin_face_education_message">Hold the phone upright in front of your face. Follow the instructions until the circle is complete.</string>
+    <string name="henshin_face_education_message_accessibility">Hold the phone upright and look straight at it until the circle is complete.</string>
+    <string name="henshin_face_accessibility_detail">You don\u2019t have to turn your head</string>
+
+    <!-- Wi-Fi list: label of the network with the strongest signal [CHAR LIMIT=12] -->
+    <string name="henshin_wifi_nearest">Nearest</string>
+    <!-- The "i" of a network, for screen readers -->
+    <string name="henshin_wifi_info_of">More about %1$s</string>
+    <!-- Signal of a network, for example "Good (−52 dBm)" -->
+    <string name="henshin_wifi_strength">%1$s (%2$d\u00A0dBm)</string>
+    <!-- Wi-Fi form -->
+    <string name="henshin_wifi_name">Name</string>
+    <string name="henshin_wifi_password">Password</string>
+    <string name="henshin_wifi_required">Required</string>
+    <string name="henshin_wifi_enter_password">Enter the password for “%1$s”</string>
+    <string name="henshin_wifi_join">Connect to “%1$s”</string>
+    <!-- Advice before enrolling a fingerprint on a phone with the sensor in the display. -->
+    <string name="henshin_fingerprint_screen_protector">For best results, use a screen protector made for phones with a fingerprint sensor in the display. With others, your fingerprint may not work.</string>
+    <!-- Notifications and quick settings in one panel -->
+    <string name="henshin_panels_combined">Combined</string>
+    <!-- The side of the screen, on which the volume appears -->
+    <string name="henshin_volume_side">Volume position</string>
+    <string name="henshin_volume_left">Left</string>
+    <string name="henshin_volume_right">Right</string>
+    <string name="henshin_volume_side_note">You can also drag the volume to the other side of the screen.</string>
+    <!-- The look of the quick settings -->
+    <string name="henshin_controls_style">Control center style</string>
+    <string name="henshin_status_style">Status bar style</string>
+    <string name="henshin_status_henshin" translatable="false">HenshinOS</string>
+    <string name="henshin_status_henshin" translatable="false">iOS</string>
+    <string name="henshin_status_oem" translatable="false">Android</string>
+    <string name="henshin_status_note">HenshinOS uses rounded fluid icons with a tucked network label and Liquid Capsule battery, iOS uses a solid capsule battery with the percent inside, and Android keeps the stock layout. It applies to the status bar at once.</string>
+    <string name="henshin_status_bar_title">Status bar</string>
+    <string name="henshin_status_bar_left">Left</string>
+    <string name="henshin_status_bar_center">Center</string>
+    <string name="henshin_status_bar_right">Right</string>
+    <string name="henshin_status_bar_top">Top</string>
+    <string name="henshin_status_bar_bottom">Bottom</string>
+    <string name="henshin_status_bar_quick_pulldown_title">Quick pulldown</string>
+    <string name="henshin_status_bar_quick_pulldown_summary">%1$s edge of the status bar pulls down Quick Settings</string>
+    <string name="henshin_status_bar_quick_pulldown_off">Off</string>
+    <string name="henshin_status_bar_system_icons_title">System icons</string>
+    <string name="henshin_status_bar_system_icons_summary">Control which status bar icons are shown</string>
+    <string name="henshin_status_bar_clock_category">Clock</string>
+    <string name="henshin_status_bar_clock_position_title">Clock position</string>
+    <string name="henshin_status_bar_clock_seconds_title">Show seconds</string>
+    <string name="henshin_status_bar_clock_seconds_summary">Show hours, minutes, and seconds</string>
+    <string name="henshin_status_bar_clock_auto_hide_title">Auto hide</string>
+    <string name="henshin_status_bar_clock_auto_hide_summary">Hide clock if launcher is visible</string>
+    <string name="henshin_status_bar_am_pm_title">AM/PM style</string>
+    <string name="henshin_status_bar_am_pm_info">24-hour clock is enabled</string>
+    <string name="henshin_status_bar_am_pm_normal">Normal</string>
+    <string name="henshin_status_bar_am_pm_small">Small</string>
+    <string name="henshin_status_bar_am_pm_hidden">Hidden</string>
+    <string name="henshin_status_bar_clock_oem_note">In OEM style, the default left clock position automatically displays centered.</string>
+    <string name="henshin_status_bar_battery_category">Battery indicator</string>
+    <string name="henshin_status_bar_battery_style_title">Battery status style</string>
+    <string name="henshin_status_bar_battery_landscape">Icon landscape</string>
+    <string name="henshin_status_bar_battery_circle">Circle</string>
+    <string name="henshin_status_bar_battery_dotted_circle">Dotted circle</string>
+    <string name="henshin_status_bar_battery_text">Text</string>
+    <string name="henshin_status_bar_battery_percent_title">Battery percentage</string>
+    <string name="henshin_status_bar_battery_percent_hidden">Hidden</string>
+    <string name="henshin_status_bar_battery_percent_inside">Inside the icon</string>
+    <string name="henshin_status_bar_battery_percent_next">Next to the icon</string>
+    <string name="henshin_status_bar_battery_henshin_note">In HenshinOS style, the battery uses the Liquid Capsule; you can still choose Hidden, Inside, or Next to the icon for the percentage.</string>
+    <string name="henshin_status_bar_battery_henshin_note">In iOS style, the battery always uses the solid capsule with the percentage inside.</string>
+    <string name="henshin_status_bar_brightness_category">Brightness</string>
+    <string name="henshin_status_bar_brightness_slider_title">Brightness slider</string>
+    <string name="henshin_status_bar_brightness_never">Never show</string>
+    <string name="henshin_status_bar_brightness_expanded">Show when expanded</string>
+    <string name="henshin_status_bar_brightness_always">Show always</string>
+    <string name="henshin_status_bar_brightness_position_title">Brightness slider position</string>
+    <string name="henshin_status_bar_brightness_auto_title">Auto brightness</string>
+    <string name="henshin_status_bar_brightness_auto_summary">Show toggle for adaptive brightness near the slider</string>
+    <string name="henshin_net_traffic_title">Network traffic monitor</string>
+    <string name="henshin_net_traffic_summary">Show current network traffic levels in the status bar</string>
+    <string name="henshin_net_traffic_mode_title">Display mode</string>
+    <string name="henshin_net_traffic_mode_disable">Disabled</string>
+    <string name="henshin_net_traffic_mode_up">Upload only</string>
+    <string name="henshin_net_traffic_mode_down">Download only</string>
+    <string name="henshin_net_traffic_mode_all">Upload and download</string>
+    <string name="henshin_net_traffic_position_title">Position</string>
+    <string name="henshin_net_traffic_autohide_title">Auto hide</string>
+    <string name="henshin_net_traffic_autohide_summary">Hide the traffic monitor when there is no activity</string>
+    <string name="henshin_net_traffic_hide_arrows_title">Hide arrows</string>
+    <string name="henshin_net_traffic_hide_arrows_summary">Hide upload and download direction arrows</string>
+    <string name="henshin_net_traffic_units_title">Traffic measurement units</string>
+    <string name="henshin_net_traffic_units_kb_bit">Kilobits per second (kb/s)</string>
+    <string name="henshin_net_traffic_units_mb_bit">Megabits per second (Mb/s)</string>
+    <string name="henshin_net_traffic_units_kb_byte">Kilobytes per second (kB/s)</string>
+    <string name="henshin_net_traffic_units_mb_byte">Megabytes per second (MB/s)</string>
+    <string name="henshin_net_traffic_units_auto">Automatic (kB/s or MB/s)</string>
+    <string name="henshin_net_traffic_show_units_title">Show units</string>
+    <string name="henshin_net_traffic_show_units_off">Off</string>
+    <string name="henshin_net_traffic_show_units_on">On</string>
+    <string name="henshin_net_traffic_show_units_compact">Compact</string>
+    <string name="henshin_controls_henshin" translatable="false">HenshinOS</string>
+    <string name="henshin_controls_android" translatable="false">Android</string>
+    <string name="henshin_controls_note">The HenshinOS style appears with separate panels. Tap the pencil in the control center to move blocks or change their size.</string>
+    <!-- What the panels are made of: Liquid Glass or a solid color -->
+    <string name="henshin_panel_material">Panel material</string>
+    <string name="henshin_material_solid">Solid</string>
+    <string name="henshin_controls_shape">Corners</string>
+    <string name="henshin_controls_square">Square</string>
+    <string name="henshin_controls_round">Round</string>
+    <string name="henshin_status_bar_notif_category">Notification icons</string>
+    <string name="henshin_status_bar_colored_notifs_title">Colored notification icons</string>
+    <string name="henshin_status_bar_colored_notifs_summary">Use full-color app icons in the status bar while keeping AOD and shade monochrome</string>
+    <string name="henshin_status_bar_layout_category">Layout &amp; spacing</string>
+    <string name="henshin_status_bar_dual_bar_title">Dual status bar</string>
+    <string name="henshin_status_bar_dual_bar_summary">Move notification icons to a full-width second row in portrait (collapses in landscape)</string>
+    <string name="henshin_status_bar_row2_height_title">Second row height</string>
+    <string name="henshin_status_bar_height_offset_title">Status bar height</string>
+    <string name="henshin_status_bar_side_padding_title">Side padding</string>
+    <string name="henshin_status_bar_top_offset_title">Vertical offset</string>
+    <string name="henshin_status_bar_system_spacing_title">Status bar icon spacing</string>
+    <string name="henshin_status_bar_notif_spacing_title">Notification icon spacing</string>
+    <string name="henshin_status_bar_layout_reset_title">Reset layout &amp; spacing</string>
+    <string name="henshin_status_bar_layout_note">Height automatically stays clear of the display cutout in each rotation and applies when you release the slider. Rounded-corner insets remain respected on all devices.</string>
+    <string name="henshin_status_bar_value_default">Default</string>
+    <string name="henshin_status_bar_value_dp">%1$d dp</string>
+    <string name="henshin_status_bar_value_dp_plus">+%1$d dp</string>
+    <string name="henshin_status_bar_unified_title">Unified status cluster</string>
+    <string name="henshin_status_bar_unified_off">Off</string>
+    <string name="henshin_status_bar_unified_ring">Orbital Ring</string>
+    <string name="henshin_status_bar_unified_halo">HenshinOS Fluid Halo</string>
+    <string name="henshin_status_bar_unified_pill">Unified Duo Pill</string>
+    <string name="henshin_magic_bar_title">Magic Bar</string>
+    <string name="henshin_magic_bar_style_category">Style &amp; behavior</string>
+    <string name="henshin_magic_bar_mode_title">Magic Bar mode</string>
+    <string name="henshin_magic_bar_mode_off">Off</string>
+    <string name="henshin_magic_bar_mode_island">Dynamic Island</string>
+    <string name="henshin_magic_bar_mode_nowbar">Live Notifications (Now Bar)</string>
+    <string name="henshin_magic_bar_hide_landscape_title">Hide in fullscreen landscape</string>
+    <string name="henshin_magic_bar_hide_landscape_summary">Automatically tuck away during fullscreen video or games</string>
+    <string name="henshin_magic_bar_island_category">Dynamic Island options</string>
+    <string name="henshin_magic_bar_island_always_on_title">Always show Dynamic Island</string>
+    <string name="henshin_magic_bar_island_always_on_summary">Keep a sleek idle pill around the camera cutout even when nothing is active</string>
+    <string name="henshin_magic_bar_island_length_title">Dynamic Island length</string>
+    <string name="henshin_magic_bar_island_length_default">Default</string>
+    <string name="henshin_magic_bar_nowbar_category">Live Notifications surfaces</string>
+    <string name="henshin_magic_bar_nb_statusbar_title">Status bar pill</string>
+    <string name="henshin_magic_bar_nb_statusbar_summary">Compact live pill next to the clock</string>
+    <string name="henshin_magic_bar_nb_shade_title">Top of notification panel</string>
+    <string name="henshin_magic_bar_nb_shade_summary">Stacked glass card above notifications</string>
+    <string name="henshin_magic_bar_nb_lockscreen_title">Lock screen pill</string>
+    <string name="henshin_magic_bar_nb_lockscreen_summary">Bottom-center Now Bar pill on the lock screen</string>
+    <string name="henshin_magic_bar_nb_temp_always_on_title">Always show battery temperature</string>
+    <string name="henshin_magic_bar_nb_temp_always_on_summary">Keep Live Notifications visible showing live battery temperature when idle</string>
+    <string name="henshin_magic_bar_main_category">Live activities</string>
+    <string name="henshin_magic_bar_system_category">System modes &amp; controls</string>
+    <string name="henshin_magic_bar_alerts_category">Privacy &amp; quick alerts</string>
+    <string name="henshin_magic_bar_cat_call">Calls</string>
+    <string name="henshin_magic_bar_cat_screen_record">Screen recording</string>
+    <string name="henshin_magic_bar_cat_cast">Cast &amp; screen share</string>
+    <string name="henshin_magic_bar_cat_live_update">Navigation &amp; live updates</string>
+    <string name="henshin_magic_bar_cat_timer">Timer &amp; stopwatch</string>
+    <string name="henshin_magic_bar_cat_media">Media player</string>
+    <string name="henshin_magic_bar_cat_hotspot">Hotspot</string>
+    <string name="henshin_magic_bar_cat_flashlight">Flashlight</string>
+    <string name="henshin_magic_bar_cat_dnd">Do Not Disturb</string>
+    <string name="henshin_magic_bar_cat_battery_saver">Battery Saver</string>
+    <string name="henshin_magic_bar_cat_vpn">VPN</string>
+    <string name="henshin_magic_bar_cat_data_saver">Data Saver</string>
+    <string name="henshin_magic_bar_cat_alarm">Next alarm (within 1 hour)</string>
+    <string name="henshin_magic_bar_cat_charging">Charging animation</string>
+    <string name="henshin_magic_bar_cat_charging_summary">Shows live wattage and decimal percentage (e.g. 99,10%), replacing the stock Android pill</string>
+    <string name="henshin_magic_bar_charging_persistent_title">Keep showing while charging</string>
+    <string name="henshin_magic_bar_charging_persistent_summary">Stay visible for the entire charge session instead of hiding after a few seconds</string>
+    <string name="henshin_magic_bar_cat_bluetooth">Bluetooth &amp; earbuds</string>
+    <string name="henshin_magic_bar_cat_ringer">Ring, vibrate &amp; silent</string>
+    <string name="henshin_magic_bar_cat_privacy">Camera, mic &amp; location</string>
+    <string name="henshin_magic_bar_cat_rotation">Rotation lock</string>
+    <string name="henshin_glass_bg_soft">Soft</string>
+    <string name="henshin_glass_bg_grid">Grid</string>
+    <string name="henshin_glass_theme_dark">Dark</string>
+    <string name="henshin_glass_theme_light">Light</string>
+    <string name="henshin_glass_preview_tile_title">Wi-Fi</string>
+    <string name="henshin_glass_preview_tile_status">Connected</string>
+    <string name="henshin_glass_preview_pill">Volume · 70%</string>
+    <string name="henshin_glass_preview_drag_hint">Drag tile to test lens</string>
+    <string name="henshin_performance_title">Performance</string>
+    <string name="henshin_perf_mode_category">Performance mode</string>
+    <string name="henshin_perf_mode_label">Active profile</string>
+    <string name="henshin_perf_mode_saver">Saver</string>
+    <string name="henshin_perf_mode_balanced">Balanced</string>
+    <string name="henshin_perf_mode_boost">Boost</string>
+    <string name="henshin_perf_mode_note">Automatically tunes scheduler, uclamp, and thermal ceiling without manual CPU or sysfs knobs.</string>
+    <string name="henshin_perf_fas_category">Game frame pacing</string>
+    <string name="henshin_perf_fas_title">Frame-Aware Scheduling (FAS)</string>
+    <string name="henshin_perf_fas_summary">Smooth FPS and lower heat only while gaming</string>
+    <string name="henshin_perf_fas_apps_title">Managed games</string>
+    <string name="henshin_perf_fas_apps_empty">No games selected yet</string>
+    <plurals name="henshin_perf_fas_apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="henshin_perf_fas_note">Active only when a listed game is in foreground. UI and Liquid Glass continue using ADPF + PowerHAL.</string>
+    <string name="henshin_perf_memory_category">Memory &amp; visuals</string>
+    <string name="henshin_perf_memory_guard_title">Smart Memory Guard</string>
+    <string name="henshin_perf_memory_guard_summary">Protects UI cache and multitasking (le9uo)</string>
+    <string name="henshin_perf_idle_zram_title">Auto Idle Memory Polish</string>
+    <string name="henshin_perf_idle_zram_summary">Recompresses idle zRAM pages to zstd</string>
+    <string name="henshin_perf_status_category">Current status</string>
+    <string name="henshin_perf_status_profile">Profile</string>
+    <string name="henshin_perf_status_temp">Battery temp</string>
+    <string name="henshin_perf_status_fas">FAS state</string>
+    <string name="henshin_perf_fas_state_standby">Standby</string>
+    <string name="henshin_perf_fas_state_off">Off</string>
+    <string name="henshin_perf_status_note">Read-only summary. Settings writes safe policy keys; the vendor service applies kernel and FAS tuning.</string>
+    <string name="henshin_version_title">HenshinOS version</string>
+</resources>

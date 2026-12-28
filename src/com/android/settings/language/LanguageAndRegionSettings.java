@@ -58,7 +58,7 @@ import com.android.internal.app.LocaleStore;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.localepicker.LocaleDialogFragment;
 import com.android.settings.localepicker.LocaleUtils;
 import com.android.settings.localepicker.SystemLocalePickerFragment;
@@ -105,7 +105,7 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     private boolean mIsUiRestricted;
     private UserPreferredLocalePreferenceController mUserPreferredLocalePreferenceController;
     private LanguageAndRegionViewModel mViewModel;
-    private @Nullable IosLanguageEditor mEditor;
+    private @Nullable HenshinLanguageEditor mEditor;
 
     @SuppressWarnings("NullAway")
     public LanguageAndRegionSettings() {
@@ -133,8 +133,8 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
             @NonNull ViewGroup container, @NonNull Bundle savedInstanceState) {
         mAddLanguagePreference = (ButtonPreference) getPreferenceScreen().findPreference(
                 KEY_ADD_A_LANGUAGE);
-        if (IosPages.isEnabled(requireContext())) {
-            mAddLanguagePreference.setLayoutResource(R.layout.ios_add_button);
+        if (HenshinPages.isEnabled(requireContext())) {
+            mAddLanguagePreference.setLayoutResource(R.layout.henshin_add_button);
             mAddLanguagePreference.setIcon((android.graphics.drawable.Drawable) null);
         }
         mAddLanguagePreference.setOnClickListener(v -> {
@@ -153,8 +153,8 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
         super.onViewCreated(view, savedInstanceState);
         mViewModel = new ViewModelProvider(this).get(LanguageAndRegionViewModel.class);
         mViewModel.getDialogType().observe(getViewLifecycleOwner(), this::showConfirmDialogByType);
-        if (IosPages.isEnabled(requireContext())) {
-            mEditor = new IosLanguageEditor(this, mUserPreferredLocalePreferenceController);
+        if (HenshinPages.isEnabled(requireContext())) {
+            mEditor = new HenshinLanguageEditor(this, mUserPreferredLocalePreferenceController);
         }
 
         Intent intent = getIntent();
@@ -290,7 +290,7 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     }
 
     private void updatePreference(LocaleStore.LocaleInfo localeInfo, int menuId) {
-        if (menuId == R.id.ios_language_handle) {
+        if (menuId == R.id.henshin_language_handle) {
             mUserPreferredLocalePreferenceController.confirmDrag();
             return;
         }

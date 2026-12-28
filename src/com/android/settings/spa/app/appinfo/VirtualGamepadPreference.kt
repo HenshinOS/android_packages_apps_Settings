@@ -32,7 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
-import com.android.settings.ios.compose.IosSwitchRow
+import com.android.settings.henshin.compose.HenshinSwitchRow
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,7 +50,7 @@ fun VirtualGamepadPreference(app: ApplicationInfo) {
     val title = stringResource(R.string.virtual_gamepad_title)
     val isCheckedState = presenter.isChecked.collectAsStateWithLifecycle(initialValue = false)
 
-    IosSwitchRow(
+    HenshinSwitchRow(
         remember {
             object : SwitchPreferenceModel {
                 override val title = title

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The original category keys remain available for tile injection. About and Storage live
+     in henshin_general_dashboard and share the System highlight on this homepage. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="top_level_settings">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-140"
+        android:key="top_level_henshin_profile_category">
+        <com.android.settings.henshin.HenshinProfilePreference
+            android:fragment="com.android.settings.henshin.HenshinAccountsFragment"
+            android:key="top_level_accounts"
+            android:order="-10"
+            android:summary="@string/henshin_profile_summary"
+            settings:highlightableMenuKey="@string/menu_key_accounts"
+            settings:controller="com.android.settings.henshin.homepage.HenshinProfileController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-130"
+        android:key="top_level_connectivity_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <com.android.settings.henshin.HenshinHomepagePreference
+            android:icon="@drawable/ic_airplanemode_active"
+            android:key="top_level_henshin_airplane"
+            android:order="-90"
+            android:title="@string/airplane_mode"
+            settings:controller="com.android.settings.henshin.homepage.HenshinAirplaneModeController"/>
+
+        <com.android.settings.henshin.HenshinHomepagePreference
+            android:fragment="com.android.settings.network.NetworkProviderSettings"
+            android:icon="@drawable/ic_settings_wireless_expressive"
+            android:key="top_level_henshin_wifi"
+            android:order="-80"
+            android:title="@string/wifi_settings"
+            settings:controller="com.android.settings.henshin.homepage.HenshinWifiEntryController">
+            <!-- Open the Wi-Fi only layout; the combined Internet page stays under Other networks. -->
+            <extra android:name="henshin_wifi_only" android:value="true"/>
+        </com.android.settings.henshin.HenshinHomepagePreference>
+
+        <com.android.settings.henshin.HenshinHomepagePreference
+            android:fragment="com.android.settings.connecteddevice.BluetoothDashboardFragment"
+            android:icon="@drawable/ic_settings_bluetooth"
+            android:key="top_level_henshin_bluetooth"
+            android:order="-70"
+            android:title="@string/bluetooth_settings"
+            settings:controller="com.android.settings.henshin.homepage.HenshinBluetoothEntryController"/>
+
+        <com.android.settings.henshin.HenshinHomepagePreference
+            android:fragment="com.android.settings.henshin.HenshinCellularFragment"
+            android:icon="@drawable/ic_network_cell"
+            android:key="top_level_henshin_cellular"
+            android:order="-60"
+            android:title="@string/henshin_cellular_title"
+            settings:controller="com.android.settings.henshin.homepage.HenshinCellularEntryController"/>
+
+        <com.android.settings.henshin.HenshinHomepagePreference
+            android:fragment="com.android.settings.network.tether.TetherSettings"
+            android:icon="@drawable/ic_wifi_tethering"
+            android:key="top_level_henshin_hotspot"
+            android:order="-50"
+            android:title="@string/henshin_personal_hotspot_title"
+            settings:controller="com.android.settings.henshin.homepage.HenshinHotspotEntryController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.network.NetworkDashboardFragment"
+            android:icon="@drawable/ic_globe"
+            android:key="top_level_network"
+            android:order="-40"
+            android:title="@string/henshin_other_networks_title"
+            android:summary="@string/summary_placeholder"
+            settings:highlightableMenuKey="@string/menu_key_network"
+            settings:controller="com.android.settings.network.TopLevelNetworkEntryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
+            android:icon="@drawable/ic_devices_other_expressive"
+            android:key="top_level_connected_devices"
+            android:order="-30"
+            android:title="@string/connected_devices_dashboard_title"
+            android:summary="@string/connected_devices_dashboard_default_summary"
+            settings:highlightableMenuKey="@string/menu_key_connected_devices"
+            settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController"/>
+
+        <com.android.settings.henshin.HenshinHomepagePreference
+            android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"
+            android:icon="@drawable/ic_settings_battery_expressive"
+            android:key="top_level_battery"
+            android:order="-20"
+            android:title="@string/power_usage_summary_title"
+            settings:highlightableMenuKey="@string/menu_key_battery"
+            settings:controller="com.android.settings.henshin.homepage.HenshinBatteryEntryController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-120"
+        android:key="top_level_personalize_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.system.SystemDashboardFragment"
+            android:icon="@drawable/ic_settings_system_dashboard_expressive"
+            android:key="top_level_system"
+            android:order="-60"
+            android:title="@string/general_category_title"
+            android:summary="@string/system_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_system"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.accessibility.AccessibilitySettings"
+            android:icon="@drawable/ic_settings_accessibility_expressive"
+            android:key="top_level_accessibility"
+            android:order="-50"
+            android:title="@string/accessibility_settings"
+            android:summary="@string/accessibility_settings_summary"
+            settings:highlightableMenuKey="@string/menu_key_accessibility"
+            settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.henshin.HenshinAppearanceFragment"
+            android:icon="@drawable/henshin_glyph_appearance"
+            android:key="top_level_henshin_appearance"
+            android:order="-45"
+            android:title="@string/henshin_appearance_title"
+            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.DisplaySettings"
+            android:icon="@drawable/ic_settings_display_expressive"
+            android:key="top_level_display"
+            android:order="-40"
+            android:title="@string/henshin_display_brightness_title"
+            android:summary="@string/display_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_display"
+            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController"/>
+
+        <com.android.settings.widget.RestrictedHomepagePreference
+            android:icon="@drawable/ic_settings_wallpaper_expressive"
+            android:key="top_level_wallpaper"
+            android:order="-30"
+            android:title="@string/wallpaper_settings_title"
+            android:summary="@string/wallpaper_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_wallpaper"
+            settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.henshin.HenshinPerformanceFragment"
+            android:icon="@drawable/henshin_glyph_performance"
+            android:key="top_level_henshin_performance"
+            android:order="-25"
+            android:title="@string/henshin_performance_title"
+            settings:highlightableMenuKey="@string/menu_key_battery"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.communal.CommunalDashboardFragment"
+            android:icon="@drawable/ia_settings_communal_expressive"
+            android:key="top_level_communal"
+            android:order="-20"
+            android:title="@string/communal_settings_title"
+            android:summary="@string/communal_settings_summary"
+            settings:highlightableMenuKey="@string/menu_key_communal"
+            settings:controller="com.android.settings.communal.CommunalPreferenceController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-115"
+        android:key="top_level_henshin_attention_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.notification.ConfigureNotificationSettings"
+            android:icon="@drawable/ic_notifications_expressive"
+            android:key="top_level_notifications"
+            android:order="-50"
+            android:title="@string/configure_notification_settings"
+            android:summary="@string/notification_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_notifications"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.notification.SoundSettings"
+            android:icon="@drawable/ic_volume_up_expressive"
+            android:key="top_level_sound"
+            android:order="-40"
+            android:title="@string/sound_settings"
+            android:summary="@string/sound_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_sound"/>
+
+        <com.android.settings.widget.RestrictedHomepagePreference
+            android:fragment="com.android.settings.notification.modes.ZenModesListFragment"
+            android:icon="@drawable/ic_zen_priority_modes_expressive"
+            android:key="top_level_priority_modes"
+            android:order="-30"
+            android:title="@string/zen_modes_list_title"
+            settings:useAdminDisabledSummary="true"
+            settings:highlightableMenuKey="@string/menu_key_priority_modes"
+            settings:controller="com.android.settings.notification.modes.ZenModesLinkPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.henshin.HenshinScreenTimeFragment"
+            android:icon="@drawable/henshin_glyph_hourglass"
+            android:key="top_level_henshin_screen_time"
+            android:order="-20"
+            android:title="@string/henshin_screen_time_title"
+            settings:highlightableMenuKey="@string/menu_key_apps"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-110"
+        android:key="top_level_system_info_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.applications.AppDashboardFragment"
+            android:icon="@drawable/ic_apps_expressive"
+            android:key="top_level_apps"
+            android:order="-60"
+            android:title="@string/apps_dashboard_title"
+            android:summary="@string/app_and_notification_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_apps"/>
+
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-100"
+        android:key="top_level_security_privacy_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <com.android.settings.widget.HomepagePreference
+            android:icon="@drawable/ic_settings_safety_center_expressive"
+            android:key="top_level_safety_center"
+            android:order="-50"
+            android:title="@string/safety_center_title"
+            android:summary="@string/safety_center_summary"
+            settings:highlightableMenuKey="@string/menu_key_safety_center"
+            settings:controller="com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.security.SecuritySettings"
+            android:icon="@drawable/ic_settings_security_expressive"
+            android:key="top_level_security"
+            android:order="-40"
+            android:title="@string/security_settings_title"
+            android:summary="@string/security_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_security"
+            settings:controller="com.android.settings.security.TopLevelSecurityEntryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.privacy.PrivacyDashboardFragment"
+            android:icon="@drawable/ic_settings_privacy_expressive"
+            android:key="top_level_privacy"
+            android:order="-30"
+            android:title="@string/privacy_dashboard_title"
+            android:summary="@string/privacy_dashboard_summary"
+            settings:highlightableMenuKey="@string/menu_key_privacy"
+            settings:controller="com.android.settings.privacy.TopLevelPrivacyEntryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.location.LocationSettings"
+            android:icon="@drawable/ic_settings_location_expressive"
+            android:key="top_level_location"
+            android:order="-20"
+            android:title="@string/location_settings_title"
+            android:summary="@string/location_settings_loading_app_permission_stats"
+            settings:highlightableMenuKey="@string/menu_key_location"
+            settings:controller="com.android.settings.location.TopLevelLocationPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_emergency"
+            android:title="@string/emergency_settings_preference_title"
+            android:summary="@string/emergency_dashboard_summary"
+            android:icon="@drawable/ic_settings_emergency_expressive"
+            android:order="10"
+            android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
+            settings:isPreferenceVisible="@bool/config_show_emergency_settings"
+            settings:highlightableMenuKey="@string/menu_key_emergency"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-90"
+        android:key="top_level_account_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category"/>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="100"
+        android:key="top_level_support_category"
+        android:layout="@layout/settingslib_expressive_untitled_preference_category">
+        <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
+                is ready to display user's accounts instead of AccountDashboardFragment. -->
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
+            android:icon="@drawable/ic_settings_accounts_and_backup_expressive"
+            android:key="top_level_accounts_and_backup"
+            android:order="-30"
+            android:title="@string/accounts_and_backup_title"
+            android:summary="@string/accounts_and_backup_summary"
+            settings:highlightableMenuKey="@string/menu_key_accounts_and_backup"
+            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_supervision"
+            android:title="@string/supervision_settings_title"
+            android:summary="@string/supervision_settings_summary"
+            android:icon="@drawable/ic_account_child_invert_expressive"
+            android:order="-20"
+            settings:highlightableMenuKey="@string/menu_key_supervision"
+            settings:controller="com.android.settings.supervision.TopLevelSupervisionPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:icon="@drawable/ic_help_expressive"
+            android:key="top_level_support"
+            android:order="-10"
+            android:title="@string/page_tab_title_support"
+            android:summary="@string/support_summary"
+            settings:highlightableMenuKey="@string/menu_key_support"
+            settings:controller="com.android.settings.support.SupportPreferenceController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

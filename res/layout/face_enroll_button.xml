@@ -29,7 +29,7 @@
         android:stateListAnimator="@null"
         android:text="@string/security_settings_face_settings_enroll"
         android:textAllCaps="false"
-        android:textColor="@color/ios_accent"
+        android:textColor="@color/henshin_accent"
         android:textSize="17sp" />
 
 </FrameLayout>

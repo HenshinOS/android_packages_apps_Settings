@@ -35,7 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.Utils.PROPERTY_APP_HIBERNATION_ENABLED
 import com.android.settings.Utils.PROPERTY_HIBERNATION_TARGETS_PRE_S_APPS
-import com.android.settings.ios.compose.IosSwitchRow
+import com.android.settings.henshin.compose.HenshinSwitchRow
 import com.android.settingslib.spa.framework.compose.OverridableFlow
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.appHibernationManager
@@ -62,7 +62,7 @@ fun HibernationSwitchPreference(
 
     val isEligibleState by presenter.isEligibleFlow.collectAsStateWithLifecycle(initialValue = false)
     val isCheckedState = presenter.isCheckedFlow.collectAsStateWithLifecycle(initialValue = null)
-    IosSwitchRow(remember {
+    HenshinSwitchRow(remember {
         object : SwitchPreferenceModel {
             override val title =
                 if (isArchivingEnabled())

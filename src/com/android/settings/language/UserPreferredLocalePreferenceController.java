@@ -44,7 +44,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocaleStore;
 import com.android.settings.core.BasePreferenceController;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.localepicker.NotificationController;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.R;
@@ -122,7 +122,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
     @VisibleForTesting
     void setupPreference(Map<String, OrderMenuPreference> existingPreferences) {
         Log.d(TAG, "setupPreference");
-        boolean ios = IosPages.isEnabled(mContext);
+        boolean ios = HenshinPages.isEnabled(mContext);
         List<LocaleStore.LocaleInfo> localeInfoList = localesForPage();
         int listSize = localeInfoList.size();
         Locale primary = ios && listSize > 0 ? localeInfoList.stream()
@@ -134,7 +134,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
             if (pref == null) {
                 pref = new OrderMenuPreference(mContext);
                 if (ios) {
-                    pref.setWidgetLayoutResource(R.layout.ios_language_menu);
+                    pref.setWidgetLayoutResource(R.layout.henshin_language_menu);
                 }
                 mPreferenceCategory.addPreference(pref);
             }
@@ -253,7 +253,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
     }
 
     private List<LocaleStore.LocaleInfo> localesForPage() {
-        if (!IosPages.isEnabled(mContext)) {
+        if (!HenshinPages.isEnabled(mContext)) {
             return getUserLocaleList();
         }
         // A language override for Settings must not become a preferred system language.
@@ -283,21 +283,21 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
         int from = keys.indexOf(key);
         int to = keys.indexOf(destination);
         if (!mEditing || from < 0 || to < 0 || from == to
-                || !canApply(list.get(from), R.id.ios_language_handle)) {
+                || !canApply(list.get(from), R.id.henshin_language_handle)) {
             return;
         }
         mViewModel.mDragSource = String.join(",", keys);
         mViewModel.mDragFrom = from;
         mViewModel.mDragTo = to;
         mSelectedLocaleInfo = list.get(from);
-        mMenuItemId = R.id.ios_language_handle;
+        mMenuItemId = R.id.henshin_language_handle;
         mUpdatedLocaleInfoList = reordered(list);
         showConfirmDialog(mUpdatedLocaleInfoList);
     }
 
     private List<LocaleStore.LocaleInfo> reordered(List<LocaleStore.LocaleInfo> list) {
         List<String> tags = list.stream().map(LocaleStore.LocaleInfo::getId).toList();
-        return IosLanguageOrder.move(tags, mViewModel.mDragFrom, mViewModel.mDragTo).stream()
+        return HenshinLanguageOrder.move(tags, mViewModel.mDragFrom, mViewModel.mDragTo).stream()
                 .map(tag -> list.get(tags.indexOf(tag))).toList();
     }
 
@@ -305,7 +305,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
         List<LocaleStore.LocaleInfo> list = localesForPage();
         String source = String.join(",", list.stream().map(LocaleStore.LocaleInfo::toString).toList());
         if (source.equals(mViewModel.mDragSource) && list.size() > 1
-                && canApply(list.get(0), R.id.ios_language_handle)) {
+                && canApply(list.get(0), R.id.henshin_language_handle)) {
             mUpdatedLocaleInfoList = reordered(list);
             doTheUpdate();
         } else {
@@ -318,7 +318,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
         // localeInfoList is the list after user reorders
         LocaleStore.LocaleInfo firstLocaleInfo = localeInfoList.get(0);
         // LocalePicker.getLocales() is the list before user reorders
-        boolean ios = IosPages.isEnabled(mContext);
+        boolean ios = HenshinPages.isEnabled(mContext);
         Locale defaultBeforeChange = ios ? localesForPage().get(0).getLocale()
                 : LocalePicker.getLocales().get(0);
         LocaleStore.LocaleInfo defaultAfterChange = localeInfoList.stream()
@@ -335,7 +335,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
                         DIALOG_CONFIRM_SYSTEM_DEFAULT);
             } else {
                 // One is translated, the other is non-translated.
-                if (mMenuItemId == R.id.move_up || (mMenuItemId == R.id.ios_language_handle
+                if (mMenuItemId == R.id.move_up || (mMenuItemId == R.id.henshin_language_handle
                         && mViewModel.mDragTo == 0)) {
                     if (!isSelectedLocaleInfoTranslated) {
                         setViewModelData(mSelectedLocaleInfo, mSelectedLocaleInfo, mMenuItemId,

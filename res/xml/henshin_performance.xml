@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_performance_screen"
+    android:title="@string/henshin_performance_title">
+
+    <PreferenceCategory
+        android:key="henshin_perf_mode_category"
+        android:title="@string/henshin_perf_mode_category">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_perf_mode"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_perf_mode_note"
+        android:title="@string/henshin_perf_mode_note"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_perf_fas_category"
+        android:title="@string/henshin_perf_fas_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_perf_fas_enabled"
+            android:title="@string/henshin_perf_fas_title"
+            android:summary="@string/henshin_perf_fas_summary"
+            android:persistent="false" />
+        <Preference
+            android:key="henshin_perf_fas_apps"
+            android:title="@string/henshin_perf_fas_apps_title"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_perf_fas_note"
+        android:title="@string/henshin_perf_fas_note"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_perf_memory_category"
+        android:title="@string/henshin_perf_memory_category">
+        <SwitchPreferenceCompat
+            android:key="henshin_perf_memory_guard"
+            android:title="@string/henshin_perf_memory_guard_title"
+            android:summary="@string/henshin_perf_memory_guard_summary"
+            android:persistent="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_perf_idle_zram_polish"
+            android:title="@string/henshin_perf_idle_zram_title"
+            android:summary="@string/henshin_perf_idle_zram_summary"
+            android:persistent="false" />
+        <Preference
+            android:key="henshin_perf_liquid_glass"
+            android:fragment="com.android.settings.henshin.HenshinGlassFragment"
+            android:title="@string/henshin_glass_title"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_perf_status_category"
+        android:title="@string/henshin_perf_status_category">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_perf_status"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_perf_status_note"
+        android:title="@string/henshin_perf_status_note"
+        settings:searchable="false" />
+</PreferenceScreen>

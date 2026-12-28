@@ -100,8 +100,8 @@ import com.android.settings.SetupWizardUtils;
 import com.android.settings.Utils;
 import com.android.settings.core.InstrumentedFragment;
 import com.android.settings.flags.Flags;
-import com.android.settings.ios.IosPages;
-import com.android.settings.ios.IosPasscode;
+import com.android.settings.henshin.HenshinPages;
+import com.android.settings.henshin.HenshinPasscode;
 import com.android.settings.notification.RedactionInterstitial;
 import com.android.settings.widget.ImeAwareTextInputEditText;
 import com.android.settingslib.utils.StringUtil;
@@ -301,7 +301,7 @@ public class ChooseLockPassword extends SettingsActivity {
         private boolean mIsErrorTooShort = true;
         private boolean mIsExpressiveStyle = false;
         /** The dots and the keypad of the iOS style page, or null. */
-        @Nullable private IosPasscode mPasscode;
+        @Nullable private HenshinPasscode mPasscode;
 
         /** Used to store the profile type for which pin/password is being set */
         protected enum ProfileType {
@@ -575,8 +575,8 @@ public class ChooseLockPassword extends SettingsActivity {
         @Override
         public View onCreateView(LayoutInflater inflater, ViewGroup container,
                 Bundle savedInstanceState) {
-            if (IosPages.isSetupEnabled(getActivity())) {
-                return inflater.inflate(R.layout.ios_choose_lock_password, container, false);
+            if (HenshinPages.isSetupEnabled(getActivity())) {
+                return inflater.inflate(R.layout.henshin_choose_lock_password, container, false);
             }
             return mIsExpressiveStyle
                     ? inflater.inflate(R.layout.choose_lock_password_expressive, container, false)
@@ -676,7 +676,7 @@ public class ChooseLockPassword extends SettingsActivity {
                 mPasswordEntry.setContentDescription(
                         getString(R.string.unlock_accessibility_pin_area));
             }
-            mPasscode = mIsAlphaMode ? null : IosPasscode.attach(activity, view, mPasswordEntry,
+            mPasscode = mIsAlphaMode ? null : HenshinPasscode.attach(activity, view, mPasswordEntry,
                     /* isNew= */ true, /* knownLength= */ 0, this::handleNext);
             if (mPasscode != null) {
                 // The title has a margin of its own.

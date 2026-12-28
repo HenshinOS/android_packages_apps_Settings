@@ -8,7 +8,7 @@
      expressive theme) with a glass circle and an iOS chevron.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/ios_back_circle" android:drawable="@drawable/ios_glass_circle" />
+    <item android:id="@+id/henshin_back_circle" android:drawable="@drawable/henshin_glass_circle" />
     <item
         android:width="22dp"
         android:height="22dp"
@@ -18,7 +18,7 @@
             android:height="22dp"
             android:viewportWidth="24"
             android:viewportHeight="24"
-            android:tint="@color/ios_label"
+            android:tint="@color/henshin_label"
             android:autoMirrored="true">
             <path
                 android:pathData="M14.6,4.6L7.2,12L14.6,19.4"

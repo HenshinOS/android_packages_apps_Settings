@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:importantForAccessibility="no"
-            android:tint="@color/ios_accent" />
+            android:tint="@color/henshin_accent" />
 
         <TextView
             android:id="@+id/dialog_with_icon_title"
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:hyphenationFrequency="fullFast"
-            android:textColor="@color/ios_label"
+            android:textColor="@color/henshin_label"
             android:textSize="14sp" />
 
         <LinearLayout

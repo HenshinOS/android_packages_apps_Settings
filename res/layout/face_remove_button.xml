@@ -29,7 +29,7 @@
         android:stateListAnimator="@null"
         android:text="@string/security_settings_face_settings_remove_face_model"
         android:textAllCaps="false"
-        android:textColor="@color/ios_red"
+        android:textColor="@color/henshin_red"
         android:textSize="17sp" />
 
 </FrameLayout>

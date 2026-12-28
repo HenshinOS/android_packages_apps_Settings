@@ -26,7 +26,7 @@
         android:layout_height="wrap_content"
         android:paddingTop="?android:attr/dialogPreferredPadding" />
 
-    <com.android.settings.ios.IosLiquidSeekBar
+    <com.android.settings.henshin.HenshinLiquidSeekBar
         android:id="@+id/seekbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

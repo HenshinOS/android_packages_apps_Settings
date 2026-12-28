@@ -41,8 +41,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
-import com.android.settings.ios.compose.IosMoreOptionsAction
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinMoreOptionsAction
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settings.network.telephony.SubscriptionRepository
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.LocalNavController
@@ -114,7 +114,7 @@ fun ApnPage(apnDataInit: ApnData, apnDataCur: MutableState<ApnData>, uriInit: Ur
     var apnTypeMmsSelected by remember { mutableStateOf(false) }
     val navController = LocalNavController.current
     var valid: String?
-    IosRegularScaffold(
+    HenshinRegularScaffold(
         title = if (apnDataInit.newApn) stringResource(id = R.string.apn_add) else stringResource(id = R.string.apn_edit),
         actions = {
             if (!apnData.customizedConfig.readOnlyApn) {
@@ -132,7 +132,7 @@ fun ApnPage(apnDataInit: ApnData, apnDataCur: MutableState<ApnData>, uriInit: Ur
             if (!apnData.newApn && !apnData.customizedConfig.readOnlyApn
                 && apnData.customizedConfig.isAddApnAllowed
             ) {
-                IosMoreOptionsAction {
+                HenshinMoreOptionsAction {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.menu_delete)) },
                         onClick = {

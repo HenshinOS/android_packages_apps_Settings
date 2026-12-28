@@ -139,8 +139,8 @@
         <item name="buttonBarButtonStyle">@*android:style/Widget.DeviceDefault.Button.ButtonBar.AlertDialog</item>
 
         <!-- iOS style: these activities show their content in an AlertDialog. -->
-        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
-        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
+        <item name="alertDialogTheme">@style/Theme.Henshin.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Henshin.AlertDialog.Platform</item>
     </style>
 
 

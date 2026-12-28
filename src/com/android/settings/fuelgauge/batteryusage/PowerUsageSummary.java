@@ -47,7 +47,7 @@ import com.android.settings.fuelgauge.PowerUsageFeatureProvider;
 import com.android.settings.fuelgauge.batterytip.BatteryTipLoader;
 import com.android.settings.fuelgauge.batterytip.BatteryTipPreferenceController;
 import com.android.settings.fuelgauge.batterytip.tips.BatteryTip;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
@@ -178,7 +178,7 @@ public class PowerUsageSummary extends PowerUsageBase
     @Override
     protected int getPreferenceScreenResId() {
         return usesIosPage(getContext())
-                ? R.xml.ios_power_usage_summary : R.xml.power_usage_summary;
+                ? R.xml.henshin_power_usage_summary : R.xml.power_usage_summary;
     }
 
     @Override
@@ -268,7 +268,7 @@ public class PowerUsageSummary extends PowerUsageBase
 
     /** Search results for the charging rows need the Android page, which still has them. */
     private boolean usesIosPage(@Nullable Context context) {
-        if (context == null || !IosPages.isEnabled(context)) {
+        if (context == null || !HenshinPages.isEnabled(context)) {
             return false;
         }
         final Bundle args = getArguments();

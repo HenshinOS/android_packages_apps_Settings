@@ -22,7 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosPreference
+import com.android.settings.henshin.compose.HenshinPreference
 import com.android.settings.utils.HsuUtils
 import com.android.settings.applications.AppStorageSettings
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
@@ -40,7 +40,7 @@ fun AppStoragePreference(app: ApplicationInfo) {
         startStorageSettingsActivity(context, app)
     }
 
-    IosPreference(
+    HenshinPreference(
         model = object : PreferenceModel {
             override val title = stringResource(R.string.storage_settings_for_app)
             override val summary = getSummary(context, app)

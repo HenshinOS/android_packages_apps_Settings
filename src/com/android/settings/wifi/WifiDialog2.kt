@@ -28,7 +28,7 @@ import android.widget.TextView
 import androidx.annotation.OpenForTesting
 import androidx.appcompat.app.AlertDialog
 import com.android.settings.R
-import com.android.settings.ios.IosPages
+import com.android.settings.henshin.HenshinPages
 import com.android.settings.widget.FocusIndicatorDrawable
 import com.android.settings.wifi.utils.WifiDialogHelper
 import com.android.settingslib.RestrictedLockUtils
@@ -74,7 +74,7 @@ constructor(
         }
         view =
             layoutInflater.inflate(
-                IosPages.select(context, R.layout.ios_wifi_dialog, R.layout.wifi_dialog),
+                HenshinPages.select(context, R.layout.henshin_wifi_dialog, R.layout.wifi_dialog),
                 null,
             )
         setView(view)

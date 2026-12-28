@@ -87,11 +87,11 @@ import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
 import com.android.settings.datausage.DataUsagePreference;
 import com.android.settings.datausage.DataUsageUtils;
-import com.android.settings.ios.IosConnectedWifiEntryPreference;
-import com.android.settings.ios.IosPages;
-import com.android.settings.ios.IosWifiEntryPreference;
-import com.android.settings.ios.IosWifiInfo;
-import com.android.settings.ios.IosWifiScanner;
+import com.android.settings.henshin.HenshinConnectedWifiEntryPreference;
+import com.android.settings.henshin.HenshinPages;
+import com.android.settings.henshin.HenshinWifiEntryPreference;
+import com.android.settings.henshin.HenshinWifiInfo;
+import com.android.settings.henshin.HenshinWifiScanner;
 import com.android.settings.location.WifiScanningFragment;
 import com.android.settings.network.ethernet.EthernetInterface;
 import com.android.settings.network.ethernet.EthernetInterfaceDetailsFragment;
@@ -173,7 +173,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     static final int MENU_ADD_NETWORK = Menu.FIRST + 7;
 
     /** iOS style: set by the homepage Wi-Fi row to open the Wi-Fi only layout. */
-    public static final String EXTRA_IOS_WIFI_ONLY = "ios_wifi_only";
+    public static final String EXTRA_IOS_WIFI_ONLY = "henshin_wifi_only";
 
     @VisibleForTesting
     static final int ADD_NETWORK_REQUEST = 2;
@@ -433,7 +433,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     private Boolean mIosWifiOnly;
     /** iOS style: set when the rows show the bands and the nearest network. */
-    @Nullable private IosWifiScanner mIosWifiScanner;
+    @Nullable private HenshinWifiScanner mIosWifiScanner;
 
     public NetworkProviderSettings() {
         super(DISALLOW_CONFIG_WIFI);
@@ -528,13 +528,13 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
                     // iOS style: a glass button at the top right adds a network, the same size as
                     // the back button. Repair connectivity stays in the overflow menu.
                     final MenuItem add = menu.add(0, MENU_ADD_NETWORK, 0, R.string.wifi_add_network)
-                            .setActionView(R.layout.ios_toolbar_button)
+                            .setActionView(R.layout.henshin_toolbar_button)
                             .setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_ALWAYS);
                     final ImageButton button = add.getActionView()
-                            .findViewById(R.id.ios_toolbar_button);
+                            .findViewById(R.id.henshin_toolbar_button);
                     final CharSequence label =
                             button.getContext().getText(R.string.wifi_add_network);
-                    button.setImageResource(R.drawable.ios_toolbar_add);
+                    button.setImageResource(R.drawable.henshin_toolbar_add);
                     button.setContentDescription(label);
                     button.setTooltipText(label);
                     button.setOnClickListener(v -> onMenuItemSelected(add));
@@ -616,7 +616,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     @Override
     protected int getPreferenceScreenResId() {
-        return isIosWifiOnly() ? R.xml.ios_wifi_settings : R.xml.network_provider_settings;
+        return isIosWifiOnly() ? R.xml.henshin_wifi_settings : R.xml.network_provider_settings;
     }
 
     /**
@@ -659,9 +659,9 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         // Hide mAddWifiNetworkPreference by default. updateWifiEntryPreferences() will add it back
         // later when appropriate.
         mWifiEntryPreferenceCategory.removePreference(mAddWifiNetworkPreference);
-        if (IosPages.isEnabled(requireActivity())) {
-            mAddWifiNetworkPreference.setLayoutResource(R.layout.ios_wifi_add_row);
-            mIosWifiScanner = new IosWifiScanner(requireContext(), () ->
+        if (HenshinPages.isEnabled(requireActivity())) {
+            mAddWifiNetworkPreference.setLayoutResource(R.layout.henshin_wifi_add_row);
+            mIosWifiScanner = new HenshinWifiScanner(requireContext(), () ->
                     Arrays.asList(mWifiCategory.getPreferenceCategory(),
                             mWifiEntryPreferenceCategory));
         }
@@ -1463,7 +1463,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     @VisibleForTesting
     ConnectedWifiEntryPreference createConnectedWifiEntryPreference(WifiEntry wifiEntry) {
         if (mIosWifiScanner != null) {
-            return new IosConnectedWifiEntryPreference(getPrefContext(), wifiEntry, this);
+            return new HenshinConnectedWifiEntryPreference(getPrefContext(), wifiEntry, this);
         }
         if (mInternetUpdater.getInternetType() == InternetUpdater.INTERNET_WIFI) {
             return new ConnectedWifiEntryPreference(getPrefContext(), wifiEntry, this);
@@ -1508,14 +1508,14 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     @VisibleForTesting
     LongPressWifiEntryPreference createLongPressWifiEntryPreference(WifiEntry wifiEntry) {
         if (mIosWifiScanner != null) {
-            final IosWifiEntryPreference pref =
-                    new IosWifiEntryPreference(getPrefContext(), wifiEntry, this);
+            final HenshinWifiEntryPreference pref =
+                    new HenshinWifiEntryPreference(getPrefContext(), wifiEntry, this);
             pref.setOnInfoClick(() -> {
                 // The page of details only knows networks that are saved.
                 if (wifiEntry.isSaved()) {
                     launchNetworkDetailsFragment(pref);
                 } else {
-                    IosWifiInfo.show(requireActivity(), pref);
+                    HenshinWifiInfo.show(requireActivity(), pref);
                 }
             });
             return pref;

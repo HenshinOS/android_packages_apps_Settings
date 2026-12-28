@@ -38,8 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppList
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppList
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.spa.app.startUninstallActivity
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -140,9 +140,9 @@ object BackgroundInstalledAppsPageProvider : SettingsPageProvider {
 @Composable
 fun BackgroundInstalledAppList(
     appList: @Composable AppListInput<BackgroundInstalledAppListWithGroupingAppRecord>.() -> Unit
-    = { IosAppList() },
+    = { HenshinAppList() },
 ) {
-    IosAppListPage(
+    HenshinAppListPage(
             title = stringResource(R.string.background_install_title),
             listModel = rememberContext(::BackgroundInstalledAppsWithGroupingListModel),
             noItemMessage = stringResource(R.string.background_install_feature_list_no_entry),

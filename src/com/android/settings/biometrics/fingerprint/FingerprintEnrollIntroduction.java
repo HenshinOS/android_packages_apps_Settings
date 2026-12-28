@@ -47,7 +47,7 @@ import com.android.settings.biometrics.BiometricEnrollIntroduction;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.GatekeeperPasswordProvider;
 import com.android.settings.biometrics.MultiBiometricEnrollHelper;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settingslib.HelpUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
@@ -87,9 +87,9 @@ public class FingerprintEnrollIntroduction extends BiometricEnrollIntroduction {
 
         mDevicePolicyManager = getSystemService(DevicePolicyManager.class);
 
-        if (IosPages.isSetupEnabled(this)) {
+        if (HenshinPages.isSetupEnabled(this)) {
             findViewById(R.id.illustrationImage).setVisibility(View.GONE);
-            findViewById(R.id.ios_fingerprint_demo).setVisibility(View.VISIBLE);
+            findViewById(R.id.henshin_fingerprint_demo).setVisibility(View.VISIBLE);
         }
         final ImageView iconFingerprint = findViewById(R.id.icon_fingerprint);
         final ImageView iconDeviceLocked = findViewById(R.id.icon_device_locked);
@@ -263,7 +263,7 @@ public class FingerprintEnrollIntroduction extends BiometricEnrollIntroduction {
 
     @StringRes
     protected int getFooterMessage6() {
-        return R.string.ios_fingerprint_screen_protector;
+        return R.string.henshin_fingerprint_screen_protector;
     }
 
     @StringRes

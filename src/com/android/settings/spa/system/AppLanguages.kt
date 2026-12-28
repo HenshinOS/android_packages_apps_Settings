@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
 import com.android.settingslib.spa.framework.compose.navigator
@@ -40,7 +40,7 @@ object AppLanguagesPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        IosAppListPage(
+        HenshinAppListPage(
             title = stringResource(R.string.app_locales_picker_menu_title),
             listModel = rememberContext(::AppLanguagesListModel),
             noMoreOptions = true,

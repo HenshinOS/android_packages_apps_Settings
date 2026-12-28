@@ -37,9 +37,9 @@ import com.android.settings.R
 import com.android.settings.applications.AppInfoBase
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.flags.Flags
-import com.android.settings.ios.compose.IosCategory
-import com.android.settings.ios.compose.IosPermissionEntry
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinCategory
+import com.android.settings.henshin.compose.HenshinPermissionEntry
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settings.personalcontext.PersonalContextAppPreference
 import com.android.settings.spa.SpaActivity.Companion.startSpaActivity
 import com.android.settings.spa.app.appcompat.UserAspectRatioAppPreference
@@ -129,7 +129,7 @@ object AppInfoSettingsProvider : SettingsPageProvider {
 private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
     val packageInfoState = packageInfoPresenter.flow.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    IosRegularScaffold(
+    HenshinRegularScaffold(
         title = stringResource(R.string.application_info_label),
         actions = {
             packageInfoState.value?.applicationInfo?.let { app ->
@@ -138,15 +138,15 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             }
         },
     ) {
-        val packageInfo = packageInfoState.value ?: return@IosRegularScaffold
-        val app = packageInfo.applicationInfo ?: return@IosRegularScaffold
+        val packageInfo = packageInfoState.value ?: return@HenshinRegularScaffold
+        val app = packageInfo.applicationInfo ?: return@HenshinRegularScaffold
 
         // In Headless System User Mode, non-admin users are restricted from controlling HSU apps
         // to prevent system-wide impact. Block access to the App Info page for these users.
         if (android.multiuser.Flags.hsuAppManagement() && !HsuUtils.canControlHsuApp(context, app)) {
             val activity = context as? Activity
             activity?.finish()
-            return@IosRegularScaffold
+            return@HenshinRegularScaffold
         }
 
         val appInfoProvider = remember(packageInfo) { AppInfoProvider(packageInfo) }
@@ -157,7 +157,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
 
         AppButtons(packageInfoPresenter, isHibernationSwitchEnabledStateFlow)
 
-        IosCategory {
+        HenshinCategory {
             AppSettingsPreference(app)
             AppAllServicesPreference(app)
             AppNotificationPreference(app)
@@ -175,17 +175,17 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
         }
 
         if (com.android.window.flags.Flags.virtualGamepadOverride()) {
-            IosCategory(title = stringResource(R.string.app_info_experience_category)) {
+            HenshinCategory(title = stringResource(R.string.app_info_experience_category)) {
                 VirtualGamepadPreference(app)
             }
         }
 
-        IosCategory(title = stringResource(R.string.unused_apps_category)) {
+        HenshinCategory(title = stringResource(R.string.unused_apps_category)) {
             HibernationSwitchPreference(app, isHibernationSwitchEnabledStateFlow)
         }
 
         if (android.companion.Flags.taskContinuity()) {
-            IosCategory(title = stringResource(R.string.task_continuity_category)) {
+            HenshinCategory(title = stringResource(R.string.task_continuity_category)) {
                 ContinueAcrossDevicesSwitchPreference(
                     app,
                     isContinueAcrossDevicesSwitchEnabledStateFlow,
@@ -193,7 +193,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             }
         }
             
-        IosCategory(title = stringResource(R.string.ai_assist_category)) {
+        HenshinCategory(title = stringResource(R.string.ai_assist_category)) {
             PersonalContextAppPreference(app)
             if (
                 android.companion.virtualdevice.flags.Flags.computerControlAccess() &&
@@ -203,23 +203,23 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             }
         }
 
-        IosCategory(title = stringResource(R.string.advanced_apps)) {
+        HenshinCategory(title = stringResource(R.string.advanced_apps)) {
             if (android.companion.virtualdevice.flags.Flags.computerControlAccess()) {
                 ComputerControlAutomationAppListProvider.InfoPageEntryItem(app)
             }
             UserAspectRatioAppPreference(app)
-            IosPermissionEntry(DisplayOverOtherAppsAppListProvider, app)
-            IosPermissionEntry(ModifySystemSettingsAppListProvider, app)
-            IosPermissionEntry(PictureInPictureListProvider, app)
-            IosPermissionEntry(InstallUnknownAppsListProvider, app)
+            HenshinPermissionEntry(DisplayOverOtherAppsAppListProvider, app)
+            HenshinPermissionEntry(ModifySystemSettingsAppListProvider, app)
+            HenshinPermissionEntry(PictureInPictureListProvider, app)
+            HenshinPermissionEntry(InstallUnknownAppsListProvider, app)
             InteractAcrossProfilesDetailsPreference(app)
-            IosPermissionEntry(AlarmsAndRemindersAppListProvider, app)
-            IosPermissionEntry(WriteSystemPreferencesAppListProvider, app)
+            HenshinPermissionEntry(AlarmsAndRemindersAppListProvider, app)
+            HenshinPermissionEntry(WriteSystemPreferencesAppListProvider, app)
             Enable16KbAppCompatPreference(app, packageInfoPresenter)
-            IosPermissionEntry(UsageDataAppListProvider, app)
+            HenshinPermissionEntry(UsageDataAppListProvider, app)
         }
 
-        IosCategory(title = stringResource(R.string.app_install_details_group_title)) {
+        HenshinCategory(title = stringResource(R.string.app_install_details_group_title)) {
             AppInstallerInfoPreference(app)
         }
 

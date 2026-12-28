@@ -30,8 +30,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppListPage
-import com.android.settings.ios.compose.IosAppListSwitchItem
+import com.android.settings.henshin.compose.HenshinAppListPage
+import com.android.settings.henshin.compose.HenshinAppListSwitchItem
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.rememberContext
 import com.android.settingslib.spa.framework.theme.SettingsDimension
@@ -55,7 +55,7 @@ object ForceDarkAppExceptionsPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        IosAppListPage(
+        HenshinAppListPage(
             title = stringResource(R.string.accessibility_expanded_dark_theme_exceptions_title),
             listModel = rememberContext(::ForceDarkAppExceptionsListModel),
             header = {
@@ -162,7 +162,7 @@ class ForceDarkAppExceptionsListModel(private val context: Context) :
 
     @Composable
     override fun AppListItemModel<ForceDarkAppExceptionRecord>.AppItem() {
-        IosAppListSwitchItem(
+        HenshinAppListSwitchItem(
             checked = record.controller.isForceDarkAllowed.collectAsCallbackWithLifecycle(),
             changeable = {
                 // TODO(b/448469020): If the app exists in our blocklist, the switch item for the

@@ -42,7 +42,7 @@
             android:tintMode="src_in" />
     </FrameLayout>
 
-    <com.android.settings.ios.IosLiquidSlider
+    <com.android.settings.henshin.HenshinLiquidSlider
         android:id="@+id/slider"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

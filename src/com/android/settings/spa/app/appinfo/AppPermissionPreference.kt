@@ -26,7 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
-import com.android.settings.ios.compose.IosPreference
+import com.android.settings.henshin.compose.HenshinPreference
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.compose.placeholder
@@ -45,7 +45,7 @@ fun AppPermissionPreference(
     val summaryState = summaryFlow.collectAsStateWithLifecycle(
         initialValue = AppPermissionSummaryState(summary = placeholder(), enabled = false),
     )
-    IosPreference(
+    HenshinPreference(
         model = remember {
             object : PreferenceModel {
                 override val title = context.getString(R.string.permissions_label)

@@ -58,7 +58,7 @@ import com.android.settings.biometrics.BiometricEnrollIntroduction;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.MultiBiometricEnrollHelper;
 import com.android.settings.flags.Flags;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settings.password.SetupSkipDialog;
 import com.android.settings.utils.SensorPrivacyManagerHelper;
@@ -148,9 +148,9 @@ public class FaceEnrollIntroduction extends BiometricEnrollIntroduction {
             return;
         }
 
-        if (IosPages.isSetupEnabled(this)) {
+        if (HenshinPages.isSetupEnabled(this)) {
             findViewById(R.id.illustrationImage).setVisibility(View.GONE);
-            findViewById(R.id.ios_face).setVisibility(View.VISIBLE);
+            findViewById(R.id.henshin_face).setVisibility(View.VISIBLE);
         }
 
         // Apply extracted theme color to icons.

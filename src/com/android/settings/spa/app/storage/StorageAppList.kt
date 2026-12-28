@@ -27,9 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppListItem
-import com.android.settings.ios.compose.IosAppList
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppListItem
+import com.android.settings.henshin.compose.HenshinAppList
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.util.filterItem
@@ -81,10 +81,10 @@ sealed class StorageType(
 @Composable
 fun StorageAppListPage(
     type: StorageType,
-    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { IosAppList() }
+    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { HenshinAppList() }
 ) {
     val context = LocalContext.current
-    IosAppListPage(
+    HenshinAppListPage(
         title = stringResource(type.titleResource),
         listModel = when (type) {
             StorageType.Apps -> remember(context) { StorageAppListModel(context, type) }
@@ -130,7 +130,7 @@ class StorageAppListModel(
 
     @Composable
     override fun AppListItemModel<AppRecordWithSize>.AppItem() {
-        IosAppListItem(onClick = AppInfoSettingsProvider.navigator(app = record.app))
+        HenshinAppListItem(onClick = AppInfoSettingsProvider.navigator(app = record.app))
     }
 
     override fun getComparator(option: Int) = compareByDescending<AppEntry<AppRecordWithSize>> {

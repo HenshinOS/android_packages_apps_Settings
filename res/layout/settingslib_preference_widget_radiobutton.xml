@@ -11,7 +11,7 @@
     android:layout_height="wrap_content"
     android:layout_gravity="center"
     android:background="@null"
-    android:button="@drawable/ios_check_button"
+    android:button="@drawable/henshin_check_button"
     android:clickable="false"
     android:focusable="false"
     android:minWidth="0dp"

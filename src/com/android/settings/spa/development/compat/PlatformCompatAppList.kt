@@ -20,7 +20,7 @@ import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.rememberContext
 
@@ -29,7 +29,7 @@ object PlatformCompatAppListPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        IosAppListPage(
+        HenshinAppListPage(
             title = stringResource(R.string.platform_compat_dashboard_title),
             listModel = rememberContext(::PlatformCompatAppListModel),
             noItemMessage = stringResource(R.string.platform_compat_dialog_text_no_apps),

@@ -41,7 +41,7 @@ import com.android.settings.R;
 import com.android.settings.SubSettings;
 import com.android.settings.Utils;
 import com.android.settings.core.CategoryMixin.CategoryHandler;
-import com.android.settings.ios.IosSubpageChrome;
+import com.android.settings.henshin.HenshinSubpageChrome;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarDelegate;
 import com.android.settingslib.collapsingtoolbar.FloatingToolbarHandler;
 import com.android.settingslib.collapsingtoolbar.widget.ScrollableToolbarItemLayout;
@@ -140,7 +140,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             mAppBarLayout = findViewById(R.id.app_bar);
             getToolbarDelegate().initCollapsingToolbar(mCollapsingToolbarLayout, mAppBarLayout);
             if (resId == EXPRESSIVE_LAYOUT_ID) {
-                IosSubpageChrome.pinTitle(mAppBarLayout); // iOS style: small centered title
+                HenshinSubpageChrome.pinTitle(mAppBarLayout); // iOS style: small centered title
             }
         } else {
             super.setContentView(R.layout.settings_base_layout);
@@ -158,7 +158,7 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
         }
         setActionBar(toolbar);
         if (SettingsThemeHelper.isExpressiveTheme(getApplicationContext())) {
-            IosSubpageChrome.glassActions(toolbar); // iOS style: round glass buttons
+            HenshinSubpageChrome.glassActions(toolbar); // iOS style: round glass buttons
         }
 
         getToolbarDelegate().initToolbarButtonsContainer(findViewById(

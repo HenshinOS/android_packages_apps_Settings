@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_screen_time_screen"
+    android:title="@string/henshin_screen_time_title">
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="henshin_screen_time_main">
+        <com.android.settings.henshin.HenshinCardHeaderPreference
+            android:key="henshin_screen_time_header"
+            android:icon="@drawable/henshin_glyph_hourglass"
+            android:title="@string/henshin_screen_time_title"
+            android:summary="@string/henshin_screen_time_intro"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="henshin_screen_time_usage">
+        <com.android.settings.henshin.HenshinScreenTimePreference
+            android:key="henshin_screen_time_week"
+            android:fragment="com.android.settings.henshin.HenshinScreenTimeAppsFragment"
+            android:title="@string/henshin_screen_time_apps" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_screen_time_limits"
+        android:title="@string/henshin_screen_time_limits">
+        <Preference
+            android:key="henshin_screen_time_timers"
+            android:icon="@drawable/henshin_glyph_hourglass"
+            android:title="@string/henshin_screen_time_timers"
+            android:summary="@string/henshin_screen_time_timers_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="henshin_screen_time_bedtime"
+            android:icon="@drawable/henshin_glyph_moon"
+            android:title="@string/henshin_screen_time_bedtime"
+            android:summary="@string/henshin_screen_time_bedtime_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="henshin_screen_time_focus"
+            android:icon="@drawable/henshin_glyph_privacy"
+            android:title="@string/henshin_screen_time_focus"
+            android:summary="@string/henshin_screen_time_focus_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="henshin_screen_time_parents"
+            android:icon="@drawable/henshin_glyph_supervision"
+            android:title="@string/henshin_screen_time_parents"
+            android:summary="@string/henshin_screen_time_parents_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="henshin_screen_time_wellbeing"
+            android:icon="@drawable/henshin_glyph_wellbeing"
+            android:title="@string/henshin_screen_time_wellbeing"
+            android:summary="@string/henshin_screen_time_wellbeing_summary"
+            settings:isPreferenceVisible="false" />
+    </PreferenceCategory>
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_screen_time_note"
+        android:title="@string/henshin_screen_time_note"
+        settings:searchable="false" />
+</PreferenceScreen>

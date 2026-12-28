@@ -70,7 +70,7 @@ public class SystemDashboardFragment extends DashboardFragment {
             return;
         }
 
-        final Preference shutdown = findPreference("ios_shutdown");
+        final Preference shutdown = findPreference("henshin_shutdown");
         if (shutdown != null) {
             final Context context = requireContext();
             shutdown.setVisible(context.getSystemService(UserManager.class).isAdminUser());
@@ -109,7 +109,7 @@ public class SystemDashboardFragment extends DashboardFragment {
 
     @Override
     protected boolean displayTile(Tile tile) {
-        if (getResId(getContext()) == R.xml.ios_general_dashboard
+        if (getResId(getContext()) == R.xml.henshin_general_dashboard
                 && tile.getIntent() != null
                 && tile.getIntent().getComponent() != null
                 && "org.lineageos.lineageparts.statusbar.StatusBarSettings".equals(
@@ -123,7 +123,7 @@ public class SystemDashboardFragment extends DashboardFragment {
     protected Preference createPreference(Tile tile) {
         // iOS style: injected pages get the same tile, title and chevron as the XML rows.
         if (tile.getType() == Tile.Type.ACTION
-                && getResId(getContext()) == R.xml.ios_general_dashboard) {
+                && getResId(getContext()) == R.xml.henshin_general_dashboard) {
             return new HomepagePreference(getPrefContext());
         }
         return super.createPreference(tile);
@@ -165,7 +165,7 @@ public class SystemDashboardFragment extends DashboardFragment {
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
         // The hybrid System screen would overwrite the General title from XML on resume.
-        return getResId(context) == R.xml.ios_general_dashboard ? null : SystemDashboardScreen.KEY;
+        return getResId(context) == R.xml.henshin_general_dashboard ? null : SystemDashboardScreen.KEY;
     }
 
     private static int getResId(Context context) {
@@ -174,7 +174,7 @@ public class SystemDashboardFragment extends DashboardFragment {
         }
 
         if (SettingsThemeHelper.isExpressiveTheme(context)) {
-            return R.xml.ios_general_dashboard;
+            return R.xml.henshin_general_dashboard;
         }
 
         return R.xml.system_dashboard_fragment;
@@ -182,7 +182,7 @@ public class SystemDashboardFragment extends DashboardFragment {
 
     /** Whether About and Storage are nested under General on this device. */
     public static boolean usesGeneralDashboard(Context context) {
-        return getResId(context) == R.xml.ios_general_dashboard;
+        return getResId(context) == R.xml.henshin_general_dashboard;
     }
 
     /**

@@ -115,7 +115,7 @@
                     android:textAppearance="@*android:style/TextAppearance.DeviceDefault.Caption" />
             </LinearLayout>
             <!-- iOS style: liquid glass switch -->
-            <com.android.settings.ios.IosLiquidSwitch
+            <com.android.settings.henshin.HenshinLiquidSwitch
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"
                 android:id="@+id/phonebook_sharing_message_confirm_pin"
                 android:layout_width="wrap_content"
@@ -124,7 +124,7 @@
                 android:contentDescription="@string/bluetooth_pairing_phonebook_toggle_text"
                 android:switchMinWidth="48dp" />
             <!-- iOS style: liquid glass switch -->
-            <com.android.settings.ios.IosLiquidSwitch
+            <com.android.settings.henshin.HenshinLiquidSwitch
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"
                 android:id="@+id/phonebook_sharing_message_confirm_pin_expressive"
                 android:layout_width="wrap_content"

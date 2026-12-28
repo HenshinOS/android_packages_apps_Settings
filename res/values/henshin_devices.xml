@@ -10,7 +10,7 @@
              openssl x509 -in platform.x509.pem -outform DER | sha256sum
          Every other build is a community build. It can name its maintainer with the property
          ro.henshin.maintainer. -->
-    <string-array name="ios_henshin_official_builds" translatable="false">
+    <string-array name="henshin_official_builds" translatable="false">
         <item>marble|GustyxPower &amp; Pavelc4|2ca306428e9c00096b3307207cf02dd089d98d464c5020a12cd796696c866d89</item>
     </string-array>
 </resources>

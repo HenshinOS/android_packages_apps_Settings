@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: liquid glass behind the homepage search field and header (HenshinGlass). -->
+    <item type="id" name="henshin_search_glass" />
+    <item type="id" name="henshin_header_glass" />
+    <item type="id" name="henshin_storage_search_glass" />
+</resources>

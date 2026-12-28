@@ -50,7 +50,7 @@
             style="@style/MainSwitchText.Settingslib" />
 
         <!-- iOS style: liquid glass switch -->
-        <com.android.settings.ios.IosLiquidSwitch
+        <com.android.settings.henshin.HenshinLiquidSwitch
             android:id="@android:id/switch_widget"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

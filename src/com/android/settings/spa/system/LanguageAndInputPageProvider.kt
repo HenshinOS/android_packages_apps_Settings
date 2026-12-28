@@ -22,7 +22,7 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.widget.preference.Preference
@@ -56,7 +56,7 @@ object LanguageAndInputPageProvider : SettingsPageProvider {
 
 @Composable
 private fun LanguageAndInput() {
-    IosRegularScaffold(title = stringResource(R.string.language_settings)) {
+    HenshinRegularScaffold(title = stringResource(R.string.language_settings)) {
         AppLanguagesPageProvider.EntryItem()
     }
 }

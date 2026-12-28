@@ -130,13 +130,13 @@ public class MyDeviceInfoFragment extends DashboardFragment
 
     @Override
     protected int getPreferenceScreenResId() {
-        return useAboutCards(requireContext()) ? R.xml.ios_about_phone : R.xml.my_device_info;
+        return useAboutCards(requireContext()) ? R.xml.henshin_about_phone : R.xml.my_device_info;
     }
 
     private boolean useAboutCards(Context context) {
         // A targeted search result needs the full Android hierarchy, including dynamic SIM rows.
         final Bundle args = getArguments();
-        if (args != null && (args.getBoolean("ios_android_details")
+        if (args != null && (args.getBoolean("henshin_android_details")
                 || args.getString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY) != null)) {
             return false;
         }

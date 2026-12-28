@@ -449,7 +449,7 @@
             </LinearLayout>
 
             <!-- iOS style: liquid glass switch -->
-            <com.android.settings.ios.IosLiquidSwitch
+            <com.android.settings.henshin.HenshinLiquidSwitch
                 android:id="@+id/share_wifi_network"
                 style="@style/SettingslibSwitchStyle.Expressive"
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"
@@ -494,7 +494,7 @@
             </LinearLayout>
 
             <!-- iOS style: liquid glass switch -->
-            <com.android.settings.ios.IosLiquidSwitch
+            <com.android.settings.henshin.HenshinLiquidSwitch
                 android:id="@+id/edit_wifi_network_configuration"
                 style="@style/SettingslibSwitchStyle.Expressive"
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"

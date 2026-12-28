@@ -35,9 +35,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.applications.appcompat.UserAspectRatioManager
-import com.android.settings.ios.compose.IosAppListItem
-import com.android.settings.ios.compose.IosAppList
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppListItem
+import com.android.settings.henshin.compose.HenshinAppList
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
@@ -103,9 +103,9 @@ object UserAspectRatioAppsPageProvider : SettingsPageProvider {
 
 @Composable
 fun UserAspectRatioAppList(
-    appList: @Composable AppListInput<UserAspectRatioAppListItemModel>.() -> Unit = { IosAppList() }
+    appList: @Composable AppListInput<UserAspectRatioAppListItemModel>.() -> Unit = { HenshinAppList() }
 ) {
-    IosAppListPage(
+    HenshinAppListPage(
         title = stringResource(R.string.aspect_ratio_title),
         listModel = rememberContext(::UserAspectRatioAppListModel),
         appList = appList,
@@ -157,7 +157,7 @@ class UserAspectRatioAppListModel(
     @Composable
     override fun AppListItemModel<UserAspectRatioAppListItemModel>.AppItem() {
         val app = record.app
-        IosAppListItem(
+        HenshinAppListItem(
             onClick = {
                 navigateToAppAspectRatioSettings(
                     context,

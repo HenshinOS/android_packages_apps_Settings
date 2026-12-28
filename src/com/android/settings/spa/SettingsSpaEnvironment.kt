@@ -18,8 +18,8 @@ package com.android.settings.spa
 
 import android.content.Context
 import android.util.FeatureFlagUtils
-import com.android.settings.ios.compose.iosThemedPages
-import com.android.settings.ios.compose.iosTogglePermissionPages
+import com.android.settings.henshin.compose.iosThemedPages
+import com.android.settings.henshin.compose.iosTogglePermissionPages
 import com.android.settings.network.apn.ApnEditPageProvider
 import com.android.settings.print.PrintSettingsPageProvider
 import com.android.settings.spa.about.AboutPhonePageProvider

@@ -16,7 +16,7 @@
   -->
 
 <!-- iOS style: liquid glass switch -->
-<com.android.settings.ios.IosLiquidSwitch
+<com.android.settings.henshin.HenshinLiquidSwitch
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/switchWidget"
     android:layout_width="wrap_content"

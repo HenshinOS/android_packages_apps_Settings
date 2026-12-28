@@ -32,7 +32,7 @@ import com.android.settings.Settings
 import com.android.settings.applications.AppInfoBase
 import com.android.settings.applications.AppLocaleUtil
 import com.android.settings.applications.appinfo.AppLocaleDetails
-import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.henshin.compose.HenshinAppListItem
 import com.android.settings.localepicker.AppLocalePickerActivity
 import com.android.settingslib.spa.framework.util.filterItem
 import com.android.settingslib.spaprivileged.framework.common.asUser
@@ -96,7 +96,7 @@ class AppLanguagesListModel(private val context: Context) : AppListModel<AppLang
 
     @Composable
     override fun AppListItemModel<AppLanguagesRecord>.AppItem() {
-        IosAppListItem {
+        HenshinAppListItem {
             val className = if (SettingsThemeHelper.isExpressiveTheme(context)) {
                 Settings.AppLanguageSettingsActivity::class.java
             } else {

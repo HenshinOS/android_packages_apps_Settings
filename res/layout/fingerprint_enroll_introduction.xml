@@ -51,8 +51,8 @@
                 android:contentDescription="@null"
                 android:src="@drawable/fingerprint_enroll_introduction" />
 
-            <com.android.settings.ios.IosFingerprintView
-                android:id="@+id/ios_fingerprint_demo"
+            <com.android.settings.henshin.HenshinFingerprintView
+                android:id="@+id/henshin_fingerprint_demo"
                 android:layout_width="170dp"
                 android:layout_height="170dp"
                 android:layout_gravity="center"

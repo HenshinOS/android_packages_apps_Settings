@@ -45,7 +45,7 @@ import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 
 public class SetupSkipDialog extends InstrumentedDialogFragment
         implements DialogInterface.OnClickListener {
@@ -116,7 +116,7 @@ public class SetupSkipDialog extends InstrumentedDialogFragment
     }
 
     private Context getExpressiveContext() {
-        if (IosPages.isSetupEnabled(getContext())) {
+        if (HenshinPages.isSetupEnabled(getContext())) {
             return getContext();
         }
         return new ContextThemeWrapper(getContext(), R.style.Theme_LockSettings_Expressive);

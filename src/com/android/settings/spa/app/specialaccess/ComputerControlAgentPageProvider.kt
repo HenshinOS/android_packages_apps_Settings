@@ -70,7 +70,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
-import com.android.settings.ios.compose.IosRegularScaffold
+import com.android.settings.henshin.compose.HenshinRegularScaffold
 import com.android.settings.spa.app.specialaccess.ComputerControlAppInfoPageProvider.COMPUTER_CONTROL_APP_INFO_PAGE
 import com.android.settingslib.spa.framework.common.SettingsEntry
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -415,7 +415,7 @@ object ComputerControlAppInfoPageProvider : SettingsPageProvider {
                 }
             }
 
-        IosRegularScaffold(title = stringResource(model.pageTitleResId)) {
+        HenshinRegularScaffold(title = stringResource(model.pageTitleResId)) {
             header()
             packageInfo.applicationInfo?.let {
                 if (perAppConsentEnabled) {

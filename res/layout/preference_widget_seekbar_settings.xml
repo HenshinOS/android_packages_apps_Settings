@@ -57,7 +57,7 @@
                 android:orientation="vertical"/>
         </LinearLayout>
 
-        <com.android.settings.ios.IosLiquidSeekBar
+        <com.android.settings.henshin.HenshinLiquidSeekBar
             android:id="@*android:id/seekbar"
             android:layout_gravity="center_vertical"
             android:layout_width="match_parent"

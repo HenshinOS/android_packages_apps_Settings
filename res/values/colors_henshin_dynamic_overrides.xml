@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: replace the dynamic (Monet) materialColor* tokens of the systemui
+         dynamiccolors library with the fixed palette. Same qualifiers as the library
+         (values, values-night); no framework color references. -->
+    <color name="materialColorBackground">@color/henshin_light_bg</color>
+    <color name="materialColorControlActivated">@color/henshin_light_accent</color>
+    <color name="materialColorControlHighlight">@color/henshin_light_pressed</color>
+    <color name="materialColorControlNormal">@color/henshin_light_label_secondary</color>
+    <color name="materialColorError">@color/henshin_light_red</color>
+    <color name="materialColorErrorContainer">@color/henshin_light_card</color>
+    <color name="materialColorErrorDim">@color/henshin_light_red</color>
+    <color name="materialColorInverseOnSurface">@color/henshin_light_label_inverse</color>
+    <color name="materialColorInversePrimary">@color/henshin_light_accent_inverse</color>
+    <color name="materialColorInverseSurface">@color/henshin_light_bg_inverse</color>
+    <color name="materialColorOnBackground">@color/henshin_light_label</color>
+    <color name="materialColorOnError">@color/henshin_light_thumb</color>
+    <color name="materialColorOnErrorContainer">@color/henshin_light_label</color>
+    <color name="materialColorOnPrimary">@color/henshin_light_thumb</color>
+    <color name="materialColorOnPrimaryContainer">@color/henshin_light_label</color>
+    <color name="materialColorOnPrimaryFixed">@color/henshin_light_label</color>
+    <color name="materialColorOnPrimaryFixedVariant">@color/henshin_light_label</color>
+    <color name="materialColorOnSecondary">@color/henshin_light_thumb</color>
+    <color name="materialColorOnSecondaryContainer">@color/henshin_light_label</color>
+    <color name="materialColorOnSecondaryFixed">@color/henshin_light_label</color>
+    <color name="materialColorOnSecondaryFixedVariant">@color/henshin_light_label</color>
+    <color name="materialColorOnSurface">@color/henshin_light_label</color>
+    <color name="materialColorOnSurfaceVariant">@color/henshin_light_label_secondary</color>
+    <color name="materialColorOnTertiary">@color/henshin_light_thumb</color>
+    <color name="materialColorOnTertiaryContainer">@color/henshin_light_label</color>
+    <color name="materialColorOnTertiaryFixed">@color/henshin_light_label</color>
+    <color name="materialColorOnTertiaryFixedVariant">@color/henshin_light_label</color>
+    <color name="materialColorOutline">@color/henshin_light_separator</color>
+    <color name="materialColorOutlineVariant">@color/henshin_light_separator</color>
+    <color name="materialColorPaletteKeyColorError">@color/henshin_light_red</color>
+    <color name="materialColorPaletteKeyColorNeutral">@color/henshin_light_label_secondary</color>
+    <color name="materialColorPaletteKeyColorNeutralVariant">@color/henshin_light_label_secondary</color>
+    <color name="materialColorPaletteKeyColorPrimary">@color/henshin_light_accent</color>
+    <color name="materialColorPaletteKeyColorSecondary">@color/henshin_light_label_secondary</color>
+    <color name="materialColorPaletteKeyColorTertiary">@color/henshin_light_switch_on</color>
+    <color name="materialColorPrimary">@color/henshin_light_accent</color>
+    <color name="materialColorPrimaryContainer">@color/henshin_light_card</color>
+    <color name="materialColorPrimaryDim">@color/henshin_light_accent</color>
+    <color name="materialColorPrimaryFixed">@color/henshin_light_accent</color>
+    <color name="materialColorPrimaryFixedDim">@color/henshin_light_accent</color>
+    <color name="materialColorScrim">@color/henshin_light_black</color>
+    <color name="materialColorSecondary">@color/henshin_light_label_secondary</color>
+    <color name="materialColorSecondaryContainer">@color/henshin_light_switch_off</color>
+    <color name="materialColorSecondaryDim">@color/henshin_light_label_secondary</color>
+    <color name="materialColorSecondaryFixed">@color/henshin_light_label_secondary</color>
+    <color name="materialColorSecondaryFixedDim">@color/henshin_light_label_secondary</color>
+    <color name="materialColorShadow">@color/henshin_light_black</color>
+    <color name="materialColorSurface">@color/henshin_light_bg</color>
+    <color name="materialColorSurfaceBright">@color/henshin_light_card</color>
+    <color name="materialColorSurfaceContainer">@color/henshin_light_bg</color>
+    <color name="materialColorSurfaceContainerHigh">@color/henshin_light_pressed</color>
+    <color name="materialColorSurfaceContainerHighest">@color/henshin_light_switch_off</color>
+    <color name="materialColorSurfaceContainerLow">@color/henshin_light_bg</color>
+    <color name="materialColorSurfaceContainerLowest">@color/henshin_light_bg</color>
+    <color name="materialColorSurfaceDim">@color/henshin_light_bg</color>
+    <color name="materialColorSurfaceTint">@color/henshin_light_clear</color>
+    <color name="materialColorSurfaceVariant">@color/henshin_light_switch_off</color>
+    <color name="materialColorTertiary">@color/henshin_light_switch_on</color>
+    <color name="materialColorTertiaryContainer">@color/henshin_light_card</color>
+    <color name="materialColorTertiaryDim">@color/henshin_light_switch_on</color>
+    <color name="materialColorTertiaryFixed">@color/henshin_light_switch_on</color>
+    <color name="materialColorTertiaryFixedDim">@color/henshin_light_switch_on</color>
+    <color name="materialColorTextHintInverse">@color/henshin_light_label_secondary</color>
+    <color name="materialColorTextPrimaryInverse">@color/henshin_light_label_inverse</color>
+    <color name="materialColorTextPrimaryInverseDisableOnly">@color/henshin_light_label_inverse</color>
+    <color name="materialColorTextSecondaryAndTertiaryInverse">@color/henshin_light_label_secondary</color>
+    <color name="materialColorTextSecondaryAndTertiaryInverseDisabled">@color/henshin_light_label_secondary</color>
+</resources>

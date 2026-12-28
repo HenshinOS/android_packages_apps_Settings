@@ -97,7 +97,7 @@ public class HighlightableMenu {
             return;
         }
 
-        if (xmlResId == R.xml.top_level_settings_ios) {
+        if (xmlResId == R.xml.top_level_settings_henshin) {
             // Keep the actual destination for duplicate-click checks. Only the row shown in
             // the first pane uses the parent key.
             final String general = context.getString(R.string.menu_key_system);

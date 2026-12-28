@@ -28,7 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
-import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
+import com.android.settings.henshin.compose.rememberIosAlertDialogPresenter
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.RestrictedLockUtils
 import com.android.settingslib.RestrictedLockUtils.EnforcedAdmin

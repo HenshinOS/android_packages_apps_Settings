@@ -42,8 +42,8 @@ import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 import com.android.settings.biometrics.BiometricUtils;
-import com.android.settings.ios.IosPages;
-import com.android.settings.ios.IosSensorView;
+import com.android.settings.henshin.HenshinPages;
+import com.android.settings.henshin.HenshinSensorView;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settingslib.widget.LottieColorUtils;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -222,7 +222,7 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
         if (mIllustrationLottie != null) {
             mIllustrationLottie.setOnClickListener(this::onStartButtonClick);
         }
-        final View sensor = findViewById(R.id.ios_sensor);
+        final View sensor = findViewById(R.id.henshin_sensor);
         if (sensor != null) {
             sensor.setOnClickListener(this::onStartButtonClick);
         }
@@ -242,7 +242,7 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
         mIllustrationLottie = findViewById(R.id.illustration_lottie);
         final int rotation = getRotationFromDefault(
                 getApplicationContext().getDisplay().getRotation());
-        if (IosSensorView.show(this, rotation)) {
+        if (HenshinSensorView.show(this, rotation)) {
             return;
         }
 
@@ -332,7 +332,7 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
 
     protected int getContentView() {
         if (mCanAssumeUdfps) {
-            return IosPages.selectSetup(this, R.layout.ios_fingerprint_find_sensor,
+            return HenshinPages.selectSetup(this, R.layout.henshin_fingerprint_find_sensor,
                     R.layout.udfps_enroll_find_sensor_layout);
         } else if (mCanAssumeSfps) {
             return R.layout.sfps_enroll_find_sensor_layout;
@@ -341,7 +341,7 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
         if (!mCanAssumeStandaloneFps
                 && !getResources().getBoolean(R.bool.config_is_front_facing_fps)
                 && !getResources().getBoolean(R.bool.config_is_side_fps)) {
-            return IosPages.selectSetup(this, R.layout.ios_fingerprint_find_sensor,
+            return HenshinPages.selectSetup(this, R.layout.henshin_fingerprint_find_sensor,
                     R.layout.fingerprint_enroll_find_sensor);
         }
         return R.layout.fingerprint_enroll_find_sensor;

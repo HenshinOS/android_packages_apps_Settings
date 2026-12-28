@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     iOS style alerts. Theme.Settings.Expressive points alertDialogTheme (AndroidX) and
+     android:alertDialogTheme (platform) here. The card is translucent with a window background
+     blur, the buttons are capsules, and the AndroidX layout centers the title and message.
+-->
+<resources>
+
+    <dimen name="henshin_alert_blur">30dp</dimen>
+    <!-- iOS alerts are narrow; the window is the card, so the blur matches it. -->
+    <dimen name="henshin_alert_width">300dp</dimen>
+
+    <!-- AndroidX AlertDialog, including preference dialogs. -->
+    <style name="Theme.Henshin.AlertDialog" parent="Theme.AlertDialog.SettingsLib.Expressive">
+        <item name="android:windowBackground">@drawable/henshin_alert_background</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackgroundBlurRadius">@dimen/henshin_alert_blur</item>
+        <item name="android:backgroundDimAmount">0.3</item>
+        <item name="*android:windowFixedWidthMinor">@dimen/henshin_alert_width</item>
+        <item name="*android:windowFixedWidthMajor">@dimen/henshin_alert_width</item>
+        <item name="android:windowMinWidthMinor">@dimen/henshin_alert_width</item>
+        <item name="android:windowMinWidthMajor">@dimen/henshin_alert_width</item>
+        <item name="windowFixedWidthMinor">@dimen/henshin_alert_width</item>
+        <item name="windowFixedWidthMajor">@dimen/henshin_alert_width</item>
+        <item name="windowMinWidthMinor">@dimen/henshin_alert_width</item>
+        <item name="windowMinWidthMajor">@dimen/henshin_alert_width</item>
+        <item name="android:colorBackground">@color/henshin_alert_bg</item>
+        <item name="android:progressBarStyle">@style/Ios.ProgressBar</item>
+        <item name="android:progressBarStyleLarge">@style/Ios.ProgressBar.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Ios.ProgressBar.Small</item>
+        <!-- Plain text in custom dialog views uses these; the Material values fade on this card. -->
+        <item name="android:textColorSecondary">@color/henshin_detail</item>
+        <item name="android:textColorTertiary">@color/henshin_detail</item>
+        <item name="colorAccent">@color/henshin_accent</item>
+        <item name="android:colorAccent">@color/henshin_accent</item>
+        <item name="android:windowTitleStyle">@style/Ios.AlertTitle</item>
+        <item name="dialogPreferredPadding">20dp</item>
+        <item name="alertDialogStyle">@style/Ios.AlertDialogStyle</item>
+        <item name="buttonBarStyle">@style/Ios.AlertButtonBar</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Ios.AlertButton.Primary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Ios.AlertButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Ios.AlertButton</item>
+    </style>
+
+    <!-- android.app.AlertDialog keeps the platform layout; it gets the card and buttons. -->
+    <style name="Theme.Henshin.AlertDialog.Platform"
+        parent="Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive">
+        <item name="android:windowBackground">@drawable/henshin_alert_background</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackgroundBlurRadius">@dimen/henshin_alert_blur</item>
+        <item name="android:backgroundDimAmount">0.3</item>
+        <item name="*android:windowFixedWidthMinor">@dimen/henshin_alert_width</item>
+        <item name="*android:windowFixedWidthMajor">@dimen/henshin_alert_width</item>
+        <item name="android:windowMinWidthMinor">@dimen/henshin_alert_width</item>
+        <item name="android:windowMinWidthMajor">@dimen/henshin_alert_width</item>
+        <item name="android:colorBackground">@color/henshin_alert_bg</item>
+        <item name="android:progressBarStyle">@style/Ios.ProgressBar</item>
+        <item name="android:progressBarStyleLarge">@style/Ios.ProgressBar.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Ios.ProgressBar.Small</item>
+        <!-- Plain text in custom dialog views uses these; the Material values fade on this card. -->
+        <item name="android:textColorSecondary">@color/henshin_detail</item>
+        <item name="android:textColorTertiary">@color/henshin_detail</item>
+        <item name="android:colorAccent">@color/henshin_accent</item>
+        <item name="android:windowTitleStyle">@style/Ios.AlertTitle</item>
+        <item name="android:dialogPreferredPadding">20dp</item>
+        <item name="android:buttonBarStyle">@style/Ios.AlertButtonBar</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/Ios.AlertButton.Primary</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/Ios.AlertButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/Ios.AlertButton</item>
+    </style>
+
+    <!-- Replaces the SettingsLib theme of CreateUserActivity, a window that only hosts dialogs and
+         would otherwise take its colors from the wallpaper. -->
+    <style name="Theme.Transparent" parent="@android:style/Theme.DeviceDefault.Settings">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:colorAccent">@color/henshin_accent</item>
+        <item name="android:textColorPrimary">@color/henshin_label</item>
+        <item name="android:textColorSecondary">@color/henshin_detail</item>
+        <item name="android:alertDialogTheme">@style/Theme.Henshin.AlertDialog.Platform</item>
+    </style>
+
+    <style name="Ios.AlertDialogStyle" parent="AlertDialog.AppCompat">
+        <item name="android:layout">@layout/henshin_alert_dialog</item>
+    </style>
+
+    <style name="Ios.AlertTitle" parent="">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/henshin_label</item>
+        <item name="android:scrollHorizontally">false</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Ios.AlertButtonBar" parent="">
+        <item name="android:background">@null</item>
+    </style>
+
+    <style name="Ios.AlertButton" parent="@android:style/Widget.DeviceDefault.Button.Borderless">
+        <item name="android:background">@drawable/henshin_alert_button</item>
+        <!-- On the pages of SetupDesign this is a MaterialButton, which tints the background. -->
+        <item name="backgroundTint">@null</item>
+        <item name="android:textColor">@color/henshin_alert_button_text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <!-- Narrow enough to keep a word like "Berikutnya" on one line at 130% text size. -->
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Ios.AlertButton.Primary">
+        <item name="android:background">@drawable/henshin_alert_button_primary</item>
+        <item name="android:textColor">@color/henshin_alert_button_primary_text</item>
+    </style>
+
+    <!-- For the pages of SetupDesign, whose themes are shared with the setup wizard. -->
+    <style name="ThemeOverlay.Henshin.SetupDialogs" parent="">
+        <item name="alertDialogTheme">@style/Theme.Henshin.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Henshin.AlertDialog.Platform</item>
+    </style>
+
+    <!-- The ring around a fingerprint sensor in the display. -->
+    <style name="ThemeOverlay.Henshin.Udfps" parent="">
+        <item name="biometricsEnrollStyle">@style/BiometricsEnrollStyle.Henshin</item>
+    </style>
+
+    <style name="ThemeOverlay.Henshin.Udfps.Wizard">
+        <item name="biometricsEnrollStyle">@style/BiometricsEnrollStyle.Henshin.Wizard</item>
+    </style>
+
+    <style name="BiometricsEnrollStyle.Henshin">
+        <item name="biometricsEnrollIcon">@color/henshin_icon_pink</item>
+        <item name="biometricsMovingTargetFill">@color/henshin_udfps_fill</item>
+        <item name="biometricsMovingTargetFillError">@color/henshin_udfps_fill_error</item>
+        <item name="biometricsEnrollProgress">@color/henshin_icon_pink</item>
+        <item name="biometricsEnrollProgressHelp">@color/henshin_udfps_help</item>
+        <item name="biometricsEnrollProgressHelpWithTalkback">@color/henshin_red</item>
+    </style>
+
+    <style name="BiometricsEnrollStyle.Henshin.Wizard">
+        <item name="biometricsEnrollIcon">@color/henshin_udfps_wizard</item>
+        <item name="biometricsMovingTargetFill">@color/henshin_udfps_wizard_fill</item>
+        <item name="biometricsMovingTargetFillError">@color/henshin_udfps_wizard_fill_error</item>
+        <item name="biometricsEnrollProgress">@color/henshin_udfps_wizard</item>
+        <item name="biometricsEnrollProgressHelp">@color/henshin_udfps_wizard_help</item>
+    </style>
+</resources>

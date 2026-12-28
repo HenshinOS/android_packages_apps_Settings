@@ -44,9 +44,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:background="@drawable/ios_card"
+            android:background="@drawable/henshin_card"
             android:clipToOutline="true"
-            android:divider="@drawable/ios_row_divider"
+            android:divider="@drawable/henshin_row_divider"
             android:showDividers="middle"
             android:checkedButton="@+id/redact_sensitive">
 
@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:button="@null"
                 android:background="?android:attr/selectableItemBackground"
-                android:drawableEnd="@drawable/ios_check_button"
+                android:drawableEnd="@drawable/henshin_check_button"
                 android:drawablePadding="12dp"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="12dp"
@@ -64,14 +64,14 @@
                 android:layout_marginBottom="0dp"
                 android:minHeight="56dp"
                 android:text="@string/lock_screen_notifications_summary_show"
-                android:textColor="@color/ios_label" />
+                android:textColor="@color/henshin_label" />
 
             <com.android.settings.RestrictedRadioButton
                 android:id="@+id/redact_sensitive"
                 android:layout_width="match_parent"
                 android:button="@null"
                 android:background="?android:attr/selectableItemBackground"
-                android:drawableEnd="@drawable/ios_check_button"
+                android:drawableEnd="@drawable/henshin_check_button"
                 android:drawablePadding="12dp"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="12dp"
@@ -80,14 +80,14 @@
                 android:layout_marginBottom="0dp"
                 android:minHeight="56dp"
                 android:text="@string/lock_screen_notifications_summary_hide"
-                android:textColor="@color/ios_label" />
+                android:textColor="@color/henshin_label" />
 
             <RadioButton
                 android:id="@+id/hide_all"
                 android:layout_width="match_parent"
                 android:button="@null"
                 android:background="?android:attr/selectableItemBackground"
-                android:drawableEnd="@drawable/ios_check_button"
+                android:drawableEnd="@drawable/henshin_check_button"
                 android:drawablePadding="12dp"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="12dp"
@@ -96,7 +96,7 @@
                 android:layout_marginBottom="0dp"
                 android:minHeight="56dp"
                 android:text="@string/lock_screen_notifications_summary_disable"
-                android:textColor="@color/ios_label" />
+                android:textColor="@color/henshin_label" />
 
         </RadioGroup>
 

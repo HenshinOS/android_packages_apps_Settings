@@ -22,7 +22,7 @@ import android.view.View.LAYOUT_DIRECTION_RTL
 import androidx.annotation.VisibleForTesting
 import androidx.preference.PreferenceScreen
 import com.android.settings.R
-import com.android.settings.ios.IosPages
+import com.android.settings.henshin.HenshinPages
 import com.android.settings.Utils.isDeviceFoldable
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.support.actionbar.HelpResourceProvider
@@ -153,7 +153,7 @@ class ShadePanelsFragment : RadioButtonPickerFragment(), HelpResourceProvider {
 
                 override fun isPageSearchEnabled(context: Context): Boolean =
                     ShadePanelsPreferenceController.isDualShadeAvailable(context) &&
-                        !IosPages.isEnabled(context)
+                        !HenshinPages.isEnabled(context)
 
                 override fun getRawDataToIndex(context: Context, enabled: Boolean): List<SearchIndexableRaw> {
                     return listOf(

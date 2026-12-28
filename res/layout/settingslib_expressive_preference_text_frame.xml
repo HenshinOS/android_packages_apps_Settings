@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <!-- iOS style: overrides the SettingsLib layout of the same name, which every expressive row
-     includes. It adds a value and a disclosure chevron after the text; IosRowBinder shows them. -->
+     includes. It adds a value and a disclosure chevron after the text; HenshinRowBinder shows them. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"
@@ -29,21 +29,21 @@
     </RelativeLayout>
 
     <TextView
-        android:id="@+id/ios_row_value"
+        android:id="@+id/henshin_row_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:textAlignment="viewEnd"
-        android:textColor="@color/ios_label_secondary"
+        android:textColor="@color/henshin_label_secondary"
         android:textSize="17sp"
         android:visibility="gone" />
 
     <ImageView
-        android:id="@+id/ios_row_chevron"
+        android:id="@+id/henshin_row_chevron"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/ios_chevron"
+        android:src="@drawable/henshin_chevron"
         android:visibility="gone" />
 </LinearLayout>

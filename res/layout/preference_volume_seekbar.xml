@@ -61,7 +61,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.android.settings.ios.IosLiquidSeekBar
+            <com.android.settings.henshin.HenshinLiquidSeekBar
                 android:id="@*android:id/seekbar"
                 android:layout_gravity="center_vertical"
                 android:paddingStart="0dp"

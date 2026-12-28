@@ -154,21 +154,21 @@ private class FooterPreference(context: Context) : CardPreference(context) {
         super.onBindViewHolder(holder)
         // iOS style: an ordinary card row with a chevron
         holder.findViewById(CardPreferenceR.id.card_container)?.setBackgroundResource(
-            R.drawable.ios_card
+            R.drawable.henshin_card
         )
         (holder.findViewById(android.R.id.title) as? TextView)?.apply {
-            setTextColor(context.getColor(R.color.ios_label))
+            setTextColor(context.getColor(R.color.henshin_label))
             typeface = Typeface.create("variable-body-large", Typeface.NORMAL)
             textSize = 17f
         }
         (holder.findViewById(android.R.id.summary) as? TextView)?.apply {
-            setTextColor(context.getColor(R.color.ios_detail))
+            setTextColor(context.getColor(R.color.henshin_detail))
             typeface = Typeface.create("variable-body-medium", Typeface.NORMAL)
             textSize = 14f
         }
         (holder.findViewById(android.R.id.icon1) as? ImageView)?.apply {
             imageTintList = null
-            setImageResource(R.drawable.ios_chevron)
+            setImageResource(R.drawable.henshin_chevron)
         }
     }
 }

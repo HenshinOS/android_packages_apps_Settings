@@ -40,7 +40,7 @@ import androidx.annotation.VisibleForTesting;
 
 import com.android.settings.R;
 import com.android.settings.core.InstrumentedFragment;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.wifi.dpp.WifiDppQrCodeScannerFragment;
 import com.android.settings.wifi.dpp.WifiDppUtils;
 
@@ -84,7 +84,7 @@ public class AddNetworkFragment extends InstrumentedFragment implements WifiConf
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
             Bundle savedInstanceState) {
         final View rootView = inflater.inflate(
-                IosPages.select(getActivity(), R.layout.ios_wifi_add_network_view,
+                HenshinPages.select(getActivity(), R.layout.henshin_wifi_add_network_view,
                         R.layout.wifi_add_network_view), container, false);
 
         final Button neutral = rootView.findViewById(android.R.id.button3);

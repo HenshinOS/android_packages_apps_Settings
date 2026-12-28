@@ -51,8 +51,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.LifecycleRegistry
 import com.android.settings.R
 import com.android.settings.SidecarFragment
-import com.android.settings.ios.compose.IosAlertDialog
-import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
+import com.android.settings.henshin.compose.HenshinAlertDialog
+import com.android.settings.henshin.compose.rememberIosAlertDialogPresenter
 import com.android.settings.network.SimOnboardingViewModel.SwitchingState
 import com.android.settings.network.telephony.SimRepository
 import com.android.settings.network.telephony.SubscriptionActionDialogActivity
@@ -485,7 +485,7 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
 
     @Composable
     fun StartingDialogImpl(nextAction: () -> Unit, cancelAction: () -> Unit) {
-        IosAlertDialog(
+        HenshinAlertDialog(
             onDismissRequest = cancelAction,
             confirmButton =
                 AlertDialogButton(

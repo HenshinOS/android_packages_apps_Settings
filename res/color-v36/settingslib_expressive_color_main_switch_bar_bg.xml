@@ -6,5 +6,5 @@
 <!-- iOS style: overrides the SettingsLib color of the same name. The main switch bar is a
      regular card in every state; a disabled bar only dims its text and switch. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/ios_card" />
+    <item android:color="@color/henshin_card" />
 </selector>

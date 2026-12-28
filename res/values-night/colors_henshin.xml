@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: fixed palette, dark -->
+    <color name="henshin_bg">#FF000000</color>
+    <color name="henshin_card">#FF1C1C1E</color>
+    <color name="henshin_pressed">#FF2C2C2E</color>
+    <color name="henshin_tile">#FF2C2C2E</color>
+    <color name="henshin_switch_off">#FF39393D</color>
+    <color name="henshin_switch_on">#FF34C759</color>
+    <color name="henshin_thumb">#FFFFFFFF</color>
+    <color name="henshin_label">#FFFFFFFF</color>
+    <color name="henshin_label_secondary">#FF8E8E93</color>
+    <color name="henshin_detail">#FFAEAEB2</color>
+    <color name="henshin_separator">#FF38383A</color>
+    <color name="henshin_accent">#FF0A84FF</color>
+    <color name="henshin_red">#FFFF453A</color>
+    <color name="henshin_bg_inverse">#FFF2F2F7</color>
+    <color name="henshin_label_inverse">#FF000000</color>
+    <color name="henshin_accent_inverse">#FF007AFF</color>
+    <color name="henshin_chevron">#FF5B5B5F</color>
+    <color name="henshin_search_pill_bg">#D91C1C1E</color>
+    <color name="henshin_slider_track">#FF3A3A3E</color>
+    <color name="henshin_slider_tick">#FF6E6E73</color>
+    <color name="henshin_slider_thumb_disabled">#FF8E8E93</color>
+    <color name="henshin_battery_level">#FFAEAEB2</color>
+    <color name="henshin_usage_day">#FF48484C</color>
+    <color name="henshin_usage_by_now">#FF8E8E93</color>
+    <color name="henshin_storage_apps">#FFFF9F0A</color>
+    <color name="henshin_storage_media">#FFFF453A</color>
+    <color name="henshin_storage_system">#FF8E8E93</color>
+    <color name="henshin_storage_other">#FFBF5AF2</color>
+    <color name="henshin_storage_free">#FF3A3A3E</color>
+</resources>

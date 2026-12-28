@@ -22,13 +22,13 @@ import android.content.pm.ApplicationInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosBarButton
+import com.android.settings.henshin.compose.HenshinBarButton
 import com.android.settingslib.spaprivileged.model.app.userHandle
 
 @Composable
 fun TopBarAppLaunchButton(packageInfoPresenter: PackageInfoPresenter, app: ApplicationInfo) {
     val intent = packageInfoPresenter.launchIntent(app = app) ?: return
-    IosBarButton(R.drawable.ios_bar_open, stringResource(R.string.launch_instant_app)) {
+    HenshinBarButton(R.drawable.henshin_bar_open, stringResource(R.string.launch_instant_app)) {
         launchButtonAction(intent, app, packageInfoPresenter)
     }
 }

@@ -63,6 +63,6 @@
 
     <item type="id" name="satellite_prompt_notification_id" />
 
-    <!-- Marks views that IosSetupChrome has changed -->
-    <item type="id" name="ios_setup_chrome" />
+    <!-- Marks views that HenshinSetupChrome has changed -->
+    <item type="id" name="henshin_setup_chrome" />
 </resources>

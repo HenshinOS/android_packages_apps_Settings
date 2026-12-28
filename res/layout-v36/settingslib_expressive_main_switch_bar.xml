@@ -67,7 +67,7 @@
                 android:visibility="gone" />
         </RelativeLayout>
 
-        <com.android.settings.ios.IosLiquidSwitch
+        <com.android.settings.henshin.HenshinLiquidSwitch
             android:theme="@style/Theme.Material3.DynamicColors.DayNight"
             android:id="@android:id/switch_widget"
             style="@style/SettingslibMainSwitchStyle.Expressive" />

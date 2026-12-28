@@ -27,9 +27,9 @@ import androidx.annotation.VisibleForTesting;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
-import com.android.settings.ios.IosDetailRow;
-import com.android.settings.ios.IosPages;
-import com.android.settings.ios.IosTileRow;
+import com.android.settings.henshin.HenshinDetailRow;
+import com.android.settings.henshin.HenshinPages;
+import com.android.settings.henshin.HenshinTileRow;
 import com.android.settings.notification.FutureUtil;
 import com.android.settingslib.RestrictedPreference;
 import com.android.settingslib.Utils;
@@ -46,7 +46,7 @@ import java.util.concurrent.Executor;
  * preference leads to an individual mode's configuration page.
  */
 class ZenModesListItemPreference extends RestrictedPreference
-        implements IosDetailRow, IosTileRow {
+        implements HenshinDetailRow, HenshinTileRow {
 
     private final Context mContext;
     private final ZenIconLoader mIconLoader;
@@ -90,16 +90,16 @@ class ZenModesListItemPreference extends RestrictedPreference
     @Override
     public int getTileColor() {
         if (mZenMode.isManualDnd()) {
-            return R.color.ios_icon_indigo;
+            return R.color.henshin_icon_indigo;
         }
         return switch (mZenMode.getType()) {
-            case AutomaticZenRule.TYPE_BEDTIME -> R.color.ios_icon_sky;
-            case AutomaticZenRule.TYPE_DRIVING -> R.color.ios_icon_blue;
+            case AutomaticZenRule.TYPE_BEDTIME -> R.color.henshin_icon_sky;
+            case AutomaticZenRule.TYPE_DRIVING -> R.color.henshin_icon_blue;
             case AutomaticZenRule.TYPE_SCHEDULE_TIME,
-                    AutomaticZenRule.TYPE_SCHEDULE_CALENDAR -> R.color.ios_icon_orange;
-            case AutomaticZenRule.TYPE_THEATER -> R.color.ios_icon_pink;
-            case AutomaticZenRule.TYPE_MANAGED -> R.color.ios_icon_gray;
-            default -> R.color.ios_icon_purple;
+                    AutomaticZenRule.TYPE_SCHEDULE_CALENDAR -> R.color.henshin_icon_orange;
+            case AutomaticZenRule.TYPE_THEATER -> R.color.henshin_icon_pink;
+            case AutomaticZenRule.TYPE_MANAGED -> R.color.henshin_icon_gray;
+            default -> R.color.henshin_icon_purple;
         };
     }
 
@@ -130,7 +130,7 @@ class ZenModesListItemPreference extends RestrictedPreference
         }
 
         // The tile is larger than the bare icon.
-        setIconSize(IosPages.isEnabled(mContext) ? ICON_SIZE_DEFAULT : ICON_SIZE_SMALL);
+        setIconSize(HenshinPages.isEnabled(mContext) ? ICON_SIZE_DEFAULT : ICON_SIZE_SMALL);
         FutureUtil.whenDone(
                 mIconLoader.getIcon(mContext, mZenMode),
                 icon -> setIcon(
@@ -151,7 +151,7 @@ class ZenModesListItemPreference extends RestrictedPreference
                                     R.string.zen_mode_format_status_and_trigger,
                                     mContext.getString(R.string.zen_mode_active_text),
                                     triggerDescription);
-            case ENABLED -> Strings.isNullOrEmpty(triggerDescription) && IosPages.isEnabled(mContext)
+            case ENABLED -> Strings.isNullOrEmpty(triggerDescription) && HenshinPages.isEnabled(mContext)
                     ? mContext.getString(R.string.switch_off_text)
                     : Strings.nullToEmpty(triggerDescription);
             case DISABLED_BY_USER -> mContext.getString(R.string.zen_mode_disabled_by_user);

@@ -55,7 +55,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.henshin.compose.HenshinAppListItem
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPage
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
@@ -349,7 +349,7 @@ class ComputerControlTargetAppListModel(
 
     @Composable
     override fun AppListItemModel<ComputerControlAgentRecord>.AppItem() {
-        IosAppListItem(onClick = ComputerControlAutomationAppListProvider.navigator(app = record.app))
+        HenshinAppListItem(onClick = ComputerControlAutomationAppListProvider.navigator(app = record.app))
     }
 }
 

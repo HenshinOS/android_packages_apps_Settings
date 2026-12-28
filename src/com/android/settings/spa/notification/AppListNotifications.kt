@@ -23,8 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
-import com.android.settings.ios.compose.IosAppList
-import com.android.settings.ios.compose.IosAppListPage
+import com.android.settings.henshin.compose.HenshinAppList
+import com.android.settings.henshin.compose.HenshinAppListPage
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.widget.preference.Preference
@@ -63,10 +63,10 @@ sealed class AppListNotificationsPageProvider(private val type: ListType) : Sett
 @Composable
 fun NotificationsAppListPage(
     type: ListType,
-    appList: @Composable AppListInput<AppNotificationsRecord>.() -> Unit = { IosAppList() }
+    appList: @Composable AppListInput<AppNotificationsRecord>.() -> Unit = { HenshinAppList() }
 ) {
     val context = LocalContext.current
-    IosAppListPage(
+    HenshinAppListPage(
         title = stringResource(type.titleResource),
         listModel = remember(context) { AppNotificationsListModel(context, type) },
         appList = appList,

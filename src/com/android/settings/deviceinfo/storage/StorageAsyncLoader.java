@@ -209,7 +209,7 @@ public class StorageAsyncLoader
 
             final CharSequence label = mPackageManager.getApplicationLabel(app);
             final Long usedAt = lastUsed.get(app.packageName);
-            result.apps.add(new IosStorageApp(app.packageName,
+            result.apps.add(new HenshinStorageApp(app.packageName,
                     label == null ? "" : label.toString(), blamedSize,
                     usedAt == null ? 0L : usedAt, app.uid));
 
@@ -281,7 +281,7 @@ public class StorageAsyncLoader
         // APP based sizes.
         public long gamesSize;
         public long allAppsExceptGamesSize;
-        public List<IosStorageApp> apps = new ArrayList<>();
+        public List<HenshinStorageApp> apps = new ArrayList<>();
 
         // File based sizes.
         public long audioSize;

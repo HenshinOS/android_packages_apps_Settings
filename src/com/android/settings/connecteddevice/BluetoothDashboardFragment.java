@@ -37,8 +37,8 @@ import com.android.settings.bluetooth.AlwaysDiscoverable;
 import com.android.settings.bluetooth.BluetoothDeviceRenamePreferenceController;
 import com.android.settings.bluetooth.BluetoothSwitchPreferenceController;
 import com.android.settings.dashboard.DashboardFragment;
-import com.android.settings.ios.IosBluetoothDevicesController;
-import com.android.settings.ios.IosPages;
+import com.android.settings.henshin.HenshinBluetoothDevicesController;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.password.PasswordUtils;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.GenericSwitchController;
@@ -85,7 +85,7 @@ public class BluetoothDashboardFragment extends DashboardFragment {
 
     @Override
     protected int getPreferenceScreenResId() {
-        return IosPages.select(getContext(), R.xml.ios_bluetooth, R.xml.bluetooth_screen);
+        return HenshinPages.select(getContext(), R.xml.henshin_bluetooth, R.xml.bluetooth_screen);
     }
 
     @Override
@@ -120,11 +120,11 @@ public class BluetoothDashboardFragment extends DashboardFragment {
 
         SettingsActivity activity = (SettingsActivity) getActivity();
         final SwitchWidgetController toggle;
-        if (getPreferenceScreenResId() == R.xml.ios_bluetooth) {
-            RestrictedSwitchPreference preference = findPreference("ios_bluetooth_toggle");
+        if (getPreferenceScreenResId() == R.xml.henshin_bluetooth) {
+            RestrictedSwitchPreference preference = findPreference("henshin_bluetooth_toggle");
             toggle = new GenericSwitchController(preference);
             getViewLifecycleOwner().getLifecycle().addObserver(
-                    new IosBluetoothDevicesController(getPreferenceScreen()));
+                    new HenshinBluetoothDevicesController(getPreferenceScreen()));
         } else {
             mSwitchBar = activity.getSwitchBar();
             mSwitchBar.setTitle(getContext().getString(R.string.bluetooth_main_switch_title));
@@ -195,7 +195,7 @@ public class BluetoothDashboardFragment extends DashboardFragment {
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return IosPages.isEnabled(context) ? null : BluetoothDashboardScreen.KEY;
+        return HenshinPages.isEnabled(context) ? null : BluetoothDashboardScreen.KEY;
     }
 
     private static final class MainSwitchAccessibilityDelegate extends View.AccessibilityDelegate {

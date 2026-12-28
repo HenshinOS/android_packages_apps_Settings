@@ -9,7 +9,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/ios_group_gap"
+    android:layout_marginTop="@dimen/henshin_group_gap"
     android:baselineAligned="false"
     android:filterTouchesWhenObscured="false">
 </LinearLayout>

@@ -51,8 +51,8 @@ import com.android.settings.accessibility.AccessibilityFragmentUtils;
 import com.android.settings.core.InstrumentedPreferenceFragment;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
-import com.android.settings.ios.IosGroupDividerDecoration;
-import com.android.settings.ios.IosSubpageChrome;
+import com.android.settings.henshin.HenshinGroupDividerDecoration;
+import com.android.settings.henshin.HenshinSubpageChrome;
 import com.android.settings.restriction.UserRestrictionBindingHelper;
 import com.android.settings.support.actionbar.HelpResourceProvider;
 import com.android.settings.widget.HighlightablePreferenceGroupAdapter;
@@ -179,7 +179,7 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         if (SettingsThemeHelper.isExpressiveTheme(view.getContext())) {
-            IosSubpageChrome.attach(this); // iOS style: one title at a time
+            HenshinSubpageChrome.attach(this); // iOS style: one title at a time
         }
     }
 
@@ -193,12 +193,12 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         // iOS style: hairlines between rows of a group.
         if (SettingsThemeHelper.isExpressiveTheme(recyclerView.getContext())) {
             recyclerView.addItemDecoration(
-                    new IosGroupDividerDecoration(recyclerView.getContext()));
+                    new HenshinGroupDividerDecoration(recyclerView.getContext()));
         }
         return AccessibilityFragmentUtils.addCollectionInfoToAccessibilityDelegate(recyclerView);
     }
 
-    // iOS style: rows of a group touch; IosGroupDividerDecoration separates them.
+    // iOS style: rows of a group touch; HenshinGroupDividerDecoration separates them.
     @Override
     protected boolean isPreferenceSpacingEnabled() {
         return false;

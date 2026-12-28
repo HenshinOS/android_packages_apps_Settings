@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_update_screen"
+    android:title="@string/henshin_software_update_title">
+    <com.android.settings.henshin.HenshinUpdateHeroPreference
+        android:key="henshin_update_hero"
+        android:title="@string/henshin_software_update_title"
+        settings:searchable="false" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="henshin_update_news_group">
+        <com.android.settings.henshin.HenshinTeamStoryPreference
+            android:key="henshin_update_news"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="henshin_update_installed"
+        android:title="@string/henshin_update_installed">
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_update_android"
+            android:title="@string/firmware_version"
+            android:selectable="false"
+            settings:searchable="false" />
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_update_patch"
+            android:title="@string/henshin_update_patch"
+            android:selectable="false"
+            settings:searchable="false" />
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_update_base"
+            android:title="@string/henshin_update_base"
+            android:selectable="false"
+            settings:searchable="false" />
+        <com.android.settings.henshin.HenshinAboutValuePreference
+            android:key="henshin_update_built"
+            android:title="@string/henshin_update_built"
+            android:selectable="false"
+            settings:searchable="false" />
+    </PreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="henshin_update_more">
+        <com.android.settings.widget.HomepagePreference
+            android:key="henshin_update_file"
+            android:icon="@drawable/henshin_glyph_storage"
+            android:title="@string/henshin_update_file" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_update_file_note"
+        android:title="@string/henshin_update_file_note"
+        settings:searchable="false" />
+</PreferenceScreen>
