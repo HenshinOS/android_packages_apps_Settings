@@ -438,4 +438,5 @@
     <string name="ios_perf_fas_state_standby">Siaga</string>
     <string name="ios_perf_fas_state_off">Mati</string>
     <string name="ios_perf_status_note">Ringkasan read-only. Settings menulis kunci kebijakan aman; layanan vendor yang menerapkan ke kernel &amp; FAS.</string>
+    <string name="henshin_version_title">Versi HenshinOS</string>
 </resources>

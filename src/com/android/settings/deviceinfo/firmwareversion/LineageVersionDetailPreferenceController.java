@@ -42,7 +42,8 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int DELAY_TIMER_MILLIS = 500;
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
-    private static final String KEY_LINEAGE_VERSION_PROP = "ro.lineage.version";
+    private static final String KEY_HENSHIN_DISPLAY_VERSION_PROP = "ro.henshin.display.version";
+    private static final String KEY_HENSHIN_VERSION_PROP = "ro.henshin.version";
 
     private static final String PLATLOGO_PACKAGE_NAME = "org.lineageos.lineageparts";
     private static final String PLATLOGO_ACTIVITY_CLASS =
@@ -77,7 +78,11 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
+        final String display = SystemProperties.get(KEY_HENSHIN_DISPLAY_VERSION_PROP, "");
+        if (!TextUtils.isEmpty(display)) {
+            return display;
+        }
+        return SystemProperties.get(KEY_HENSHIN_VERSION_PROP,
                 mContext.getString(R.string.unknown));
     }
 

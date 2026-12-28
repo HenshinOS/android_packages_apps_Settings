@@ -543,4 +543,5 @@
     <string name="ios_perf_fas_state_standby">Standby</string>
     <string name="ios_perf_fas_state_off">Off</string>
     <string name="ios_perf_status_note">Read-only summary. Settings writes safe policy keys; the vendor service applies kernel and FAS tuning.</string>
+    <string name="henshin_version_title">HenshinOS version</string>
 </resources>
