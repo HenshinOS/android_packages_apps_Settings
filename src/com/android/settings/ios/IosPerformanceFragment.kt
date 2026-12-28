@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Bundle
+import android.os.SystemProperties
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -88,6 +89,7 @@ class IosPerformanceFragment : DashboardFragment() {
                 onSelect = { index ->
                     perfMode = index
                     Settings.Global.putInt(resolver, KEY_PERF_MODE, index)
+                    setVendorProp(PROP_PERF_MODE, index.toString())
                 },
             )
         }
@@ -109,21 +111,25 @@ class IosPerformanceFragment : DashboardFragment() {
 
         fasSwitch.setOnPreferenceChangeListener { _, newValue ->
             val enabled = newValue as Boolean
+            val value = if (enabled) 1 else 0
             fasEnabled = enabled
-            Settings.Global.putInt(resolver, KEY_FAS_ENABLED, if (enabled) 1 else 0)
+            Settings.Global.putInt(resolver, KEY_FAS_ENABLED, value)
+            setVendorProp(PROP_FAS_ENABLED, value.toString())
             fasAppsPref.isEnabled = enabled
             true
         }
 
         memoryGuardSwitch.setOnPreferenceChangeListener { _, newValue ->
-            val enabled = newValue as Boolean
-            Settings.Global.putInt(resolver, KEY_MEMORY_GUARD, if (enabled) 1 else 0)
+            val value = if (newValue as Boolean) 1 else 0
+            Settings.Global.putInt(resolver, KEY_MEMORY_GUARD, value)
+            setVendorProp(PROP_MEMORY_GUARD, value.toString())
             true
         }
 
         idleZramSwitch.setOnPreferenceChangeListener { _, newValue ->
-            val enabled = newValue as Boolean
-            Settings.Global.putInt(resolver, KEY_IDLE_ZRAM_POLISH, if (enabled) 1 else 0)
+            val value = if (newValue as Boolean) 1 else 0
+            Settings.Global.putInt(resolver, KEY_IDLE_ZRAM_POLISH, value)
+            setVendorProp(PROP_IDLE_ZRAM_POLISH, value.toString())
             true
         }
     }
@@ -176,12 +182,25 @@ class IosPerformanceFragment : DashboardFragment() {
         return String.format(Locale.US, "%.1f°C", tenths / 10f)
     }
 
+    private fun setVendorProp(key: String, value: String) {
+        try {
+            SystemProperties.set(key, value)
+        } catch (_: RuntimeException) {
+            // Device tree has not wired the vendor performance handler yet.
+        }
+    }
+
     companion object {
         const val KEY_PERF_MODE = "henshin_perf_mode"
         const val KEY_FAS_ENABLED = "henshin_fas_enabled"
         const val KEY_FAS_GAMES = "henshin_fas_games"
         const val KEY_MEMORY_GUARD = "henshin_memory_guard"
         const val KEY_IDLE_ZRAM_POLISH = "henshin_idle_zram_polish"
+
+        const val PROP_PERF_MODE = "persist.vendor.henshin.perf.mode"
+        const val PROP_FAS_ENABLED = "persist.vendor.henshin.fas.enabled"
+        const val PROP_MEMORY_GUARD = "persist.vendor.henshin.perf.memory_guard"
+        const val PROP_IDLE_ZRAM_POLISH = "persist.vendor.henshin.perf.idle_zram"
 
         const val MODE_SAVER = 0
         const val MODE_BALANCED = 1
