@@ -202,18 +202,9 @@ class HenshinChargingFragment : InstrumentedFragment() {
         health = runCatching { HealthInterface.getInstance(ctx) }.getOrNull()
 
         applyLinkedGlassCards()
-        val observer =
-            object : ContentObserver(mainHandler) {
-                override fun onChange(selfChange: Boolean, uri: Uri?) {
-                    if (isAdded) applyLinkedGlassCards()
-                }
-            }
-        glassObserver = observer
-        ctx.contentResolver.registerContentObserver(
-            Settings.Secure.getUriFor(GlassStyle.KEY),
-            false,
-            observer,
-        )
+        glassObserver = HenshinCardMaterial.observe(requireContext(), Handler(Looper.getMainLooper())) {
+            if (isAdded) applyLinkedGlassCards()
+        }
 
         setupControlListeners()
         renderControlState()
@@ -578,53 +569,7 @@ class HenshinChargingFragment : InstrumentedFragment() {
 
     private fun applyLinkedGlassCards() {
         val ctx = context ?: return
-        val style = HenshinGlassFragment.readStyle(ctx)
-        val density = ctx.resources.displayMetrics.density
-        val cornerPx =
-            if (style.corner == GlassStyle.DEFAULT_CORNER) {
-                ctx.resources.getDimension(R.dimen.settingslib_preference_corner_radius)
-            } else {
-                (10f + (style.corner.coerceIn(0, 100) / 100f) * 22f) * density
-            }
-        val surfaceColor = style.surfaceColor ?: ContextCompat.getColor(ctx, R.color.henshin_card)
-        val rimTop =
-            withAlpha(
-                style.highlightColor ?: ContextCompat.getColor(ctx, R.color.henshin_glass_rim_top),
-                if (style.border) style.borderAlpha.coerceIn(0f, 1f) else 0f,
-            )
-        val rimBottom =
-            withAlpha(
-                style.borderColor ?: ContextCompat.getColor(ctx, R.color.henshin_glass_rim_bottom),
-                if (style.border) style.borderAlpha.coerceIn(0f, 1f) else 0f,
-            )
-        val sheenTop =
-            withAlpha(
-                ContextCompat.getColor(ctx, R.color.henshin_glass_sheen),
-                if (style.highlight) style.highlightAlpha.coerceIn(0f, 1f) else 0f,
-            )
-        val strokePx = if (style.border) (1f * density).toInt().coerceAtLeast(1) else 0
-
-        listOf(telemetryCard, controlCard, speedCard).forEach { card ->
-            val rim =
-                GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(rimTop, rimBottom))
-                    .apply { cornerRadius = cornerPx }
-            val fill =
-                GradientDrawable().apply {
-                    setColor(surfaceColor)
-                    cornerRadius = (cornerPx - strokePx).coerceAtLeast(0f)
-                }
-            val sheen =
-                GradientDrawable(
-                        GradientDrawable.Orientation.TOP_BOTTOM,
-                        intArrayOf(sheenTop, Color.TRANSPARENT),
-                    )
-                    .apply { cornerRadius = (cornerPx - strokePx).coerceAtLeast(0f) }
-            card.background =
-                LayerDrawable(arrayOf(rim, fill, sheen)).apply {
-                    setLayerInset(1, strokePx, strokePx, strokePx, strokePx)
-                    setLayerInset(2, strokePx, strokePx, strokePx, strokePx)
-                }
-        }
+        HenshinCardMaterial.applyCards(ctx, telemetryCard, controlCard, speedCard)
     }
 
     private fun formatSecondOfDay(context: Context, sec: Int): String {

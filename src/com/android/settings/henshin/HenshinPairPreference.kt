@@ -147,10 +147,8 @@ class HenshinMaterialPreference(context: Context, attrs: AttributeSet) :
     }
 
     private fun updateVisibility() {
-        isVisible =
-            ShadePanelsPreferenceController.isDualShadeAvailable(context) &&
-                Settings.Secure.getInt(context.contentResolver, HenshinControlsPreference.STYLE, 0) == 0
-        parent?.isVisible = isVisible
+        isVisible = true
+        parent?.isVisible = true
     }
 
     override fun onAttached() {

@@ -18,7 +18,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -126,10 +131,14 @@ private fun GlassContent(
 ) {
     val dark = isSystemInDarkTheme()
     val glassStyle = remember(source) { mutableStateOf(HenshinGlassFragment.readStyle(source.context)) }
+    val solidMode = remember(source) { mutableStateOf(HenshinCardMaterial.isSolid(source.context)) }
     DisposableEffect(source) {
         val resolver = source.context.contentResolver
         val preferences = HenshinGlassIntensity.preferences(source.context)
-        val listener: (() -> Unit) = { glassStyle.value = HenshinGlassFragment.readStyle(source.context) }
+        val listener: (() -> Unit) = {
+            glassStyle.value = HenshinGlassFragment.readStyle(source.context)
+            solidMode.value = HenshinCardMaterial.isSolid(source.context)
+        }
         val preferenceListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
                 if (key == HenshinGlassIntensity.KEY) listener()
@@ -145,6 +154,7 @@ private fun GlassContent(
             }
         preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
         resolver.registerContentObserver(Settings.Secure.getUriFor(GlassStyle.KEY), false, settingListener)
+        resolver.registerContentObserver(Settings.Secure.getUriFor(HenshinCardMaterial.MATERIAL_KEY), false, settingListener)
         onDispose {
             preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener)
             resolver.unregisterContentObserver(settingListener)
@@ -179,8 +189,23 @@ private fun GlassContent(
             glassPosition[0] = position.x
             glassPosition[1] = position.y
         }
+    val solid = solidMode.value
     val glass =
-        when (style) {
+        if (solid) {
+            when (style) {
+                HenshinGlass.Style.HEADER ->
+                    positioned.background(colorResource(R.color.henshin_bg))
+                HenshinGlass.Style.SEARCH,
+                HenshinGlass.Style.FIELD -> {
+                    val solidShape = RoundedCornerShape(HenshinGlassIntensity.corner(styleNow.corner))
+                    positioned
+                        .shadow(elevation = if (dark) 6.dp else 4.dp, shape = solidShape, clip = false)
+                        .clip(solidShape)
+                        .background(colorResource(if (dark) R.color.henshin_tile else R.color.henshin_card))
+                        .border(1.dp, colorResource(R.color.henshin_separator), solidShape)
+                }
+            }
+        } else when (style) {
             HenshinGlass.Style.SEARCH,
             HenshinGlass.Style.FIELD -> {
                 val field = style == HenshinGlass.Style.FIELD

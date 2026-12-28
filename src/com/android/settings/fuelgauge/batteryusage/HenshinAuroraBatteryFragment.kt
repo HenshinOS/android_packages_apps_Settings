@@ -219,49 +219,7 @@ class HenshinAuroraBatteryFragment : InstrumentedFragment() {
 
     private fun applyLinkedGlassCards() {
         val ctx = context ?: return
-        val style = HenshinGlassFragment.readStyle(ctx)
-        val density = ctx.resources.displayMetrics.density
-        // Keep card corners aligned with Settings preference cards while respecting Liquid Glass knob.
-        val cornerPx =
-            if (style.corner == GlassStyle.DEFAULT_CORNER) {
-                ctx.resources.getDimension(R.dimen.settingslib_preference_corner_radius)
-            } else {
-                (10f + (style.corner.coerceIn(0, 100) / 100f) * 22f) * density
-            }
-        val surfaceColor =
-            style.surfaceColor ?: ContextCompat.getColor(ctx, R.color.henshin_card)
-        val rimTopBase =
-            style.highlightColor ?: ContextCompat.getColor(ctx, R.color.henshin_glass_rim_top)
-        val rimBottomBase =
-            style.borderColor ?: ContextCompat.getColor(ctx, R.color.henshin_glass_rim_bottom)
-        val rimTop = scaleAlpha(rimTopBase, if (style.border) style.borderAlpha.coerceIn(0f, 1f) else 0f)
-        val rimBottom = scaleAlpha(rimBottomBase, if (style.border) style.borderAlpha.coerceIn(0f, 1f) else 0f)
-        val sheenTop = scaleAlpha(
-            ContextCompat.getColor(ctx, R.color.henshin_glass_sheen),
-            if (style.highlight) style.highlightAlpha.coerceIn(0f, 1f) else 0f,
-        )
-        val strokePx = if (style.border) (1f * density).toInt().coerceAtLeast(1) else 0
-
-        listOf(heroCard, appsCard).forEach { card ->
-            val rim = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(rimTop, rimBottom)).apply {
-                cornerRadius = cornerPx
-            }
-            val fill = GradientDrawable().apply {
-                setColor(surfaceColor)
-                cornerRadius = (cornerPx - strokePx).coerceAtLeast(0f)
-            }
-            val sheen = GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(sheenTop, android.graphics.Color.TRANSPARENT),
-            ).apply {
-                cornerRadius = (cornerPx - strokePx).coerceAtLeast(0f)
-            }
-            val layered = LayerDrawable(arrayOf(rim, fill, sheen)).apply {
-                setLayerInset(1, strokePx, strokePx, strokePx, strokePx)
-                setLayerInset(2, strokePx, strokePx, strokePx, strokePx)
-            }
-            card.background = layered
-        }
+        com.android.settings.henshin.HenshinCardMaterial.applyCards(ctx, heroCard, appsCard)
     }
 
     private fun scaleAlpha(color: Int, factor: Float): Int {
