@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="henshin_aurora_bg">@color/henshin_bg</color>
+    <color name="henshin_aurora_card">@color/henshin_card</color>
+    <color name="henshin_aurora_card_stroke">@color/henshin_glass_rim_bottom</color>
+    <color name="henshin_aurora_tile">@color/henshin_tile</color>
+    <color name="henshin_aurora_tile_stroke">#1FFFFFFF</color>
+    <color name="henshin_aurora_text_primary">@color/henshin_label</color>
+    <color name="henshin_aurora_text_secondary">@color/henshin_detail</color>
+    <color name="henshin_aurora_axis">@color/henshin_label_secondary</color>
+    <color name="henshin_aurora_grid">#1AFFFFFF</color>
+    <color name="henshin_aurora_bar_top">@color/henshin_usage_by_now</color>
+    <color name="henshin_aurora_bar_bottom">@color/henshin_usage_day</color>
+    <color name="henshin_aurora_cyan">#FF5CE1E6</color>
+    <color name="henshin_aurora_mint">#FF10D9A0</color>
+    <color name="henshin_aurora_blue">#FF0A84FF</color>
+    <color name="henshin_aurora_amber">#FFFBBF24</color>
+    <color name="henshin_aurora_charge_bg">#2410D9A0</color>
+    <color name="henshin_aurora_pill_track">@color/henshin_card</color>
+    <color name="henshin_aurora_pill_text_active">#FF000000</color>
+    <color name="henshin_aurora_progress_track">#24FFFFFF</color>
+    <color name="henshin_aurora_badge_bg">#1F5CE1E6</color>
+    <color name="henshin_aurora_divider">@color/henshin_separator</color>
+</resources>

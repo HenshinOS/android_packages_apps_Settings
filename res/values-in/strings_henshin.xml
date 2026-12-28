@@ -439,4 +439,36 @@
     <string name="henshin_perf_fas_state_off">Mati</string>
     <string name="henshin_perf_status_note">Ringkasan read-only. Settings menulis kunci kebijakan aman; layanan vendor yang menerapkan ke kernel &amp; FAS.</string>
     <string name="henshin_version_title">Versi HenshinOS</string>
+
+    <!-- Aurora Glass Battery Usage -->
+    <string name="henshin_aurora_title">Penggunaan Baterai</string>
+    <string name="henshin_aurora_status_tracking">Memantau</string>
+    <string name="henshin_aurora_status_above">Di Atas Rata</string>
+    <string name="henshin_aurora_status_normal">Normal</string>
+    <string name="henshin_aurora_status_lower">Lebih Hemat</string>
+    <string name="henshin_aurora_hourly_title">Level 24 jam &amp; pengisian daya</string>
+    <string name="henshin_aurora_hourly_level"><xliff:g id="hour" example="14:00">%1$s</xliff:g> · <xliff:g id="level" example="78%">%2$s</xliff:g></string>
+    <string name="henshin_aurora_hourly_charging"><xliff:g id="hour" example="14:00">%1$s</xliff:g> · <xliff:g id="level" example="78%">%2$s</xliff:g> · Mengisi</string>
+    <string name="henshin_aurora_hourly_no_data"><xliff:g id="hour" example="04:00">%1$s</xliff:g> · Belum ada data</string>
+    <string name="henshin_aurora_screen_active">Layar Aktif</string>
+    <string name="henshin_aurora_screen_idle">Layar Siaga</string>
+    <string name="henshin_aurora_charging">Mengisi Daya</string>
+    <string name="henshin_aurora_activity">Aktivitas Baterai</string>
+    <string name="henshin_aurora_filter_all">Semua</string>
+    <string name="henshin_aurora_filter_apps">Aplikasi</string>
+    <string name="henshin_aurora_filter_system">Sistem</string>
+    <string name="henshin_aurora_footer">Diukur langsung dari data level, pengisian, dan penggunaan baterai Android. Ketuk aplikasi untuk pengaturan detail.</string>
+    <string name="henshin_aurora_no_apps">Belum ada aktivitas pada filter ini.</string>
+    <string name="henshin_aurora_insight_higher">Pemakaian lebih tinggi dari biasanya\nhingga <xliff:g id="time" example="23:54">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_similar">Pola pemakaian normal\nhingga <xliff:g id="time" example="23:54">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_lower">Pemakaian lebih hemat dari biasanya\nhingga <xliff:g id="time" example="23:54">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_today_range">Tercatat hari ini\n<xliff:g id="start" example="06:00">%1$s</xliff:g> s/d <xliff:g id="end" example="23:54">%2$s</xliff:g></string>
+    <string name="henshin_aurora_insight_empty">Mengumpulkan data baterai\nsejak pengisian terakhir</string>
+    <string name="henshin_aurora_insight_day">Penggunaan baterai harian\npada <xliff:g id="date" example="22 Des 2026">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_day_empty">Belum ada data tercatat\npada <xliff:g id="date" example="22 Des 2026">%1$s</xliff:g></string>
+    <string name="henshin_aurora_bg_service">Layanan latar belakang</string>
+    <string name="henshin_aurora_app_activity">Aktivitas aplikasi</string>
+    <string name="henshin_aurora_app_meta_screen"><xliff:g id="screen" example="1j 20m">%1$s</xliff:g> layar</string>
+    <string name="henshin_aurora_app_meta_bg"><xliff:g id="bg" example="18m">%1$s</xliff:g> latar</string>
+    <string name="henshin_aurora_app_meta_both"><xliff:g id="screen" example="1j 20m">%1$s</xliff:g> layar · <xliff:g id="bg" example="18m">%2$s</xliff:g> latar</string>
 </resources>

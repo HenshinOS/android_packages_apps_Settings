@@ -544,4 +544,36 @@
     <string name="henshin_perf_fas_state_off">Off</string>
     <string name="henshin_perf_status_note">Read-only summary. Settings writes safe policy keys; the vendor service applies kernel and FAS tuning.</string>
     <string name="henshin_version_title">HenshinOS version</string>
+
+    <!-- Aurora Glass Battery Usage -->
+    <string name="henshin_aurora_title">Battery Usage</string>
+    <string name="henshin_aurora_status_tracking">Tracking</string>
+    <string name="henshin_aurora_status_above">Above Avg</string>
+    <string name="henshin_aurora_status_normal">On Track</string>
+    <string name="henshin_aurora_status_lower">Below Avg</string>
+    <string name="henshin_aurora_hourly_title">24-hour level &amp; charging</string>
+    <string name="henshin_aurora_hourly_level"><xliff:g id="hour" example="14:00">%1$s</xliff:g> · <xliff:g id="level" example="78%">%2$s</xliff:g></string>
+    <string name="henshin_aurora_hourly_charging"><xliff:g id="hour" example="14:00">%1$s</xliff:g> · <xliff:g id="level" example="78%">%2$s</xliff:g> · Charging</string>
+    <string name="henshin_aurora_hourly_no_data"><xliff:g id="hour" example="04:00">%1$s</xliff:g> · No record</string>
+    <string name="henshin_aurora_screen_active">Screen Active</string>
+    <string name="henshin_aurora_screen_idle">Screen Idle</string>
+    <string name="henshin_aurora_charging">Charging</string>
+    <string name="henshin_aurora_activity">App &amp; System Activity</string>
+    <string name="henshin_aurora_filter_all">All</string>
+    <string name="henshin_aurora_filter_apps">Apps</string>
+    <string name="henshin_aurora_filter_system">System</string>
+    <string name="henshin_aurora_footer">Measured from real Android battery level, charging, and usage records. Tap any app row for detailed controls.</string>
+    <string name="henshin_aurora_no_apps">No activity recorded for this filter yet.</string>
+    <string name="henshin_aurora_insight_higher">Higher usage than usual\nby <xliff:g id="time" example="23:54">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_similar">Normal usage pattern\nby <xliff:g id="time" example="23:54">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_lower">Lower usage than usual\nby <xliff:g id="time" example="23:54">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_today_range">Recorded today\n<xliff:g id="start" example="06:00">%1$s</xliff:g> to <xliff:g id="end" example="23:54">%2$s</xliff:g></string>
+    <string name="henshin_aurora_insight_empty">Collecting battery data\nsince last charge</string>
+    <string name="henshin_aurora_insight_day">Daily battery usage\non <xliff:g id="date" example="22 Dec 2026">%1$s</xliff:g></string>
+    <string name="henshin_aurora_insight_day_empty">No recorded usage\non <xliff:g id="date" example="22 Dec 2026">%1$s</xliff:g></string>
+    <string name="henshin_aurora_bg_service">Background service</string>
+    <string name="henshin_aurora_app_activity">App activity</string>
+    <string name="henshin_aurora_app_meta_screen"><xliff:g id="screen" example="1h 20m">%1$s</xliff:g> screen</string>
+    <string name="henshin_aurora_app_meta_bg"><xliff:g id="bg" example="18m">%1$s</xliff:g> bg</string>
+    <string name="henshin_aurora_app_meta_both"><xliff:g id="screen" example="1h 20m">%1$s</xliff:g> screen · <xliff:g id="bg" example="18m">%2$s</xliff:g> bg</string>
 </resources>

@@ -37,7 +37,7 @@
             android:order="0"
             settings:searchable="false" />
         <Preference
-            android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageAdvanced"
+            android:fragment="com.android.settings.fuelgauge.batteryusage.HenshinAuroraBatteryFragment"
             android:key="battery_usage_summary"
             android:order="100"
             android:title="@string/henshin_view_all_battery_usage"
