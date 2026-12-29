@@ -12,14 +12,10 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewOutlineProvider
-import android.widget.LinearLayout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.dashboard.DashboardFragment
@@ -31,7 +27,6 @@ import com.android.settings.henshin.compose.GlassRefractionCard
 import com.android.settings.henshin.compose.GlassShapeCard
 import com.android.settings.henshin.compose.GlassShadowCard
 import com.android.settings.spa.preference.ComposePreference
-import com.android.settings.henshin.compose.HenshinSettingsTheme
 
 class HenshinGlassFragment : DashboardFragment() {
     override fun getLogTag() = "HenshinGlass"
@@ -82,75 +77,16 @@ class HenshinGlassFragment : DashboardFragment() {
         savedInstanceState: Bundle?,
     ): View {
         ensureEditor(savedInstanceState)
-        val ctx = requireContext()
-        val pageBg = ctx.getColor(R.color.henshin_bg)
-        val density = resources.displayMetrics.density
-        val listRoot = super.onCreateView(inflater, container, savedInstanceState)
-        val wrapper =
-            LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                clipChildren = true
-                clipToPadding = true
-                setBackgroundColor(pageBg)
-                layoutParams =
-                    ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                    )
-            }
-        val preview =
-            ComposeView(ctx).apply {
-                setBackgroundColor(pageBg)
-                elevation = 8f * density
-                translationZ = 8f * density
-                clipToOutline = true
-                outlineProvider = ViewOutlineProvider.BOUNDS
-                setViewCompositionStrategy(
-                    ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
-                )
-                setContent { HenshinSettingsTheme { GlassPreviewCard(editor) } }
-            }
-        clipScrollHierarchy(listRoot)
-        wrapper.addView(
-            preview,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-            ),
-        )
-        wrapper.addView(
-            listRoot,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                0,
-                1f,
-            ),
-        )
-        return wrapper
+        return HenshinPinnedPreview.above(
+            super.onCreateView(inflater, container, savedInstanceState)
+        ) {
+            GlassPreviewCard(editor)
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // Re-apply strict bounds clipping after SettingsPreferenceFragment configures RecyclerView.
-        listView?.let { clipBoundsStrictly(it) }
-        view.findViewById<ViewGroup>(android.R.id.list_container)?.let {
-            clipBoundsStrictly(it)
-        }
-        view.findViewById<ViewGroup>(R.id.container_material)?.let { clipBoundsStrictly(it) }
-    }
-
-    private fun clipScrollHierarchy(root: View) {
-        if (root is ViewGroup) clipBoundsStrictly(root)
-        root.findViewById<ViewGroup>(android.R.id.list_container)?.let {
-            clipBoundsStrictly(it)
-        }
-    }
-
-    private fun clipBoundsStrictly(group: ViewGroup) {
-        group.clipChildren = true
-        group.clipToPadding = true
-        group.clipToOutline = true
-        group.outlineProvider = ViewOutlineProvider.BOUNDS
+        HenshinPinnedPreview.clipList(view, listView)
     }
 
     private fun card(key: String, content: @Composable (HenshinGlassEditor) -> Unit) {
