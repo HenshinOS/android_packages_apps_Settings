@@ -210,7 +210,7 @@ private fun GlassContent(
             HenshinGlass.Style.FIELD -> {
                 val field = style == HenshinGlass.Style.FIELD
                 val shape = RoundedRectangle(HenshinGlassIntensity.corner(styleNow.corner))
-                val surface =
+                val rawSurface =
                     styleNow.surfaceColor?.let { Color(it) }
                         ?: if (field)
                             colorResource(R.color.henshin_card)
@@ -231,6 +231,16 @@ private fun GlassContent(
                                     else
                                         HenshinGlassIntensity.opacity(intensity, .35f, .22f, .68f)
                             )
+                val surface =
+                    if (styleNow.tint != null && styleNow.tintAlpha > 0f) {
+                        androidx.compose.ui.graphics.lerp(
+                            rawSurface,
+                            Color(styleNow.tint),
+                            (styleNow.tintAlpha * if (dark) .45f else .35f).coerceIn(0f, .85f),
+                        )
+                    } else {
+                        rawSurface
+                    }
                 positioned.drawBackdrop(
                     backdrop = backdrop,
                     shape = { shape },
@@ -305,10 +315,20 @@ private fun GlassContent(
                 )
             }
             HenshinGlass.Style.HEADER -> {
-                val surface =
+                val rawHeaderSurface =
                     styleNow.surfaceColor?.let { Color(it) }
                         ?: colorResource(R.color.henshin_bg)
                             .copy(alpha = HenshinGlassIntensity.opacity(intensity, .7f, .46f, .94f))
+                val surface =
+                    if (styleNow.tint != null && styleNow.tintAlpha > 0f) {
+                        androidx.compose.ui.graphics.lerp(
+                            rawHeaderSurface,
+                            Color(styleNow.tint),
+                            (styleNow.tintAlpha * .28f).coerceIn(0f, .65f),
+                        )
+                    } else {
+                        rawHeaderSurface
+                    }
                 // Only the diffuse background needs filtering. Keep the title at full resolution.
                 positioned
                     .clipToBounds()
