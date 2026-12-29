@@ -8,22 +8,18 @@ package com.android.settings.henshin
 import android.content.Context
 import android.content.SharedPreferences
 import android.database.ContentObserver
-import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.Shader
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.StateListDrawable
 import android.os.Handler
 import android.os.Looper
 import android.view.View
-import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroupAdapter
@@ -45,23 +41,12 @@ import java.lang.ref.WeakReference
 class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView.ItemDecoration() {
 
     private val dividerPaint = Paint().apply { color = context.getColor(R.color.henshin_separator) }
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val pressedPaint =
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
             color = context.getColor(R.color.henshin_pressed)
         }
-    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-    private val borderPaint =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = context.resources.displayMetrics.density.coerceAtLeast(1f)
-        }
-    private val highlightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val highlightGlowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val cardRect = RectF()
-    private val shadowRect = RectF()
     private val clipPath = Path()
     private val density = context.resources.displayMetrics.density
     private val lineHeight =
@@ -79,17 +64,13 @@ class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView
     private val groupGap = context.resources.getDimensionPixelSize(R.dimen.henshin_group_gap)
     private val titleBounds = Rect()
 
-    private var solid: Boolean = HenshinCardMaterial.isSolid(context)
-    private var glassStyle: GlassStyle = HenshinGlassFragment.readStyle(context)
-    private var cachedShadowBlurPx: Float = -1f
-    private var cachedHighlightBlurPx: Float = -1f
+    private val painter = HenshinCardPainter(context)
     private var attachedViewRef: WeakReference<RecyclerView>? = null
     private var observer: ContentObserver? = null
     private var prefListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
 
     private fun refreshStyle(recyclerView: RecyclerView?) {
-        solid = HenshinCardMaterial.isSolid(context)
-        glassStyle = HenshinGlassFragment.readStyle(context)
+        painter.refresh()
         dividerPaint.color = context.getColor(R.color.henshin_separator)
         pressedPaint.color = context.getColor(R.color.henshin_pressed)
         recyclerView?.invalidateItemDecorations()
@@ -243,29 +224,10 @@ class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView
         }
     }
 
-    private fun activeCornerPx(): Float = HenshinCardMaterial.cornerRadiusPx(context)
-
     override fun onDraw(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
         ensureObserved(parent)
         val adapter = parent.adapter as? PreferenceGroupAdapter ?: return
-        val cornerPx = activeCornerPx()
-        val dark = HenshinCardMaterial.isDark(context)
-        fillPaint.color = HenshinCardMaterial.surfaceColor(context, glassStyle, solid)
-
-        val drawShadow =
-            !solid &&
-                glassStyle.shadow &&
-                glassStyle.shadowRadius > 0f &&
-                glassStyle.shadowAlpha > 0f
-        if (drawShadow) {
-            val blurPx = (glassStyle.shadowRadius * density * 0.45f).coerceIn(1f, 36f * density)
-            if (blurPx != cachedShadowBlurPx) {
-                shadowPaint.maskFilter = BlurMaskFilter(blurPx, BlurMaskFilter.Blur.NORMAL)
-                cachedShadowBlurPx = blurPx
-            }
-            shadowPaint.color = HenshinCardMaterial.shadowColor(glassStyle, dark)
-        }
-        val shadowOffsetPx = glassStyle.shadowOffset * density
+        val cornerPx = painter.cornerPx
 
         forEachCardGroup(parent, adapter) { startIdx, endIdx, left, top, right, bottom ->
             cardRect.set(left + cardStartInset, top, right - endInset, bottom)
@@ -276,13 +238,7 @@ class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView
                 clearStockCardFill(parent.getChildAt(k))
             }
 
-            if (drawShadow) {
-                shadowRect.set(cardRect)
-                shadowRect.offset(0f, shadowOffsetPx)
-                canvas.drawRoundRect(shadowRect, cornerPx, cornerPx, shadowPaint)
-            }
-
-            canvas.drawRoundRect(cardRect, cornerPx, cornerPx, fillPaint)
+            painter.drawBed(canvas, cardRect, withShadow = true)
 
             // Draw pressed highlight clipped to the exact live card shape.
             for (k in startIdx until endIdx) {
@@ -347,113 +303,11 @@ class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView
             )
         }
 
-        // 2. Draw global Liquid Glass sheen, highlight glow, and border when Liquid is on.
-        if (solid || (!glassStyle.border && !glassStyle.highlight)) return
-        val cornerPx = activeCornerPx()
-        val sheenTop = HenshinCardMaterial.sheenTopColor(context, glassStyle)
-        val hlTop = HenshinCardMaterial.highlightTopColor(context, glassStyle)
-        val hlBottom = HenshinCardMaterial.withAlpha(hlTop, 0.25f)
-        val borderBottom = HenshinCardMaterial.borderBottomColor(context, glassStyle)
-        val borderTop =
-            if (glassStyle.border) {
-                HenshinCardMaterial.withAlpha(
-                    glassStyle.borderColor
-                        ?: ContextCompat.getColor(context, R.color.henshin_glass_rim_top),
-                    glassStyle.borderAlpha.coerceIn(0f, 1f),
-                )
-            } else {
-                Color.TRANSPARENT
-            }
-        val hlWidthPx = (glassStyle.highlightWidth * density).coerceAtLeast(0f)
-        val hlBlurPx = (glassStyle.highlightBlur * density).coerceAtLeast(0f)
-        if (hlBlurPx > 0.25f && hlBlurPx != cachedHighlightBlurPx) {
-            highlightGlowPaint.maskFilter = BlurMaskFilter(hlBlurPx, BlurMaskFilter.Blur.NORMAL)
-            cachedHighlightBlurPx = hlBlurPx
-        } else if (hlBlurPx <= 0.25f && cachedHighlightBlurPx != 0f) {
-            highlightGlowPaint.maskFilter = null
-            cachedHighlightBlurPx = 0f
-        }
-        val borderHalf = borderPaint.strokeWidth / 2f
-
+        // 2. Draw the sheen, highlight and border of Liquid Glass.
         forEachCardGroup(parent, adapter) { _, _, left, top, right, bottom ->
             cardRect.set(left + cardStartInset, top, right - endInset, bottom)
             if (cardRect.width() <= 0f || cardRect.height() <= 0f) return@forEachCardGroup
-
-            val saved = canvas.save()
-            clipPath.reset()
-            clipPath.addRoundRect(cardRect, cornerPx, cornerPx, Path.Direction.CW)
-            canvas.clipPath(clipPath)
-
-            if (glassStyle.highlight && Color.alpha(sheenTop) > 0) {
-                val sheenH = minOf(cardRect.height() * 0.45f, 72f * density)
-                sheenPaint.shader =
-                    LinearGradient(
-                        0f,
-                        cardRect.top,
-                        0f,
-                        cardRect.top + sheenH,
-                        sheenTop,
-                        Color.TRANSPARENT,
-                        Shader.TileMode.CLAMP,
-                    )
-                canvas.drawRoundRect(cardRect, cornerPx, cornerPx, sheenPaint)
-            }
-
-            if (glassStyle.highlight && hlWidthPx > 0f && Color.alpha(hlTop) > 0) {
-                val hlShader =
-                    LinearGradient(
-                        0f,
-                        cardRect.top,
-                        0f,
-                        cardRect.bottom,
-                        hlTop,
-                        hlBottom,
-                        Shader.TileMode.CLAMP,
-                    )
-                val inset = hlWidthPx / 2f
-                shadowRect.set(
-                    cardRect.left + inset,
-                    cardRect.top + inset,
-                    cardRect.right - inset,
-                    cardRect.bottom - inset,
-                )
-                if (hlBlurPx > 0.25f) {
-                    highlightGlowPaint.strokeWidth = hlWidthPx * 1.4f
-                    highlightGlowPaint.shader = hlShader
-                    highlightGlowPaint.alpha = (glassStyle.highlightAlpha * 160f).toInt().coerceIn(0, 255)
-                    canvas.drawRoundRect(shadowRect, (cornerPx - inset).coerceAtLeast(0f), (cornerPx - inset).coerceAtLeast(0f), highlightGlowPaint)
-                }
-                highlightPaint.strokeWidth = hlWidthPx
-                highlightPaint.shader = hlShader
-                canvas.drawRoundRect(shadowRect, (cornerPx - inset).coerceAtLeast(0f), (cornerPx - inset).coerceAtLeast(0f), highlightPaint)
-            }
-
-            canvas.restoreToCount(saved)
-
-            if (glassStyle.border && glassStyle.borderAlpha > 0f) {
-                shadowRect.set(
-                    cardRect.left + borderHalf,
-                    cardRect.top + borderHalf,
-                    cardRect.right - borderHalf,
-                    cardRect.bottom - borderHalf,
-                )
-                borderPaint.shader =
-                    LinearGradient(
-                        0f,
-                        shadowRect.top,
-                        0f,
-                        shadowRect.bottom,
-                        borderTop,
-                        borderBottom,
-                        Shader.TileMode.CLAMP,
-                    )
-                canvas.drawRoundRect(
-                    shadowRect,
-                    (cornerPx - borderHalf).coerceAtLeast(0f),
-                    (cornerPx - borderHalf).coerceAtLeast(0f),
-                    borderPaint,
-                )
-            }
+            painter.drawLight(canvas, cardRect)
         }
     }
 }

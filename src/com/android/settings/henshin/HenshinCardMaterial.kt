@@ -10,7 +10,6 @@ import android.content.res.Configuration
 import android.database.ContentObserver
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.LayerDrawable
 import android.net.Uri
 import android.os.Handler
 import android.provider.Settings
@@ -30,6 +29,9 @@ object HenshinCardMaterial {
 
     const val MATERIAL_KEY = "henshin_panel_material"
     const val SHARED_INTENSITY_KEY = "henshin_glass_intensity"
+
+    /** How round a tile is compared to the card around it. */
+    private const val TILE_CORNER = 0.6f
 
     fun isSolid(context: Context): Boolean =
         Settings.Secure.getInt(context.contentResolver, MATERIAL_KEY, 0) != 0
@@ -114,82 +116,54 @@ object HenshinCardMaterial {
         return withAlpha(base, factor)
     }
 
+    /** Makes [cards] look like the groups of a preference list. */
     fun applyCards(context: Context, vararg cards: View) {
-        val solid = isSolid(context)
-        val style = HenshinGlassFragment.readStyle(context)
-        val dark = isDark(context)
+        val painter = HenshinCardPainter(context)
+        val style = painter.style
+        val hasShadow =
+            !painter.solid && style.shadow && style.shadowRadius > 0f && style.shadowAlpha > 0f
         val density = context.resources.displayMetrics.density
-        val cornerPx = cornerRadiusPx(context)
-        val fillColor = surfaceColor(context, style, solid)
-
-        if (solid) {
-            cards.forEach { card ->
-                card.elevation = 0f
-                card.background =
-                    GradientDrawable().apply {
-                        setColor(fillColor)
-                        cornerRadius = cornerPx
-                    }
-            }
-            return
-        }
-
-        val rimTop =
-            if (style.highlight && style.highlightWidth > 0f) highlightTopColor(context, style)
-            else if (style.border) {
-                withAlpha(
-                    style.borderColor ?: ContextCompat.getColor(context, R.color.henshin_glass_rim_top),
-                    style.borderAlpha.coerceIn(0f, 1f),
-                )
-            } else {
-                Color.TRANSPARENT
-            }
-        val rimBottom =
-            if (style.border) borderBottomColor(context, style)
-            else if (style.highlight) withAlpha(highlightTopColor(context, style), 0.3f)
-            else Color.TRANSPARENT
-        val sheenTop = sheenTopColor(context, style)
-        val strokePx =
-            when {
-                style.highlight && style.highlightWidth > 0f ->
-                    (style.highlightWidth * density).roundToInt().coerceAtLeast(1)
-                style.border && style.borderAlpha > 0f ->
-                    (1f * density).roundToInt().coerceAtLeast(1)
-                else -> 0
-            }
-        val elevationPx =
-            if (style.shadow && style.shadowRadius > 0f && style.shadowAlpha > 0f) {
-                (style.shadowRadius * 0.45f * density).coerceIn(0f, 18f * density)
-            } else {
-                0f
-            }
-        val shadowTint = shadowColor(style, dark)
-
+        val shadowTint = shadowColor(style, isDark(context))
         cards.forEach { card ->
-            val rim =
-                GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(rimTop, rimBottom))
-                    .apply { cornerRadius = cornerPx }
-            val fill =
-                GradientDrawable().apply {
-                    setColor(fillColor)
-                    cornerRadius = (cornerPx - strokePx).coerceAtLeast(0f)
-                }
-            val sheen =
-                GradientDrawable(
-                        GradientDrawable.Orientation.TOP_BOTTOM,
-                        intArrayOf(sheenTop, Color.TRANSPARENT),
-                    )
-                    .apply { cornerRadius = (cornerPx - strokePx).coerceAtLeast(0f) }
-            card.background =
-                LayerDrawable(arrayOf(rim, fill, sheen)).apply {
-                    setLayerInset(1, strokePx, strokePx, strokePx, strokePx)
-                    setLayerInset(2, strokePx, strokePx, strokePx, strokePx)
-                }
-            card.elevation = elevationPx
-            if (elevationPx > 0f) {
+            card.background = HenshinCardDrawable(painter)
+            card.elevation =
+                if (hasShadow) (style.shadowRadius * 0.45f * density).coerceIn(0f, 18f * density)
+                else 0f
+            if (hasShadow) {
                 card.outlineAmbientShadowColor = shadowTint
                 card.outlineSpotShadowColor = shadowTint
             }
+        }
+    }
+
+    /** Makes [tiles], such as the buttons inside a card, follow the same style and corners. */
+    fun applyTiles(context: Context, vararg tiles: View) {
+        val style = HenshinGlassFragment.readStyle(context)
+        val solid = isSolid(context)
+        val density = context.resources.displayMetrics.density
+        val ground = ContextCompat.getColor(context, R.color.henshin_aurora_tile)
+        // A tile stays a step away from its card, whatever color the glass has.
+        val step = ContextCompat.getColor(context, R.color.henshin_label)
+        val fill =
+            if (solid || (style.surfaceColor == null && style.tint == null)) ground
+            else ColorUtils.blendARGB(surfaceColor(context, style, false), step, 0.08f)
+        val edge =
+            when {
+                solid || !style.border -> Color.TRANSPARENT
+                style.borderColor != null -> withAlpha(style.borderColor, style.borderAlpha * 0.4f)
+                else ->
+                    withAlpha(
+                        ContextCompat.getColor(context, R.color.henshin_aurora_tile_stroke),
+                        style.borderAlpha,
+                    )
+            }
+        tiles.forEach { tile ->
+            tile.background =
+                GradientDrawable().apply {
+                    setColor(fill)
+                    setStroke(density.roundToInt().coerceAtLeast(1), edge)
+                    cornerRadius = cornerRadiusPx(context) * TILE_CORNER
+                }
         }
     }
 

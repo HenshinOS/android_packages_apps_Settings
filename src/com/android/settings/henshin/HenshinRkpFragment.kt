@@ -454,6 +454,14 @@ class HenshinRkpFragment : InstrumentedFragment() {
     private fun applyLinkedGlassCards() {
         val ctx = context ?: return
         HenshinCardMaterial.applyCards(ctx, statusCard, controlsCard, actionsCard)
+        HenshinCardMaterial.applyTiles(
+            ctx,
+            btnProvision,
+            btnImport,
+            btnTargets,
+            btnClear,
+            btnCopyDiag,
+        )
     }
 
     private fun toast(msg: String) {
