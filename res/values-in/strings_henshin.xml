@@ -350,9 +350,16 @@
     <string name="henshin_status_bar_notif_spacing_title">Kerapatan ikon notifikasi</string>
     <string name="henshin_status_bar_layout_reset_title">Reset tata letak &amp; jarak</string>
     <string name="henshin_status_bar_layout_note">Tinggi status bar otomatis dibatasi agar tidak terpotong cutout layar di tiap rotasi dan diterapkan saat slider dilepas. Jarak sudut membulat tetap terjaga di semua perangkat.</string>
-    <string name="henshin_status_bar_value_default">Bawaan</string>
     <string name="henshin_status_bar_value_dp">%1$d dp</string>
     <string name="henshin_status_bar_value_dp_plus">+%1$d dp</string>
+    <string name="henshin_status_bar_value_dp_default">%1$d dp · Bawaan</string>
+    <string name="henshin_status_bar_preview">Pratinjau langsung</string>
+    <string name="henshin_status_bar_cluster_size_title">Ukuran kluster</string>
+    <string name="henshin_status_bar_cluster_oem_note">Gaya Android menampilkan tiap ikon sendiri-sendiri. Pilih gaya HenshinOS atau iOS di Tampilan untuk memakai kluster.</string>
+    <string name="henshin_status_bar_row_single">Satu baris</string>
+    <string name="henshin_status_bar_row_double">Dua baris</string>
+    <string name="henshin_status_bar_notif_mono">Monokrom</string>
+    <string name="henshin_status_bar_notif_colored">Warna aplikasi</string>
     <string name="henshin_status_bar_unified_title">Kluster status terpadu</string>
     <string name="henshin_status_bar_unified_off">Mati</string>
     <string name="henshin_status_bar_unified_ring">Orbital Ring</string>

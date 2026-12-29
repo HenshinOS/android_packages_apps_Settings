@@ -15,29 +15,27 @@ import android.os.Looper
 import android.provider.Settings
 import android.text.TextUtils
 import android.text.format.DateFormat
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
+import com.android.internal.policy.SystemBarUtils
 import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.dashboard.DashboardFragment
-import com.android.settings.henshin.compose.GlassSliderRow
+import com.android.settings.henshin.compose.StatusBarClusterCard
+import com.android.settings.henshin.compose.StatusBarLayoutCard
+import com.android.settings.henshin.compose.StatusBarNotificationsCard
+import com.android.settings.henshin.compose.StatusBarPreviewCard
+import com.android.settings.henshin.compose.StatusBarRowsCard
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.spa.preference.ComposePreference
 import com.android.settingslib.search.SearchIndexable
-import kotlin.math.roundToInt
 import lineageos.providers.LineageSettings
 
 private object HenshinStatusBarUtils {
@@ -54,9 +52,7 @@ private object HenshinStatusBarUtils {
     const val KEY_TOP_OFFSET_DP = "henshin_sb_padding_top_dp"
     const val KEY_SYSTEM_ICON_SPACING_DP = "henshin_sb_icon_spacing_dp"
     const val KEY_NOTIF_ICON_SPACING_DP = "henshin_sb_notif_spacing_dp"
-
-    const val USE_STYLE_SIDE_PADDING = -1
-    const val DEFAULT_ROW2_HEIGHT_DP = 22
+    const val KEY_CLUSTER_SIZE_DP = "henshin_sb_cluster_size_dp"
 
     const val KEY_ICON_BLACKLIST = "icon_blacklist"
     const val KEY_CLOCK_SECONDS = "clock_seconds"
@@ -107,20 +103,9 @@ class HenshinStatusBarFragment : DashboardFragment() {
     private lateinit var brightnessSlider: ListPreference
     private lateinit var brightnessPosition: ListPreference
     private lateinit var autoBrightness: SwitchPreferenceCompat
-    private lateinit var coloredNotifs: SwitchPreferenceCompat
-    private lateinit var dualBar: SwitchPreferenceCompat
-    private lateinit var unifiedCluster: ListPreference
-    private lateinit var layoutSliders: ComposePreference
     private lateinit var layoutReset: Preference
 
-    private var dualBarEnabledState by mutableStateOf(false)
-    private var row2HeightDpState by mutableIntStateOf(HenshinStatusBarUtils.DEFAULT_ROW2_HEIGHT_DP)
-    private var heightOffsetDpState by mutableIntStateOf(0)
-    private var sidePaddingDpState by mutableIntStateOf(HenshinStatusBarUtils.USE_STYLE_SIDE_PADDING)
-    private var topOffsetDpState by mutableIntStateOf(0)
-    private var systemSpacingDpState by mutableIntStateOf(0)
-    private var notifSpacingDpState by mutableIntStateOf(0)
-    private var currentStyleState by mutableIntStateOf(HenshinStatusBarUtils.STYLE_HENSHIN)
+    private val editor = HenshinStatusBarEditor()
 
     override fun getLogTag() = "HenshinStatusBar"
 
@@ -146,10 +131,6 @@ class HenshinStatusBarFragment : DashboardFragment() {
         brightnessSlider = requireNotNull(findPreference("qs_show_brightness_slider"))
         brightnessPosition = requireNotNull(findPreference("qs_brightness_slider_position"))
         autoBrightness = requireNotNull(findPreference("qs_show_auto_brightness"))
-        coloredNotifs = requireNotNull(findPreference(HenshinStatusBarUtils.KEY_COLORED_NOTIF))
-        dualBar = requireNotNull(findPreference(HenshinStatusBarUtils.KEY_DUAL_BAR))
-        unifiedCluster = requireNotNull(findPreference(HenshinStatusBarUtils.KEY_UNIFIED_CLUSTER))
-        layoutSliders = requireNotNull(findPreference("henshin_status_bar_layout_sliders"))
         layoutReset = requireNotNull(findPreference("henshin_status_bar_layout_reset"))
 
         quickPulldown.setSummaryProvider { pref ->
@@ -182,6 +163,7 @@ class HenshinStatusBarFragment : DashboardFragment() {
             val pos = (newValue as String).toInt()
             LineageSettings.System.putInt(resolver, LineageSettings.System.STATUS_BAR_CLOCK, pos)
             updateClockNote(HenshinStatusBarUtils.statusStyle(resolver), pos)
+            editor.sample = editor.sample.copy(clockPosition = pos)
             true
         }
         clockSeconds.setOnPreferenceChangeListener { _, newValue ->
@@ -190,6 +172,7 @@ class HenshinStatusBarFragment : DashboardFragment() {
                 HenshinStatusBarUtils.KEY_CLOCK_SECONDS,
                 if (newValue as Boolean) 1 else 0,
             )
+            editor.sample = editor.sample.copy(clockSeconds = newValue)
             true
         }
         clockAutoHide.setOnPreferenceChangeListener { _, newValue ->
@@ -220,11 +203,13 @@ class HenshinStatusBarFragment : DashboardFragment() {
             true
         }
         batteryPercent.setOnPreferenceChangeListener { _, newValue ->
+            val percent = (newValue as String).toInt()
             LineageSettings.System.putInt(
                 resolver,
                 LineageSettings.System.STATUS_BAR_SHOW_BATTERY_PERCENT,
-                (newValue as String).toInt(),
+                percent,
             )
+            editor.sample = editor.sample.copy(batteryPercent = percent)
             true
         }
 
@@ -257,197 +242,176 @@ class HenshinStatusBarFragment : DashboardFragment() {
             true
         }
 
-        coloredNotifs.setOnPreferenceChangeListener { _, newValue ->
-            Settings.Secure.putInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_COLORED_NOTIF,
-                if (newValue as Boolean) 1 else 0,
-            )
-            true
-        }
-
-        dualBar.setOnPreferenceChangeListener { _, newValue ->
-            val enabled = newValue as Boolean
-            Settings.Secure.putInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_DUAL_BAR,
-                if (enabled) 1 else 0,
-            )
-            dualBarEnabledState = enabled
-            true
-        }
-
-        unifiedCluster.setOnPreferenceChangeListener { _, newValue ->
-            Settings.Secure.putInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_UNIFIED_CLUSTER,
-                (newValue as String).toInt(),
-            )
-            true
-        }
-
         layoutReset.setOnPreferenceClickListener {
-            Settings.Secure.putInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
-                HenshinStatusBarUtils.DEFAULT_ROW2_HEIGHT_DP,
-            )
-            Settings.Secure.putInt(resolver, HenshinStatusBarUtils.KEY_HEIGHT_OFFSET_DP, 0)
-            Settings.Secure.putInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_SIDE_PADDING_DP,
-                HenshinStatusBarUtils.USE_STYLE_SIDE_PADDING,
-            )
-            Settings.Secure.putInt(resolver, HenshinStatusBarUtils.KEY_TOP_OFFSET_DP, 0)
-            Settings.Secure.putInt(resolver, HenshinStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, 0)
-            Settings.Secure.putInt(resolver, HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, 0)
-            loadLayoutTuningState(resolver)
+            val defaults = StatusBarSample()
+            put(HenshinStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP, defaults.row2HeightDp)
+            put(HenshinStatusBarUtils.KEY_HEIGHT_OFFSET_DP, defaults.heightOffsetDp)
+            put(HenshinStatusBarUtils.KEY_SIDE_PADDING_DP, defaults.sidePaddingDp)
+            put(HenshinStatusBarUtils.KEY_TOP_OFFSET_DP, defaults.topOffsetDp)
+            put(HenshinStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, defaults.iconSpacingDp)
+            put(HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, defaults.notifSpacingDp)
+            editor.guide = null
+            loadSample()
             true
         }
 
-        layoutSliders.setContent {
-            val defaultSideDp =
-                if (currentStyleState == HenshinStatusBarUtils.STYLE_IOS) 6 else 4
-            val sideDisplay =
-                if (sidePaddingDpState == HenshinStatusBarUtils.USE_STYLE_SIDE_PADDING) {
-                    stringResource(R.string.henshin_status_bar_value_default)
-                } else {
-                    stringResource(R.string.henshin_status_bar_value_dp, sidePaddingDpState)
-                }
-            val sideSliderValue =
-                if (sidePaddingDpState == HenshinStatusBarUtils.USE_STYLE_SIDE_PADDING) {
-                    defaultSideDp.toFloat()
-                } else {
-                    sidePaddingDpState.toFloat()
-                }
-            Column(modifier = Modifier.fillMaxWidth()) {
-                if (dualBarEnabledState) {
-                    GlassSliderRow(
-                        title = stringResource(R.string.henshin_status_bar_row2_height_title),
-                        value = stringResource(R.string.henshin_status_bar_value_dp, row2HeightDpState),
-                        from = 16f,
-                        to = 30f,
-                        current = row2HeightDpState.toFloat(),
-                        steps = 13,
-                        onChange = { row2HeightDpState = it.roundToInt() },
-                        onChangeFinished = {
-                            Settings.Secure.putInt(
-                                resolver,
-                                HenshinStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
-                                row2HeightDpState,
-                            )
-                        },
+        card(HenshinStatusBarUtils.KEY_UNIFIED_CLUSTER) {
+            StatusBarClusterCard(
+                editor,
+                onShape = {
+                    put(HenshinStatusBarUtils.KEY_UNIFIED_CLUSTER, it)
+                    editor.sample = editor.sample.copy(cluster = it)
+                    editor.guide = null
+                },
+                onSize = {
+                    put(HenshinStatusBarUtils.KEY_CLUSTER_SIZE_DP, it)
+                    editor.sample = editor.sample.copy(clusterSizeDp = it)
+                    editor.guide = StatusBarGuide.CLUSTER
+                },
+            )
+        }
+        card(HenshinStatusBarUtils.KEY_DUAL_BAR) {
+            StatusBarRowsCard(
+                editor,
+                onDual = {
+                    put(HenshinStatusBarUtils.KEY_DUAL_BAR, if (it) 1 else 0)
+                    editor.sample = editor.sample.copy(dualBar = it)
+                    editor.guide = null
+                },
+                onRow2Height = {
+                    editor.sample = editor.sample.copy(row2HeightDp = it)
+                    editor.guide = StatusBarGuide.ROW_2
+                },
+                // The height of the bar moves every window, so it is saved once.
+                onRow2HeightDone = {
+                    put(
+                        HenshinStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
+                        editor.sample.row2HeightDp,
                     )
-                }
-                GlassSliderRow(
-                    title = stringResource(R.string.henshin_status_bar_height_offset_title),
-                    value = formatSignedDp(heightOffsetDpState),
-                    from = -8f,
-                    to = 16f,
-                    current = heightOffsetDpState.toFloat(),
-                    steps = 23,
-                    onChange = { heightOffsetDpState = it.roundToInt() },
-                    onChangeFinished = {
-                        Settings.Secure.putInt(
-                            resolver,
-                            HenshinStatusBarUtils.KEY_HEIGHT_OFFSET_DP,
-                            heightOffsetDpState,
-                        )
-                    },
-                )
-                GlassSliderRow(
-                    title = stringResource(R.string.henshin_status_bar_side_padding_title),
-                    value = sideDisplay,
-                    from = 0f,
-                    to = 20f,
-                    current = sideSliderValue,
-                    steps = 19,
-                    onChange = {
-                        val next = it.roundToInt()
-                        sidePaddingDpState = next
-                        Settings.Secure.putInt(resolver, HenshinStatusBarUtils.KEY_SIDE_PADDING_DP, next)
-                    },
-                )
-                GlassSliderRow(
-                    title = stringResource(R.string.henshin_status_bar_top_offset_title),
-                    value = formatSignedDp(topOffsetDpState),
-                    from = -4f,
-                    to = 8f,
-                    current = topOffsetDpState.toFloat(),
-                    steps = 11,
-                    onChange = {
-                        val next = it.roundToInt()
-                        topOffsetDpState = next
-                        Settings.Secure.putInt(resolver, HenshinStatusBarUtils.KEY_TOP_OFFSET_DP, next)
-                    },
-                )
-                GlassSliderRow(
-                    title = stringResource(R.string.henshin_status_bar_system_spacing_title),
-                    value = formatSignedDp(systemSpacingDpState),
-                    from = -2f,
-                    to = 8f,
-                    current = systemSpacingDpState.toFloat(),
-                    steps = 9,
-                    onChange = {
-                        val next = it.roundToInt()
-                        systemSpacingDpState = next
-                        Settings.Secure.putInt(
-                            resolver,
-                            HenshinStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP,
-                            next,
-                        )
-                    },
-                )
-                GlassSliderRow(
-                    title = stringResource(R.string.henshin_status_bar_notif_spacing_title),
-                    value = formatSignedDp(notifSpacingDpState),
-                    from = -2f,
-                    to = 8f,
-                    current = notifSpacingDpState.toFloat(),
-                    steps = 9,
-                    onChange = {
-                        val next = it.roundToInt()
-                        notifSpacingDpState = next
-                        Settings.Secure.putInt(
-                            resolver,
-                            HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP,
-                            next,
-                        )
-                    },
-                )
+                },
+            )
+        }
+        card("henshin_status_bar_layout_sliders") {
+            StatusBarLayoutCard(
+                editor,
+                onChange = ::changeMeasure,
+                onHeightDone = {
+                    put(HenshinStatusBarUtils.KEY_HEIGHT_OFFSET_DP, editor.sample.heightOffsetDp)
+                },
+            )
+        }
+        card(HenshinStatusBarUtils.KEY_COLORED_NOTIF) {
+            StatusBarNotificationsCard(editor) {
+                put(HenshinStatusBarUtils.KEY_COLORED_NOTIF, if (it) 1 else 0)
+                editor.sample = editor.sample.copy(coloredNotifs = it)
             }
         }
     }
 
-    @Composable
-    private fun formatSignedDp(value: Int): String =
-        if (value > 0) stringResource(R.string.henshin_status_bar_value_dp_plus, value)
-        else stringResource(R.string.henshin_status_bar_value_dp, value)
+    private fun card(key: String, content: @Composable () -> Unit) {
+        requireNotNull(findPreference<ComposePreference>(key)).setContent(content)
+    }
 
-    private fun loadLayoutTuningState(resolver: ContentResolver) {
-        dualBarEnabledState =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_DUAL_BAR, 0) != 0
-        row2HeightDpState =
-            Settings.Secure.getInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP,
-                HenshinStatusBarUtils.DEFAULT_ROW2_HEIGHT_DP,
+    private fun put(key: String, value: Int) {
+        Settings.Secure.putInt(requireContext().contentResolver, key, value)
+    }
+
+    private fun changeMeasure(guide: StatusBarGuide, value: Int) {
+        val sample = editor.sample
+        editor.guide = guide
+        editor.sample =
+            when (guide) {
+                StatusBarGuide.HEIGHT -> sample.copy(heightOffsetDp = value)
+                StatusBarGuide.TOP -> {
+                    put(HenshinStatusBarUtils.KEY_TOP_OFFSET_DP, value)
+                    sample.copy(topOffsetDp = value)
+                }
+                StatusBarGuide.SIDE -> {
+                    put(HenshinStatusBarUtils.KEY_SIDE_PADDING_DP, value)
+                    sample.copy(sidePaddingDp = value)
+                }
+                StatusBarGuide.ICONS -> {
+                    put(HenshinStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, value)
+                    sample.copy(iconSpacingDp = value)
+                }
+                StatusBarGuide.NOTIFICATIONS -> {
+                    put(HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, value)
+                    sample.copy(notifSpacingDp = value)
+                }
+                StatusBarGuide.CLUSTER,
+                StatusBarGuide.ROW_2 -> sample
+            }
+    }
+
+    /** Reads everything that the pictures show. */
+    private fun loadSample() {
+        val context = requireContext()
+        val resolver = context.contentResolver
+        val density = resources.displayMetrics.density
+        val cutout =
+            context
+                .getSystemService(WindowManager::class.java)
+                ?.currentWindowMetrics
+                ?.windowInsets
+                ?.displayCutout
+        val defaults = StatusBarSample()
+        fun get(key: String, fallback: Int) = Settings.Secure.getInt(resolver, key, fallback)
+        editor.sample =
+            StatusBarSample(
+                style = HenshinStatusBarUtils.statusStyle(resolver),
+                cluster = get(HenshinStatusBarUtils.KEY_UNIFIED_CLUSTER, defaults.cluster),
+                clusterSizeDp =
+                    get(HenshinStatusBarUtils.KEY_CLUSTER_SIZE_DP, defaults.clusterSizeDp)
+                        .coerceIn(
+                            StatusBarSample.MIN_CLUSTER_SIZE_DP,
+                            StatusBarSample.MAX_CLUSTER_SIZE_DP,
+                        ),
+                dualBar = get(HenshinStatusBarUtils.KEY_DUAL_BAR, 0) != 0,
+                row2HeightDp =
+                    get(HenshinStatusBarUtils.KEY_DUAL_ROW2_HEIGHT_DP, defaults.row2HeightDp),
+                heightOffsetDp =
+                    get(HenshinStatusBarUtils.KEY_HEIGHT_OFFSET_DP, defaults.heightOffsetDp),
+                sidePaddingDp =
+                    get(HenshinStatusBarUtils.KEY_SIDE_PADDING_DP, defaults.sidePaddingDp),
+                topOffsetDp = get(HenshinStatusBarUtils.KEY_TOP_OFFSET_DP, defaults.topOffsetDp),
+                iconSpacingDp =
+                    get(HenshinStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, defaults.iconSpacingDp),
+                notifSpacingDp =
+                    get(HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, defaults.notifSpacingDp),
+                coloredNotifs = get(HenshinStatusBarUtils.KEY_COLORED_NOTIF, 0) != 0,
+                clockPosition =
+                    LineageSettings.System.getInt(
+                        resolver,
+                        LineageSettings.System.STATUS_BAR_CLOCK,
+                        HenshinStatusBarUtils.CLOCK_POSITION_LEFT,
+                    ),
+                clockSeconds = get(HenshinStatusBarUtils.KEY_CLOCK_SECONDS, 0) != 0,
+                batteryPercent =
+                    LineageSettings.System.getInt(
+                        resolver,
+                        LineageSettings.System.STATUS_BAR_SHOW_BATTERY_PERCENT,
+                        0,
+                    ),
+                baseHeightDp = SystemBarUtils.getStatusBarHeight(context) / density,
+                cutoutHeightDp = (cutout?.safeInsetTop ?: 0) / density,
+                cutoutInCenter = HenshinStatusBarUtils.hasCenteredCutout(context),
             )
-        heightOffsetDpState =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_HEIGHT_OFFSET_DP, 0)
-        sidePaddingDpState =
-            Settings.Secure.getInt(
-                resolver,
-                HenshinStatusBarUtils.KEY_SIDE_PADDING_DP,
-                HenshinStatusBarUtils.USE_STYLE_SIDE_PADDING,
-            )
-        topOffsetDpState =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_TOP_OFFSET_DP, 0)
-        systemSpacingDpState =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_SYSTEM_ICON_SPACING_DP, 0)
-        notifSpacingDpState =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, 0)
-        dualBar.isChecked = dualBarEnabledState
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View {
+        val list = super.onCreateView(inflater, container, savedInstanceState)
+        // A low window has no room for a preview that stays.
+        if (resources.configuration.screenHeightDp < 480) return list
+        return HenshinPinnedPreview.above(list) { StatusBarPreviewCard(editor) }
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        HenshinPinnedPreview.clipList(view, listView)
     }
 
     override fun onStart() {
@@ -591,15 +555,7 @@ class HenshinStatusBarFragment : DashboardFragment() {
                 1,
             ) != 0
         updateBrightnessDependents(sliderMode)
-        currentStyleState = statusStyle
-        coloredNotifs.isChecked =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_COLORED_NOTIF, 0) != 0
-        unifiedCluster.value =
-            Settings.Secure.getInt(resolver, HenshinStatusBarUtils.KEY_UNIFIED_CLUSTER, 0).toString()
-        unifiedCluster.isEnabled =
-            statusStyle == HenshinStatusBarUtils.STYLE_HENSHIN ||
-                statusStyle == HenshinStatusBarUtils.STYLE_IOS
-        loadLayoutTuningState(resolver)
+        loadSample()
     }
 
     private fun updateClockNote(statusStyle: Int, clockPos: Int) {
