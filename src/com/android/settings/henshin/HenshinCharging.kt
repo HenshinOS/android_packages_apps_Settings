@@ -490,13 +490,9 @@ class HenshinChargingFragment : InstrumentedFragment() {
         val tempTenths = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1)
 
         val bm = ctx.getSystemService(BatteryManager::class.java)
-        val rawCurrent = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: 0
-        val currentMa =
-            when {
-                rawCurrent == 0 || rawCurrent == Int.MIN_VALUE -> 0.0
-                abs(rawCurrent) > 12_000 -> rawCurrent / 1000.0
-                else -> rawCurrent.toDouble()
-            }
+        // In microamperes. There is hardly any current once the battery is full.
+        val rawCurrent =
+            bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: Int.MIN_VALUE
 
         levelView.text = Utils.formatPercentage(level)
         sourceView.text =
@@ -538,19 +534,20 @@ class HenshinChargingFragment : InstrumentedFragment() {
             }
 
         val voltageV = if (voltageMv > 0) voltageMv / 1000.0 else 0.0
-        val absMa = abs(currentMa)
-        val validCurrent = rawCurrent != 0 && rawCurrent != Int.MIN_VALUE && absMa <= 12_000.0
+        val hasCurrent = rawCurrent != Int.MIN_VALUE
+        val absMa = if (hasCurrent) abs(rawCurrent) / 1000.0 else 0.0
         powerView.text =
-            if (voltageV > 0 && validCurrent && absMa >= 1.0 && plugged != 0) {
+            if (voltageV > 0 && hasCurrent && plugged != 0) {
                 String.format(locale, "%.1f W", (absMa * voltageV) / 1000.0)
             } else {
                 "--"
             }
         currentView.text =
-            if (validCurrent) {
-                String.format(locale, "%.0f mA", absMa)
-            } else {
-                "--"
+            when {
+                !hasCurrent -> "--"
+                // There is no room for four digits and the unit.
+                absMa >= 1000 -> String.format(locale, "%.2f A", absMa / 1000.0)
+                else -> String.format(locale, "%.0f mA", absMa)
             }
         voltageView.text =
             if (voltageMv > 0) {
