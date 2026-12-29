@@ -73,6 +73,7 @@ object HenshinIcon {
             "top_level_security" to Spec(R.drawable.henshin_glyph_lock, R.color.henshin_icon_blue),
             "top_level_privacy" to Spec(R.drawable.henshin_glyph_privacy, R.color.henshin_icon_blue),
             "top_level_location" to Spec(R.drawable.henshin_glyph_location, R.color.henshin_icon_blue),
+            "top_level_henshin_rkp" to Spec(R.drawable.henshin_glyph_rkp, R.color.henshin_icon_indigo),
             "top_level_emergency" to Spec(R.drawable.henshin_glyph_emergency, R.color.henshin_icon_red),
             "top_level_about_device" to Spec(R.drawable.henshin_glyph_about, R.color.henshin_icon_gray),
             "top_level_accounts_and_backup" to

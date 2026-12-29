@@ -107,6 +107,7 @@ import com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment;
 import com.android.settings.henshin.HenshinBatteryHealthFragment;
 import com.android.settings.henshin.HenshinBatterySaverFragment;
 import com.android.settings.henshin.HenshinButtonsFragment;
+import com.android.settings.henshin.HenshinRkpFragment;
 import com.android.settings.henshin.HenshinProfilesFragment;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
 import com.android.settings.deviceinfo.legal.ModuleLicensesDashboard;
@@ -423,6 +424,7 @@ public class SettingsGateway {
             HenshinBatteryHealthFragment.class.getName(),
             HenshinBatterySaverFragment.class.getName(),
             HenshinButtonsFragment.class.getName(),
+            HenshinRkpFragment.class.getName(),
             HenshinProfilesFragment.class.getName(),
             BatteryInfoFragment.class.getName(),
             UserAspectRatioDetails.class.getName(),

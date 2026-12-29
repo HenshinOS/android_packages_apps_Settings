@@ -267,6 +267,15 @@
             settings:controller="com.android.settings.location.TopLevelLocationPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.henshin.HenshinRkpFragment"
+            android:icon="@drawable/henshin_glyph_rkp"
+            android:key="top_level_henshin_rkp"
+            android:order="-10"
+            android:title="@string/henshin_rkp_title"
+            android:summary="@string/henshin_rkp_home_summary"
+            settings:highlightableMenuKey="@string/menu_key_security"/>
+
+        <com.android.settings.widget.HomepagePreference
             android:key="top_level_emergency"
             android:title="@string/emergency_settings_preference_title"
             android:summary="@string/emergency_dashboard_summary"
