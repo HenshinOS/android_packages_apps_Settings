@@ -481,7 +481,7 @@
     <string name="henshin_magic_bar_island_always_on_title">Always show Dynamic Island</string>
     <string name="henshin_magic_bar_island_always_on_summary">Keep a sleek idle pill around the camera cutout even when nothing is active</string>
     <string name="henshin_magic_bar_island_length_title">Dynamic Island length</string>
-    <string name="henshin_magic_bar_island_length_default">Default</string>
+    <string name="henshin_magic_bar_island_length_default">+%1$d dp · Default</string>
     <string name="henshin_magic_bar_nowbar_category">Live Notifications surfaces</string>
     <string name="henshin_magic_bar_nb_statusbar_title">Status bar pill</string>
     <string name="henshin_magic_bar_nb_statusbar_summary">Compact live pill next to the clock</string>

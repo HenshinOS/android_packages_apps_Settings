@@ -377,7 +377,7 @@
     <string name="henshin_magic_bar_island_always_on_title">Selalu tampilkan Dynamic Island</string>
     <string name="henshin_magic_bar_island_always_on_summary">Tetap menampilkan pill minimalis di sekitar kamera depan meski tidak ada aktivitas</string>
     <string name="henshin_magic_bar_island_length_title">Panjang Dynamic Island</string>
-    <string name="henshin_magic_bar_island_length_default">Bawaan</string>
+    <string name="henshin_magic_bar_island_length_default">+%1$d dp · Bawaan</string>
     <string name="henshin_magic_bar_nowbar_category">Lokasi Notifikasi Langsung</string>
     <string name="henshin_magic_bar_nb_statusbar_title">Pill di status bar</string>
     <string name="henshin_magic_bar_nb_statusbar_summary">Pill ringkas di samping jam</string>

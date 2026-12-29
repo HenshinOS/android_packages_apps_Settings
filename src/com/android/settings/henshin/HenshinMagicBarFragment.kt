@@ -63,7 +63,7 @@ class HenshinMagicBarFragment : DashboardFragment() {
     private lateinit var chargingCatPref: SwitchPreferenceCompat
     private lateinit var chargingPersistentPref: SwitchPreferenceCompat
 
-    private var islandLengthDpState by mutableIntStateOf(0)
+    private var islandLengthDpState by mutableIntStateOf(DEFAULT_ISLAND_LENGTH_DP)
 
     override fun getPreferenceScreenResId(): Int = R.xml.henshin_magic_bar
 
@@ -117,17 +117,18 @@ class HenshinMagicBarFragment : DashboardFragment() {
         bindSecureSwitch(chargingPersistentPref, KEY_CHARGING_PERSISTENT, false)
 
         islandLengthDpState =
-            Settings.Secure.getInt(resolver, KEY_ISLAND_LENGTH_DP, 0)
+            Settings.Secure.getInt(resolver, KEY_ISLAND_LENGTH_DP, DEFAULT_ISLAND_LENGTH_DP)
                 .coerceIn(MIN_ISLAND_LENGTH_DP, MAX_ISLAND_LENGTH_DP)
         islandLengthPref.setContent {
             Column(modifier = Modifier.fillMaxWidth()) {
                 DynamicIslandLengthPreview(lengthDp = islandLengthDpState)
                 val label =
-                    when {
-                        islandLengthDpState == 0 -> stringResource(R.string.henshin_magic_bar_island_length_default)
-                        islandLengthDpState > 0 -> "+${islandLengthDpState} dp"
-                        else -> "${islandLengthDpState} dp"
-                    }
+                    stringResource(
+                        if (islandLengthDpState == DEFAULT_ISLAND_LENGTH_DP)
+                            R.string.henshin_magic_bar_island_length_default
+                        else R.string.henshin_status_bar_value_dp_plus,
+                        islandLengthDpState,
+                    )
                 GlassSliderRow(
                     title = stringResource(R.string.henshin_magic_bar_island_length_title),
                     value = label,
@@ -208,8 +209,10 @@ class HenshinMagicBarFragment : DashboardFragment() {
         private const val KEY_NB_TEMP_ALWAYS_ON = "henshin_magic_bar_nb_temp_always_on"
         private const val KEY_HIDE_LANDSCAPE = "henshin_magic_bar_hide_landscape"
 
-        private const val MIN_ISLAND_LENGTH_DP = -12
-        private const val MAX_ISLAND_LENGTH_DP = 60
+        // The same values as MagicBarSettings of SystemUI.
+        private const val MIN_ISLAND_LENGTH_DP = 19
+        private const val MAX_ISLAND_LENGTH_DP = 75
+        private const val DEFAULT_ISLAND_LENGTH_DP = 53
 
         private const val MODE_OFF = 0
         private const val MODE_DYNAMIC_ISLAND = 1
@@ -268,8 +271,6 @@ private fun DynamicIslandLengthPreview(lengthDp: Int) {
             val basePillDp = 128.dp
             val maxAllowed = maxWidth.coerceAtLeast(92.dp)
             val pillWidth = (basePillDp + lengthDp.dp).coerceIn(92.dp, maxAllowed)
-            val edgePad =
-                (10f + if (lengthDp < 0) lengthDp * 0.3f else 0f).coerceIn(6f, 10f).dp
             Box(
                 modifier =
                     Modifier.width(pillWidth)
@@ -288,7 +289,7 @@ private fun DynamicIslandLengthPreview(lengthDp: Int) {
                             .border(0.5.dp, Color.White.copy(alpha = 0.12f), CircleShape)
                 )
                 Row(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = edgePad),
+                    modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
