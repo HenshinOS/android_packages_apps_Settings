@@ -690,6 +690,8 @@
     <string name="henshin_btn_three_finger_land_desc">Disable while gaming or watching videos horizontally.</string>
     <string name="henshin_btn_hide_ime">Hide keyboard bottom space</string>
     <string name="henshin_btn_hide_ime_desc">Removes the empty bar under the keyboard so keys sit flush at the bottom.</string>
+    <string name="henshin_ignore_secure_title">Ignore window secure flags</string>
+    <string name="henshin_ignore_secure_desc">Allow screenshots and screen recording in apps that block capture. Sensitive content will be visible.</string>
     <string name="henshin_btn_section_power">Power Button</string>
     <string name="henshin_btn_power_torch">Long-press power for torch</string>
     <string name="henshin_btn_power_torch_desc">Toggle flashlight when holding the power button while screen is off.</string>

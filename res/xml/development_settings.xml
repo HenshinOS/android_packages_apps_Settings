@@ -612,6 +612,11 @@
             android:title="@string/disable_screen_share_protections_for_apps_and_notifications"
             android:summary="@string/disable_screen_share_protections_for_apps_and_notifications_summary" />
 
+        <SwitchPreferenceCompat
+            android:key="henshin_ignore_secure_flags"
+            android:title="@string/henshin_ignore_secure_title"
+            android:summary="@string/henshin_ignore_secure_desc" />
+
         <Preference
             android:key="asst_importance_reset"
             android:title="@string/asst_importance_reset_title"

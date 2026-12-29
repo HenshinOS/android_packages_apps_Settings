@@ -46,6 +46,8 @@ class HenshinButtonsFragment : InstrumentedFragment() {
     private lateinit var to300: TextView
 
     private var glassObserver: ContentObserver? = null
+    private var secureObserver: ContentObserver? = null
+    private var ignoreSecureSwitch: HenshinLiquidSwitch? = null
 
     override fun getMetricsCategory(): Int = SettingsEnums.SETTINGS_SYSTEM_CATEGORY
 
@@ -86,12 +88,39 @@ class HenshinButtonsFragment : InstrumentedFragment() {
             }
         }
 
+        val handler = Handler(Looper.getMainLooper())
+        secureObserver =
+            object : ContentObserver(handler) {
+                override fun onChange(selfChange: Boolean) {
+                    val ctx = context ?: return
+                    val enabled =
+                        Settings.Secure.getInt(
+                            ctx.contentResolver,
+                            Settings.Secure.DISABLE_SECURE_WINDOWS,
+                            0,
+                        ) != 0
+                    ignoreSecureSwitch?.let { sw ->
+                        if (sw.isChecked != enabled) {
+                            sw.isChecked = enabled
+                        }
+                    }
+                }
+            }
+        requireContext().contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(Settings.Secure.DISABLE_SECURE_WINDOWS),
+            false,
+            secureObserver!!,
+        )
+
         renderAll()
     }
 
     override fun onDestroyView() {
         glassObserver?.let { context?.contentResolver?.unregisterContentObserver(it) }
         glassObserver = null
+        secureObserver?.let { context?.contentResolver?.unregisterContentObserver(it) }
+        secureObserver = null
+        ignoreSecureSwitch = null
         super.onDestroyView()
     }
 
@@ -133,6 +162,20 @@ class HenshinButtonsFragment : InstrumentedFragment() {
         ) { next ->
             Settings.Secure.putInt(cr, KEY_HIDE_IME_SPACE, if (next) 1 else 0)
         }
+        ignoreSecureSwitch =
+            addSwitchRow(
+                inflater,
+                gesturesCard,
+                R.string.henshin_ignore_secure_title,
+                R.string.henshin_ignore_secure_desc,
+                Settings.Secure.getInt(cr, Settings.Secure.DISABLE_SECURE_WINDOWS, 0) != 0,
+            ) { next ->
+                Settings.Secure.putInt(
+                    cr,
+                    Settings.Secure.DISABLE_SECURE_WINDOWS,
+                    if (next) 1 else 0,
+                )
+            }
 
         // Power Button Card
         powerTorchSlot.removeAllViews()
@@ -214,7 +257,7 @@ class HenshinButtonsFragment : InstrumentedFragment() {
         descRes: Int,
         checked: Boolean,
         onToggle: (Boolean) -> Unit,
-    ) {
+    ): HenshinLiquidSwitch {
         val row = inflater.inflate(R.layout.henshin_battery_saver_rule_row, container, false)
         row.findViewById<TextView>(R.id.bs_rule_title).setText(titleRes)
         row.findViewById<TextView>(R.id.bs_rule_desc).setText(descRes)
@@ -227,6 +270,7 @@ class HenshinButtonsFragment : InstrumentedFragment() {
             onToggle(next)
         }
         container.addView(row)
+        return sw
     }
 
     private fun renderTimeoutChips() {

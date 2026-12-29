@@ -585,6 +585,8 @@
     <string name="henshin_btn_three_finger_land_desc">Matikan agar tidak salah sentuh saat bermain game atau menonton.</string>
     <string name="henshin_btn_hide_ime">Sembunyikan ruang bawah keyboard</string>
     <string name="henshin_btn_hide_ime_desc">Hapus bar kosong di bawah keyboard agar tombol penuh sampai bawah layar.</string>
+    <string name="henshin_ignore_secure_title">Abaikan flag layar aman</string>
+    <string name="henshin_ignore_secure_desc">Izinkan screenshot dan rekam layar di aplikasi yang memblokir tangkapan. Konten sensitif akan terlihat.</string>
     <string name="henshin_btn_section_power">Tombol Daya</string>
     <string name="henshin_btn_power_torch">Tahan daya untuk senter</string>
     <string name="henshin_btn_power_torch_desc">Nyalakan/matikan senter saat menahan tombol daya ketika layar mati.</string>
