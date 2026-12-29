@@ -10,6 +10,7 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.os.BatteryManager
 import android.os.Bundle
+import android.os.SystemClock
 import android.text.format.DateFormat
 import android.view.LayoutInflater
 import android.view.View
@@ -314,7 +315,7 @@ class HenshinAuroraBatteryFragment : InstrumentedFragment() {
 
         metricActiveView.text = formatShortDuration(day.screenActiveMs, showZero = day.screenActiveMs > 0 || day.usagePercent != null)
         metricIdleView.text = formatShortDuration(day.screenIdleMs, showZero = day.screenIdleMs > 0 || day.usagePercent != null)
-        metricChargeView.text = formatShortDuration(day.chargingMs, showZero = day.chargingMs > 0)
+        metricChargeView.text = formatShortDuration(day.chargingMs, showZero = day.usagePercent != null)
     }
 
     private fun renderApps() {
@@ -431,10 +432,8 @@ class HenshinAuroraBatteryFragment : InstrumentedFragment() {
         val batteryIntent = com.android.settingslib.fuelgauge.BatteryUtils.getBatteryIntent(context)
         val liveLevel = batteryIntent?.let { com.android.settingslib.Utils.getBatteryLevel(it) }
         val status = batteryIntent?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
-        val plugged = batteryIntent?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
-        val isCurrentlyCharging =
-            status == BatteryManager.BATTERY_STATUS_CHARGING ||
-                (status == BatteryManager.BATTERY_STATUS_FULL && plugged != 0)
+        // A full battery on its charger no longer charges.
+        val isCurrentlyCharging = status == BatteryManager.BATTERY_STATUS_CHARGING
 
         val levels = buildList {
             recordedEvents.forEach {
@@ -479,7 +478,13 @@ class HenshinAuroraBatteryFragment : InstrumentedFragment() {
                 )
                 .filter { it.timestamp in 1..nowMs }
                 .sortedBy { it.timestamp }
-        val chargeWindows = buildChargeWindows(chargeEvents, isCurrentlyCharging, nowMs)
+        val recordedSinceMs =
+            maxOf(
+                nowMs - SystemClock.elapsedRealtime(),
+                recordedEvents.firstOrNull()?.timestamp ?: nowMs,
+            )
+        val chargeWindows =
+            buildChargeWindows(chargeEvents, isCurrentlyCharging, recordedSinceMs, nowMs)
 
         // 4. Load app/system breakdown and BatteryLevelData (for screen-on fallback).
         val (apps, batteryDiffScreenOnMs) = loadAppsAndScreenOn(context, nowMs)
@@ -719,6 +724,7 @@ class HenshinAuroraBatteryFragment : InstrumentedFragment() {
     private fun buildChargeWindows(
         events: List<BatteryEvent>,
         isCurrentlyCharging: Boolean,
+        recordedSinceMs: Long,
         nowMs: Long,
     ): List<ChargeWindow> {
         val result = mutableListOf<ChargeWindow>()
@@ -743,8 +749,13 @@ class HenshinAuroraBatteryFragment : InstrumentedFragment() {
         if (trailing != null && nowMs > trailing) {
             result += ChargeWindow(trailing, nowMs)
         } else if (isCurrentlyCharging) {
-            // If currently plugged in without a stored POWER_CONNECTED event yet, mark current slot.
-            result += ChargeWindow((nowMs - 5 * MINUTE_MS).coerceAtLeast(0L), nowMs)
+            // It was connected before anything was recorded, such as while the device was off. If
+            // it was full since, nothing says when it began to charge again.
+            val last = events.lastOrNull()
+            if (last?.type != BatteryEventType.FULL_CHARGED) {
+                val start = maxOf(recordedSinceMs, last?.timestamp ?: 0L)
+                if (nowMs > start) result += ChargeWindow(start, nowMs)
+            }
         }
         return result
     }
