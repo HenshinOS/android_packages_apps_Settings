@@ -436,6 +436,8 @@
     <string name="henshin_panel_material">Panel material</string>
     <string name="henshin_material_solid">Solid</string>
     <string name="henshin_controls_shape">Corners</string>
+    <string name="henshin_corners_qs">Control center / QS</string>
+    <string name="henshin_corners_settings">Settings cards</string>
     <string name="henshin_controls_square">Square</string>
     <string name="henshin_controls_round">Round</string>
     <string name="henshin_status_bar_notif_category">Notification icons</string>

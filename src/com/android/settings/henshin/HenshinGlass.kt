@@ -132,12 +132,14 @@ private fun GlassContent(
     val dark = isSystemInDarkTheme()
     val glassStyle = remember(source) { mutableStateOf(HenshinGlassFragment.readStyle(source.context)) }
     val solidMode = remember(source) { mutableStateOf(HenshinCardMaterial.isSolid(source.context)) }
+    val cardCorner = remember(source) { mutableStateOf(HenshinControlsShape.readCard(source.context)) }
     DisposableEffect(source) {
         val resolver = source.context.contentResolver
         val preferences = HenshinGlassIntensity.preferences(source.context)
         val listener: (() -> Unit) = {
             glassStyle.value = HenshinGlassFragment.readStyle(source.context)
             solidMode.value = HenshinCardMaterial.isSolid(source.context)
+            cardCorner.value = HenshinControlsShape.readCard(source.context)
         }
         val preferenceListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -155,6 +157,7 @@ private fun GlassContent(
         preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
         resolver.registerContentObserver(Settings.Secure.getUriFor(GlassStyle.KEY), false, settingListener)
         resolver.registerContentObserver(Settings.Secure.getUriFor(HenshinCardMaterial.MATERIAL_KEY), false, settingListener)
+        resolver.registerContentObserver(Settings.Secure.getUriFor(HenshinControlsShape.CARD_KEY), false, settingListener)
         onDispose {
             preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener)
             resolver.unregisterContentObserver(settingListener)
@@ -197,7 +200,7 @@ private fun GlassContent(
                     positioned.background(colorResource(R.color.henshin_bg))
                 HenshinGlass.Style.SEARCH,
                 HenshinGlass.Style.FIELD -> {
-                    val solidShape = RoundedCornerShape(HenshinGlassIntensity.corner(styleNow.corner))
+                    val solidShape = RoundedCornerShape(HenshinControlsShape.corner(cardCorner.value).dp)
                     positioned
                         .shadow(elevation = if (dark) 6.dp else 4.dp, shape = solidShape, clip = false)
                         .clip(solidShape)
@@ -209,7 +212,7 @@ private fun GlassContent(
             HenshinGlass.Style.SEARCH,
             HenshinGlass.Style.FIELD -> {
                 val field = style == HenshinGlass.Style.FIELD
-                val shape = RoundedRectangle(HenshinGlassIntensity.corner(styleNow.corner))
+                val shape = RoundedRectangle(HenshinControlsShape.corner(cardCorner.value).dp)
                 val rawSurface =
                     styleNow.surfaceColor?.let { Color(it) }
                         ?: if (field)
@@ -306,7 +309,7 @@ private fun GlassContent(
                                     ),
                                 cornerRadius =
                                     androidx.compose.ui.geometry.CornerRadius(
-                                        HenshinGlassIntensity.corner(styleNow.corner).toPx()
+                                        HenshinControlsShape.corner(cardCorner.value).dp.toPx()
                                     ),
                                 style = androidx.compose.ui.graphics.drawscope.Stroke(line),
                             )

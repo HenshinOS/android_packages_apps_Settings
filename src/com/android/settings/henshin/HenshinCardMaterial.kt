@@ -38,10 +38,10 @@ object HenshinCardMaterial {
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
 
-    /** Matches SystemUI and HenshinGlass.kt (`8dp -> 26dp -> 40dp` curve). */
-    fun cornerRadiusPx(context: Context, style: GlassStyle): Float {
+    /** Controlled by Appearance > Corners > Settings cards (`8dp -> 26dp -> 40dp`). */
+    fun cornerRadiusPx(context: Context): Float {
         val density = context.resources.displayMetrics.density
-        return HenshinGlassIntensity.corner(style.corner).value * density
+        return HenshinControlsShape.corner(HenshinControlsShape.readCard(context)) * density
     }
 
     /**
@@ -119,11 +119,7 @@ object HenshinCardMaterial {
         val style = HenshinGlassFragment.readStyle(context)
         val dark = isDark(context)
         val density = context.resources.displayMetrics.density
-        val cornerPx = if (solid) {
-            context.resources.getDimension(R.dimen.settingslib_preference_corner_radius)
-        } else {
-            cornerRadiusPx(context, style)
-        }
+        val cornerPx = cornerRadiusPx(context)
         val fillColor = surfaceColor(context, style, solid)
 
         if (solid) {
@@ -208,6 +204,7 @@ object HenshinCardMaterial {
         cr.registerContentObserver(Settings.Secure.getUriFor(GlassStyle.KEY), false, observer)
         cr.registerContentObserver(Settings.Secure.getUriFor(MATERIAL_KEY), false, observer)
         cr.registerContentObserver(Settings.Secure.getUriFor(SHARED_INTENSITY_KEY), false, observer)
+        cr.registerContentObserver(Settings.Secure.getUriFor(HenshinControlsShape.CARD_KEY), false, observer)
         return observer
     }
 

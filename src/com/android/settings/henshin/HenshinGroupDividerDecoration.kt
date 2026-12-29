@@ -243,9 +243,7 @@ class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView
         }
     }
 
-    private fun activeCornerPx(): Float =
-        if (solid) context.resources.getDimension(R.dimen.settingslib_preference_corner_radius)
-        else HenshinCardMaterial.cornerRadiusPx(context, glassStyle)
+    private fun activeCornerPx(): Float = HenshinCardMaterial.cornerRadiusPx(context)
 
     override fun onDraw(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
         ensureObserved(parent)

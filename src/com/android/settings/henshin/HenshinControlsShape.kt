@@ -19,16 +19,19 @@ import android.provider.Settings
 import android.util.AttributeSet
 import android.view.View
 import android.widget.SeekBar
+import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settings.system.ShadePanelsPreferenceController
 
-/** How square or round the blocks of the control center are. */
+/** How square or round the blocks of the control center and Settings cards are. */
 object HenshinControlsShape {
     /** SystemUI reads it. */
-    private const val KEY = "henshin_controls_corner"
-    private const val DEFAULT = 50
+    const val KEY = "henshin_controls_corner"
+    /** Settings and SettingsIntelligence read it. */
+    const val CARD_KEY = "henshin_settings_card_corner"
+    const val DEFAULT = 50
 
     fun read(context: Context) =
         Settings.Secure.getInt(context.contentResolver, KEY, DEFAULT).coerceIn(0, 100)
@@ -37,17 +40,30 @@ object HenshinControlsShape {
         Settings.Secure.putInt(context.contentResolver, KEY, value.coerceIn(0, 100))
     }
 
-    /** The corner in dp, like HenshinGlass of SystemUI. */
+    fun readCard(context: Context) =
+        Settings.Secure.getInt(context.contentResolver, CARD_KEY, DEFAULT).coerceIn(0, 100)
+
+    fun saveCard(context: Context, value: Int) {
+        Settings.Secure.putInt(context.contentResolver, CARD_KEY, value.coerceIn(0, 100))
+    }
+
+    /** The corner in dp, matching HenshinGlass of SystemUI (`8dp -> 26dp -> 40dp`). */
     fun corner(value: Int) =
-        if (value < 50) 8f + 18f * value / 50 else 26f + 14f * (value - 50) / 50
+        if (value < 50) 8f + 18f * value / 50f else 26f + 14f * (value - 50) / 50f
 }
 
-/** The sample follows the finger, and the control center takes the shape when it is lifted. */
+/**
+ * Appearance > Corners card: independent sliders and live previews for Control center / QS
+ * blocks (`henshin_controls_corner`) and Settings cards (`henshin_settings_card_corner`).
+ */
 class HenshinControlsShapePreference(context: Context, attrs: AttributeSet) :
     Preference(context, attrs) {
     private val observer =
         object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) = updateVisibility()
+            override fun onChange(selfChange: Boolean) {
+                updateVisibility()
+                notifyChanged()
+            }
         }
 
     init {
@@ -57,12 +73,14 @@ class HenshinControlsShapePreference(context: Context, attrs: AttributeSet) :
         updateVisibility()
     }
 
-    /** The style of Android has its own shapes. */
+    private fun isQsCornerVisible(): Boolean =
+        ShadePanelsPreferenceController.isDualShadeAvailable(context) &&
+            Settings.Secure.getInt(context.contentResolver, HenshinControlsPreference.STYLE, 0) == 0
+
+    /** Always visible so Settings card corners can be adjusted on every device. */
     private fun updateVisibility() {
-        isVisible =
-            ShadePanelsPreferenceController.isDualShadeAvailable(context) &&
-                Settings.Secure.getInt(context.contentResolver, HenshinControlsPreference.STYLE, 0) == 0
-        parent?.isVisible = isVisible
+        isVisible = true
+        parent?.isVisible = true
     }
 
     override fun onAttached() {
@@ -79,11 +97,16 @@ class HenshinControlsShapePreference(context: Context, attrs: AttributeSet) :
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
+        val qsSection = holder.findViewById(R.id.henshin_qs_shape_section)
+        qsSection?.visibility = if (isQsCornerVisible()) View.VISIBLE else View.GONE
+
         val bar = holder.findViewById(R.id.henshin_shape_slider) as SeekBar
         val sample = holder.findViewById(R.id.henshin_shape_sample) as HenshinShapeSample
+        val qsValue = holder.findViewById(R.id.henshin_shape_value) as TextView
         bar.setOnSeekBarChangeListener(null)
         bar.progress = HenshinControlsShape.read(context)
         sample.value = bar.progress
+        qsValue.text = "${bar.progress}%"
         bar.setOnSeekBarChangeListener(
             object : SeekBar.OnSeekBarChangeListener {
                 private var isHeld = false
@@ -99,8 +122,36 @@ class HenshinControlsShapePreference(context: Context, attrs: AttributeSet) :
 
                 override fun onProgressChanged(view: SeekBar, progress: Int, fromUser: Boolean) {
                     sample.value = progress
-                    // Keys and accessibility services do not hold the bar.
+                    qsValue.text = "$progress%"
                     if (fromUser && !isHeld) HenshinControlsShape.save(context, progress)
+                }
+            }
+        )
+
+        val cardBar = holder.findViewById(R.id.henshin_card_shape_slider) as SeekBar
+        val cardSample = holder.findViewById(R.id.henshin_card_shape_sample) as HenshinCardShapeSample
+        val cardValue = holder.findViewById(R.id.henshin_card_shape_value) as TextView
+        cardBar.setOnSeekBarChangeListener(null)
+        cardBar.progress = HenshinControlsShape.readCard(context)
+        cardSample.value = cardBar.progress
+        cardValue.text = "${cardBar.progress}%"
+        cardBar.setOnSeekBarChangeListener(
+            object : SeekBar.OnSeekBarChangeListener {
+                private var isHeld = false
+
+                override fun onStartTrackingTouch(view: SeekBar) {
+                    isHeld = true
+                }
+
+                override fun onStopTrackingTouch(view: SeekBar) {
+                    isHeld = false
+                    HenshinControlsShape.saveCard(context, view.progress)
+                }
+
+                override fun onProgressChanged(view: SeekBar, progress: Int, fromUser: Boolean) {
+                    cardSample.value = progress
+                    cardValue.text = "$progress%"
+                    if (fromUser && !isHeld) HenshinControlsShape.saveCard(context, progress)
                 }
             }
         )
@@ -193,5 +244,105 @@ class HenshinShapeSample(context: Context, attrs: AttributeSet) : View(context, 
         const val SLIM = 32f
         const val CARD = 112f
         const val SUN = 0xFFF2A33A.toInt()
+    }
+}
+
+/** Mini preview of grouped Settings cards and search pill responding to [value] (0..100). */
+class HenshinCardShapeSample(context: Context, attrs: AttributeSet) : View(context, attrs) {
+    var value = 50
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    private val ink = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val stroke =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1f
+        }
+    private val mask = Path()
+    private val bgColor = context.getColor(R.color.henshin_bg)
+    private val cardColor = context.getColor(R.color.henshin_card)
+    private val sepColor = context.getColor(R.color.henshin_separator)
+    private val labelColor = context.getColor(R.color.henshin_label)
+    private val detailColor = context.getColor(R.color.henshin_detail)
+    private val blue = context.getColor(R.color.henshin_icon_blue)
+    private val green = context.getColor(R.color.henshin_switch_on)
+    private val orange = 0xFFFF9500.toInt()
+
+    override fun onDraw(canvas: Canvas) {
+        val density = resources.displayMetrics.density
+        canvas.scale(density, density)
+        val w = width / density
+        val h = height / density
+
+        mask.rewind()
+        mask.addRoundRect(0f, 0f, w, h, 20f, 20f, Path.Direction.CW)
+        canvas.clipPath(mask)
+
+        ink.color = bgColor
+        canvas.drawPaint(ink)
+
+        val corner = HenshinControlsShape.corner(value) * 0.72f
+        val padX = 16f
+        val cardW = w - padX * 2f
+
+        // Grouped 2-row card preview
+        val cardTop = 12f
+        val rowH = 32f
+        val cardH = rowH * 2f
+        val rCard = minOf(corner, cardW / 2f, cardH / 2f)
+        ink.color = cardColor
+        canvas.drawRoundRect(padX, cardTop, padX + cardW, cardTop + cardH, rCard, rCard, ink)
+        stroke.color = sepColor
+        canvas.drawRoundRect(padX + 0.5f, cardTop + 0.5f, padX + cardW - 0.5f, cardTop + cardH - 0.5f, rCard, rCard, stroke)
+
+        // Internal hairline divider
+        ink.color = sepColor
+        canvas.drawRect(padX + 46f, cardTop + rowH - 0.4f, padX + cardW, cardTop + rowH + 0.4f, ink)
+
+        val iconColors = intArrayOf(orange, blue)
+        val barWidths = floatArrayOf(cardW * 0.34f, cardW * 0.24f)
+        for (i in 0..1) {
+            val cy = cardTop + rowH * i + rowH / 2f
+            val iconSize = 18f
+            ink.color = iconColors[i]
+            canvas.drawRoundRect(padX + 14f, cy - iconSize / 2f, padX + 14f + iconSize, cy + iconSize / 2f, 5f, 5f, ink)
+            ink.color = labelColor
+            canvas.globalAlphaBar(padX + 46f, cy - 3.5f, barWidths[i], 7f, 0.78f)
+            if (i == 0) {
+                ink.color = green
+                canvas.drawRoundRect(padX + cardW - 38f, cy - 8f, padX + cardW - 14f, cy + 8f, 8f, 8f, ink)
+                ink.color = 0xFFFFFFFF.toInt()
+                canvas.drawCircle(padX + cardW - 22f, cy, 6.2f, ink)
+            } else {
+                ink.color = detailColor
+                canvas.globalAlphaBar(padX + cardW - 44f, cy - 3f, 24f, 6f, 0.55f)
+            }
+        }
+
+        // Mini search pill preview below card
+        val barTop = cardTop + cardH + 10f
+        val barH = 26f
+        val rBar = minOf(corner, cardW / 2f, barH / 2f)
+        ink.color = cardColor
+        canvas.drawRoundRect(padX, barTop, padX + cardW, barTop + barH, rBar, rBar, ink)
+        stroke.color = sepColor
+        canvas.drawRoundRect(padX + 0.5f, barTop + 0.5f, padX + cardW - 0.5f, barTop + barH - 0.5f, rBar, rBar, stroke)
+        ink.color = detailColor
+        ink.style = Paint.Style.STROKE
+        ink.strokeWidth = 1.6f
+        canvas.drawCircle(padX + 16f, barTop + barH / 2f - 1f, 4.2f, ink)
+        canvas.drawLine(padX + 19f, barTop + barH / 2f + 2f, padX + 22f, barTop + barH / 2f + 5f, ink)
+        ink.style = Paint.Style.FILL
+        canvas.globalAlphaBar(padX + 30f, barTop + barH / 2f - 3f, cardW * 0.28f, 6f, 0.45f)
+    }
+
+    private fun Canvas.globalAlphaBar(x: Float, y: Float, w: Float, h: Float, factor: Float) {
+        val old = ink.alpha
+        ink.alpha = (old * factor).toInt().coerceIn(0, 255)
+        drawRoundRect(x, y, x + w, y + h, h / 2f, h / 2f, ink)
+        ink.alpha = old
     }
 }

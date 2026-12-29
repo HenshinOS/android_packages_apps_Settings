@@ -220,7 +220,7 @@ private fun GlassSample(
             animationSpec = spring(stiffness = style.stiffness, dampingRatio = style.damping),
             label = "glassSink",
         )
-    val corner = HenshinGlassIntensity.corner(style.corner)
+    val corner = com.android.settings.henshin.HenshinControlsShape.corner(com.android.settings.henshin.HenshinControlsShape.readCard(androidx.compose.ui.platform.LocalContext.current)).dp
     val tileShape = RoundedRectangle(corner)
     val pillShape = RoundedRectangle(24.dp)
     val surface = MaterialTheme.colorScheme.surface
@@ -475,15 +475,6 @@ private fun DrawScope.drawScene(night: Boolean, grid: Boolean) {
 fun GlassShapeCard(editor: HenshinGlassEditor) {
     val style = editor.style
     HenshinCategory {
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_corner),
-            value = style.corner.toString(),
-            from = 0f,
-            to = 100f,
-            current = style.corner.toFloat(),
-            steps = 99,
-            onChange = { editor.style = style.copy(corner = it.roundToInt()) },
-        )
         GlassSliderRow(
             title = stringResource(R.string.henshin_glass_blur),
             value = style.blur.dpText(),
