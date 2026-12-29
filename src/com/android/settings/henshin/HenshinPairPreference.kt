@@ -213,6 +213,9 @@ internal abstract class HenshinPhonePreview(context: Context) : HenshinPreviewDr
     protected val accent = context.getColor(R.color.henshin_icon_blue)
     protected val glass = if (isDark) 0xB31C1C1E.toInt() else 0xB3FFFFFF.toInt()
     protected val card = if (isDark) 0xFF3A3A3C.toInt() else Color.WHITE
+    /** What is on in the control center of HenshinOS, and what is off behind it. */
+    protected val on = Color.WHITE
+    protected val idle = if (isDark) card else 0xFFBCC6D7.toInt()
     protected val text = if (isDark) 0xFFC7C7CC.toInt() else 0xFF8E8E93.toInt()
     private val gradient =
         LinearGradient(
@@ -267,10 +270,10 @@ internal class HenshinPanelsPreview(context: Context, private val isCombined: Bo
             for (i in 0..3) notification(canvas, 10f, 14f + 18f * i, 42f)
             canvas.box(50f, 9f, 90f, 90f, 10f, glass)
             controls(canvas, 54.5f, 14f, 2)
-            canvas.box(54.5f, 50f, 68f, 84f, 5f, card)
-            canvas.box(54.5f, 67f, 68f, 84f, 5f, accent)
-            canvas.box(72f, 50f, 85.5f, 84f, 5f, card)
-            canvas.box(72f, 60f, 85.5f, 84f, 5f, accent)
+            canvas.box(54.5f, 50f, 68f, 84f, 5f, idle)
+            canvas.box(54.5f, 67f, 68f, 84f, 5f, on)
+            canvas.box(72f, 50f, 85.5f, 84f, 5f, idle)
+            canvas.box(72f, 60f, 85.5f, 84f, 5f, on)
         }
     }
 
@@ -280,7 +283,7 @@ internal class HenshinPanelsPreview(context: Context, private val isCombined: Bo
             val x = left + step * column
             val y = top + step * row
             val isOn = (row + column) % 3 == 0
-            canvas.box(x, y, x + 13.5f, y + 13.5f, 6.75f, if (isOn) accent else card)
+            canvas.box(x, y, x + 13.5f, y + 13.5f, 6.75f, if (isOn) on else idle)
         }
     }
 
@@ -312,10 +315,10 @@ internal class HenshinControlsPreview(context: Context, private val isAndroid: B
         } else {
             for (column in 0..1) {
                 val x = 14f + 12.5f * column
-                canvas.box(x, 17f, x + 9f, 68.5f, 4.5f, card)
+                canvas.box(x, 17f, x + 9f, 68.5f, 4.5f, idle)
                 canvas.save()
                 canvas.clipRect(x, 33f + 12f * column, x + 9f, 68.5f)
-                canvas.box(x, 17f, x + 9f, 68.5f, 4.5f, if (column == 0) SUN else accent)
+                canvas.box(x, 17f, x + 9f, 68.5f, 4.5f, on)
                 canvas.restore()
             }
             canvas.box(39f, 17f, 82f, 50f, 6f, card)
@@ -330,13 +333,9 @@ internal class HenshinControlsPreview(context: Context, private val isAndroid: B
             for (row in 0..1) for (column in 0..3) {
                 val x = 14f + 17.83f * column
                 val y = 72.5f + 18f * row
-                canvas.box(x, y, x + 14.5f, y + 14.5f, 6f, if (row + column == 1) accent else card)
+                canvas.box(x, y, x + 14.5f, y + 14.5f, 6f, if (row + column == 1) on else idle)
             }
         }
-    }
-
-    private companion object {
-        const val SUN = 0xFFF2A33A.toInt()
     }
 }
 
@@ -346,6 +345,7 @@ internal class HenshinMaterialPreview(context: Context, private val isSolid: Boo
     private val block =
         if (isSolid) if (isDark) 0xFF222934.toInt() else Color.WHITE
         else if (isDark) 0x4DFFFFFF else 0x80FFFFFF.toInt()
+    private val off = if (isDark) block else if (isSolid) idle else 0x3355647E
     private val line = if (isDark) 0x66FFFFFF else 0xE6FFFFFF.toInt()
     private val ground = if (isDark) 0xDB07090D.toInt() else 0xE0E3E8F0.toInt()
 
@@ -359,12 +359,12 @@ internal class HenshinMaterialPreview(context: Context, private val isSolid: Boo
         for (i in 0..3) {
             val x = 49.5f + 18.3f * (i % 2)
             val y = 16f + 18.3f * (i / 2)
-            canvas.block(x, y, x + 15.2f, y + 15.2f, 7.6f, if (i == 1) accent else block)
+            canvas.block(x, y, x + 15.2f, y + 15.2f, 7.6f, if (i == 1) on else off)
         }
-        canvas.block(13f, 54f, 83f, 66f, 6f, block)
+        canvas.block(13f, 54f, 83f, 66f, 6f, off)
         canvas.save()
         canvas.clipRect(13f, 54f, 55f, 66f)
-        canvas.box(13f, 54f, 83f, 66f, 6f, accent)
+        canvas.box(13f, 54f, 83f, 66f, 6f, on)
         canvas.restore()
         for (i in 0..1) {
             val y = 71f + 22f * i

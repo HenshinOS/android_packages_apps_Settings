@@ -173,6 +173,8 @@ class HenshinShapeSample(context: Context, attrs: AttributeSet) : View(context, 
     private val mask = Path()
     private val accent = context.getColor(R.color.henshin_icon_blue)
     private val glass = if (isDark) 0x4DFFFFFF else 0xA6FFFFFF.toInt()
+    /** Behind what is white while it is on, as in SystemUI. */
+    private val idle = if (isDark) glass else 0x3355647E
     private val soft = if (isDark) 0x40FFFFFF else 0x29000000
     private val text = if (isDark) 0xE6FFFFFF.toInt() else 0xB3000000.toInt()
     private var gradient: Shader? = null
@@ -210,10 +212,10 @@ class HenshinShapeSample(context: Context, attrs: AttributeSet) : View(context, 
         for (i in 0..1) {
             val x = left + i * (SLIM + GAP)
             val bottom = top + 2 * TILE + GAP
-            canvas.box(x, top, SLIM, bottom - top, corner, glass)
+            canvas.box(x, top, SLIM, bottom - top, corner, idle)
             canvas.save()
             canvas.clipRect(x, top + 30f + 26f * i, x + SLIM, bottom)
-            canvas.box(x, top, SLIM, bottom - top, corner, if (i == 0) SUN else accent)
+            canvas.box(x, top, SLIM, bottom - top, corner, ON)
             canvas.restore()
         }
         val card = left + 2 * (SLIM + GAP)
@@ -227,7 +229,7 @@ class HenshinShapeSample(context: Context, attrs: AttributeSet) : View(context, 
         for (i in 0..3) {
             val x = card + CARD + GAP + i % 2 * (TILE + GAP)
             val y = top + i / 2 * (TILE + GAP)
-            canvas.box(x, y, TILE, TILE, corner, if (i == 1) accent else glass)
+            canvas.box(x, y, TILE, TILE, corner, if (i == 1) ON else idle)
         }
     }
 
@@ -243,7 +245,7 @@ class HenshinShapeSample(context: Context, attrs: AttributeSet) : View(context, 
         const val TILE = 48f
         const val SLIM = 32f
         const val CARD = 112f
-        const val SUN = 0xFFF2A33A.toInt()
+        const val ON = 0xFFFFFFFF.toInt()
     }
 }
 
