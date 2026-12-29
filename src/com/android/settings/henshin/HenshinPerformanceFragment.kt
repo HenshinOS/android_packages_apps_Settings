@@ -39,6 +39,7 @@ import com.android.settings.henshin.compose.GlassChoiceRow
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.spa.preference.ComposePreference
 import com.android.settingslib.search.SearchIndexable
+import java.io.File
 import java.util.Locale
 
 /**
@@ -52,6 +53,7 @@ class HenshinPerformanceFragment : DashboardFragment() {
     private var perfMode by mutableIntStateOf(MODE_BALANCED)
     private var fasEnabled by mutableStateOf(false)
     private var batteryTempC by mutableStateOf("-")
+    private var fasTier by mutableStateOf("")
 
     private lateinit var fasSwitch: SwitchPreferenceCompat
     private lateinit var fasAppsPref: Preference
@@ -102,10 +104,12 @@ class HenshinPerformanceFragment : DashboardFragment() {
                     else -> stringResource(R.string.henshin_perf_mode_balanced)
                 }
             val fasLabel =
-                stringResource(
-                    if (fasEnabled) R.string.henshin_perf_fas_state_standby
-                    else R.string.henshin_perf_fas_state_off
-                )
+                if (fasEnabled) {
+                    if (fasTier.isNotEmpty()) "${stringResource(R.string.henshin_perf_fas_state_standby)} · $fasTier"
+                    else stringResource(R.string.henshin_perf_fas_state_standby)
+                } else {
+                    stringResource(R.string.henshin_perf_fas_state_off)
+                }
             PerformanceStatusCard(profile = profileLabel, temp = batteryTempC, fas = fasLabel)
         }
 
@@ -171,6 +175,30 @@ class HenshinPerformanceFragment : DashboardFragment() {
             )
 
         batteryTempC = readBatteryTemp()
+        fasTier = detectFasTier()
+    }
+
+
+    /** Honest multi-device detection of the strongest supported FAS tier on this kernel. */
+    private fun detectFasTier(): String {
+        val vendorMode = SystemProperties.get("ro.vendor.henshin.fas.mode", "").trim()
+        if (vendorMode.equals("kernel", ignoreCase = true) ||
+            File("/sys/module/fas").exists() ||
+            File("/sys/kernel/fas").exists() ||
+            File("/sys/module/mtk_fpsgo").exists() ||
+            File("/dev/fas").exists()
+        ) {
+            return getString(R.string.henshin_perf_fas_tier_kernel)
+        }
+        if (File("/proc/sys/kernel/sched_util_clamp_min").exists() ||
+            File("/dev/cpuctl/top-app/cpu.uclamp.min").exists()
+        ) {
+            return getString(R.string.henshin_perf_fas_tier_uclamp)
+        }
+        if (File("/sys/devices/system/cpu/cpu0/cpufreq").exists()) {
+            return getString(R.string.henshin_perf_fas_tier_powerhal)
+        }
+        return getString(R.string.henshin_perf_fas_tier_basic)
     }
 
     private fun readBatteryTemp(): String {

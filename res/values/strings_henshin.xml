@@ -522,7 +522,7 @@
     <string name="henshin_perf_mode_saver">Saver</string>
     <string name="henshin_perf_mode_balanced">Balanced</string>
     <string name="henshin_perf_mode_boost">Boost</string>
-    <string name="henshin_perf_mode_note">Automatically tunes scheduler, uclamp, and thermal ceiling without manual CPU or sysfs knobs.</string>
+    <string name="henshin_perf_mode_note">Automatically tunes scheduler, uclamp, and thermal ceiling without manual CPU or sysfs knobs. Battery icon reflects Saver (amber), Balanced (default), and Boost (blue).</string>
     <string name="henshin_perf_fas_category">Game frame pacing</string>
     <string name="henshin_perf_fas_title">Frame-Aware Scheduling (FAS)</string>
     <string name="henshin_perf_fas_summary">Smooth FPS and lower heat only while gaming</string>
@@ -544,6 +544,10 @@
     <string name="henshin_perf_status_fas">FAS state</string>
     <string name="henshin_perf_fas_state_standby">Standby</string>
     <string name="henshin_perf_fas_state_off">Off</string>
+    <string name="henshin_perf_fas_tier_kernel">Kernel</string>
+    <string name="henshin_perf_fas_tier_uclamp">uclamp</string>
+    <string name="henshin_perf_fas_tier_powerhal">PowerHAL</string>
+    <string name="henshin_perf_fas_tier_basic">Basic</string>
     <string name="henshin_perf_status_note">Read-only summary. Settings writes safe policy keys; the vendor service applies kernel and FAS tuning.</string>
     <string name="henshin_version_title">HenshinOS version</string>
 

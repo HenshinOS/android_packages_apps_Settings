@@ -418,7 +418,7 @@
     <string name="henshin_perf_mode_saver">Hemat</string>
     <string name="henshin_perf_mode_balanced">Seimbang</string>
     <string name="henshin_perf_mode_boost">Performa</string>
-    <string name="henshin_perf_mode_note">Menyesuaikan scheduler, uclamp, dan batas termal otomatis tanpa pengaturan manual CPU atau sysfs.</string>
+    <string name="henshin_perf_mode_note">Menyesuaikan scheduler, uclamp, dan batas termal otomatis tanpa pengaturan manual CPU atau sysfs. Warna ikon baterai mengikuti Hemat (kuning), Seimbang (bawaan), dan Performa (biru).</string>
     <string name="henshin_perf_fas_category">Stabilitas frame game</string>
     <string name="henshin_perf_fas_title">Frame-Aware Scheduling (FAS)</string>
     <string name="henshin_perf_fas_summary">Jaga FPS &amp; suhu stabil khusus saat bermain game</string>
@@ -439,6 +439,10 @@
     <string name="henshin_perf_status_fas">Status FAS</string>
     <string name="henshin_perf_fas_state_standby">Siaga</string>
     <string name="henshin_perf_fas_state_off">Mati</string>
+    <string name="henshin_perf_fas_tier_kernel">Kernel</string>
+    <string name="henshin_perf_fas_tier_uclamp">uclamp</string>
+    <string name="henshin_perf_fas_tier_powerhal">PowerHAL</string>
+    <string name="henshin_perf_fas_tier_basic">Dasar</string>
     <string name="henshin_perf_status_note">Ringkasan read-only. Settings menulis kunci kebijakan aman; layanan vendor yang menerapkan ke kernel &amp; FAS.</string>
     <string name="henshin_version_title">Versi HenshinOS</string>
 
