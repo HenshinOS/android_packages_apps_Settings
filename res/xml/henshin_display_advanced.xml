@@ -45,14 +45,13 @@
             settings:controller="com.android.settings.display.ScreenResolutionController"/>
     </PreferenceCategory>
 
-    <PreferenceCategory
-        android:key="henshin_display_rotation"
-        android:title="@string/henshin_display_group_rotation">
-        <SwitchPreferenceCompat
-            android:key="auto_rotate"
-            android:title="@string/accelerometer_title"
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_display_rotation">
+        <com.android.settings.henshin.HenshinRotationPreference
+            android:key="henshin_rotation"
+            android:title="@string/henshin_rotation"
             settings:keywords="@string/keywords_auto_rotate"
-            settings:controller="com.android.settings.display.AutoRotatePreferenceController"/>
+            settings:controller="com.android.settings.henshin.HenshinRotationController" />
 
         <Preference
             android:key="device_state_auto_rotate"
@@ -62,15 +61,9 @@
             settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"/>
 
         <lineageos.preference.LineagePartsPreference
-            android:key="rotation"
-            settings:replacesKey="auto_rotate"
-            settings:requiresConfig="@*lineageos.platform:bool/config_enableAdvancedRotationSettings"
-            settings:requiresFeature="android.hardware.sensor.accelerometer" />
-
-        <lineageos.preference.LineagePartsPreference
             android:key="long_screen_settings"
             settings:requiresConfig="@*lineageos.platform:bool/config_haveHigherAspectRatioScreen" />
-    </PreferenceCategory>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <PreferenceCategory
         android:key="henshin_display_wake"

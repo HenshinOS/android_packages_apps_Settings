@@ -782,7 +782,6 @@
     <string name="henshin_display_advanced_summary">HDR, rotation, contrast and gestures</string>
     <string name="henshin_display_appearance">Theme &amp; text size</string>
     <string name="henshin_display_group_image">Picture</string>
-    <string name="henshin_display_group_rotation">Rotation and apps</string>
     <string name="henshin_display_group_wake">Waking and sleeping</string>
     <string name="henshin_display_group_other">Other</string>
     <string name="henshin_refresh_rate">Refresh rate</string>
@@ -809,6 +808,12 @@
     <string name="henshin_refresh_rate_style_lines">Speed lines</string>
     <string name="henshin_refresh_rate_style_badge">Badge</string>
     <string name="henshin_refresh_rate_note">The indicator shows the rate of the screen, not the frames of an app. Battery Saver limits the screen to 60 Hz. Some panels keep one rate while the screen is very dim, so that it does not flicker.</string>
+
+    <string name="henshin_rotation">Screen rotation</string>
+    <string name="henshin_rotation_off">Off</string>
+    <string name="henshin_rotation_sides">Portrait and landscape</string>
+    <string name="henshin_rotation_all">All directions</string>
+    <string name="henshin_rotation_custom">Custom</string>
 
     <!-- Text and display size -->
     <string name="henshin_text_size_title">Text and display size</string>

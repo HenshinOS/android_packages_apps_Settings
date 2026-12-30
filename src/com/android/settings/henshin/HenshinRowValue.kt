@@ -9,7 +9,10 @@ package com.android.settings.henshin
 object HenshinRowValue {
 
     /** A value may take this much of the row. Anything longer reads as a description. */
-    private const val MAX_FRACTION = 0.45f
+    const val MAX_FRACTION = 0.45f
+
+    /** The choice of a dropdown is a value however long its name is. */
+    const val MAX_CHOICE_FRACTION = 0.7f
 
     /** All widths are in pixels at the current font size. */
     fun fitsAtEnd(
@@ -17,9 +20,10 @@ object HenshinRowValue {
         titleWidth: Float,
         summaryWidth: Float,
         available: Float,
+        maxFraction: Float = MAX_FRACTION,
     ): Boolean =
         !summary.isNullOrBlank() &&
             '\n' !in summary &&
-            summaryWidth <= available * MAX_FRACTION &&
+            summaryWidth <= available * maxFraction &&
             titleWidth + summaryWidth <= available
 }

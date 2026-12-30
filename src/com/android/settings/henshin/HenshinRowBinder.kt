@@ -104,6 +104,8 @@ object HenshinRowBinder {
                     title.paint.measureText(title.text.toString()),
                     valueView.paint.measureText(text.toString()),
                     availableWidth(holder, showChevron),
+                    if (preference is HenshinDropdownRow) HenshinRowValue.MAX_CHOICE_FRACTION
+                    else HenshinRowValue.MAX_FRACTION,
                 )
         if (moveSummary) summary?.visibility = View.GONE
         valueView.text = ownValue ?: if (moveSummary) text else null

@@ -677,7 +677,6 @@
     <string name="henshin_display_advanced_summary">HDR, rotasi, kontras, dan gestur</string>
     <string name="henshin_display_appearance">Tema &amp; ukuran teks</string>
     <string name="henshin_display_group_image">Gambar</string>
-    <string name="henshin_display_group_rotation">Rotasi dan aplikasi</string>
     <string name="henshin_display_group_wake">Menyala dan mati</string>
     <string name="henshin_display_group_other">Lainnya</string>
     <string name="henshin_refresh_rate">Refresh rate</string>
@@ -704,6 +703,12 @@
     <string name="henshin_refresh_rate_style_lines">Garis laju</string>
     <string name="henshin_refresh_rate_style_badge">Lencana</string>
     <string name="henshin_refresh_rate_note">Indikator menampilkan laju layar, bukan FPS aplikasi. Penghemat Baterai membatasi layar ke 60 Hz. Sebagian panel bertahan di satu laju saat layar sangat redup supaya tidak berkedip.</string>
+
+    <string name="henshin_rotation">Rotasi layar</string>
+    <string name="henshin_rotation_off">Mati</string>
+    <string name="henshin_rotation_sides">Potret dan lanskap</string>
+    <string name="henshin_rotation_all">Semua arah</string>
+    <string name="henshin_rotation_custom">Kustom</string>
 
     <!-- Text and display size -->
     <string name="henshin_text_size_title">Teks dan ukuran tampilan</string>

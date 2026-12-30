@@ -44,6 +44,24 @@ class HenshinRowValueTest {
     }
 
     @Test
+    fun choiceOfADropdown_mayBeLonger() {
+        val title = "Screen rotation"
+        val value = "Portrait and landscape"
+
+        assertThat(fits(title, value)).isFalse()
+        assertThat(
+                HenshinRowValue.fitsAtEnd(
+                    value,
+                    title.length * 10f,
+                    value.length * 10f,
+                    400f,
+                    HenshinRowValue.MAX_CHOICE_FRACTION,
+                )
+            )
+            .isTrue()
+    }
+
+    @Test
     fun largeFont_movesTheValueBackBelow() {
         val title = "Display Zoom"
         val value = "Default"
