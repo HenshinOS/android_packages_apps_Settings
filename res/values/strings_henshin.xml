@@ -815,6 +815,25 @@
     <string name="henshin_rotation_all">All directions</string>
     <string name="henshin_rotation_custom">Custom</string>
 
+    <!-- Full screen apps -->
+    <string name="henshin_app_display">App display</string>
+    <string name="henshin_full_screen_title">Full screen apps</string>
+    <string name="henshin_full_screen_keywords">aspect ratio, black bars, letterbox, long screen, stretch</string>
+    <string name="henshin_full_screen_no_forced">None forced</string>
+    <string name="henshin_full_screen_forced_count"><xliff:g id="count" example="2">%1$d</xliff:g> forced</string>
+    <string name="henshin_full_screen_art_before">As the app wants</string>
+    <string name="henshin_full_screen_art_after">Full screen</string>
+    <string name="henshin_full_screen_note">Turn this on for old apps that leave black bars. If a button is cut off, turn it off again. A change shows when the app is opened again.</string>
+    <string name="henshin_full_screen_none">All your apps already fill the screen. Old apps that leave black bars will show up here.</string>
+    <string name="henshin_full_screen_old">Not full screen yet</string>
+    <string name="henshin_full_screen_forced">Forced to full screen</string>
+    <string name="henshin_full_screen_bars">May have black bars</string>
+    <string name="henshin_full_screen_full">Already full screen</string>
+    <plurals name="henshin_full_screen_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> app</item>
+        <item quantity="other"><xliff:g id="count" example="21">%d</xliff:g> apps</item>
+    </plurals>
+
     <!-- Text and display size -->
     <string name="henshin_text_size_title">Text and display size</string>
     <string name="henshin_text_size_keywords">font size, big text, zoom, scale, density, dpi, bold, outline, smallest width</string>

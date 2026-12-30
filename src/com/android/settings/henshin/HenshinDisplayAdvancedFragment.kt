@@ -82,7 +82,7 @@ class HenshinDisplayAdvancedFragment : DashboardFragment() {
                 "high_touch_sensitivity_enable",
                 "theme",
                 "vr_display_pref",
-                // These are in Appearance.
+                // The apps that fill the screen are in Apps, and these are in Appearance.
                 "dark_ui_mode",
                 "text_reading_options",
             )

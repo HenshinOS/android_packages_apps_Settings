@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_full_screen_apps_screen"
+    android:title="@string/henshin_full_screen_title"
+    settings:keywords="@string/henshin_full_screen_keywords">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_full_screen_art_card">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_full_screen_art"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_full_screen_note"
+        android:title="@string/henshin_full_screen_note"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_full_screen_old"
+        android:title="@string/henshin_full_screen_old"
+        settings:isPreferenceVisible="false"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_full_screen_other"
+        android:title="@string/henshin_display_group_other"
+        settings:isPreferenceVisible="false"
+        settings:searchable="false">
+        <com.android.settings.henshin.HenshinValuePreference
+            android:key="henshin_full_screen_count"
+            android:title="@string/henshin_full_screen_full"
+            android:selectable="false"
+            settings:searchable="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

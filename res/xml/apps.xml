@@ -115,9 +115,23 @@
         android:order="20"/>
 
     <PreferenceCategory
+        android:key="henshin_app_display"
+        android:title="@string/henshin_app_display"
+        android:order="21"
+        settings:searchable="false">
+
+        <Preference
+            android:key="henshin_full_screen_apps"
+            android:title="@string/henshin_full_screen_title"
+            android:summary="@string/summary_placeholder"
+            settings:controller="com.android.settings.henshin.HenshinFullScreenAppsController"
+            android:fragment="com.android.settings.henshin.HenshinFullScreenAppsFragment"/>
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="advanced_category"
         android:title="@string/advanced_apps"
-        android:order="21"
+        android:order="23"
         settings:searchable="false">
 
         <Preference

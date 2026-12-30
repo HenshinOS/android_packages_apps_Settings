@@ -59,10 +59,6 @@
             android:fragment="com.android.settings.display.DeviceStateAutoRotateDetailsFragment"
             settings:keywords="@string/keywords_auto_rotate"
             settings:controller="com.android.settings.display.DeviceStateAutoRotateOverviewController"/>
-
-        <lineageos.preference.LineagePartsPreference
-            android:key="long_screen_settings"
-            settings:requiresConfig="@*lineageos.platform:bool/config_haveHigherAspectRatioScreen" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <PreferenceCategory

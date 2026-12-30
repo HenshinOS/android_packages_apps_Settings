@@ -710,6 +710,24 @@
     <string name="henshin_rotation_all">Semua arah</string>
     <string name="henshin_rotation_custom">Kustom</string>
 
+    <!-- Full screen apps -->
+    <string name="henshin_app_display">Tampilan aplikasi</string>
+    <string name="henshin_full_screen_title">Aplikasi layar penuh</string>
+    <string name="henshin_full_screen_keywords">rasio aspek, bilah hitam, layar panjang, melar</string>
+    <string name="henshin_full_screen_no_forced">Tidak ada yang dipaksa</string>
+    <string name="henshin_full_screen_forced_count"><xliff:g id="count" example="2">%1$d</xliff:g> dipaksa</string>
+    <string name="henshin_full_screen_art_before">Bawaan aplikasi</string>
+    <string name="henshin_full_screen_art_after">Layar penuh</string>
+    <string name="henshin_full_screen_note">Nyalakan untuk aplikasi lama yang menyisakan bilah hitam. Kalau ada tombol yang terpotong, matikan lagi. Perubahannya terlihat setelah aplikasi dibuka ulang.</string>
+    <string name="henshin_full_screen_none">Semua aplikasimu sudah memenuhi layar. Aplikasi lama yang menyisakan bilah hitam akan muncul di sini.</string>
+    <string name="henshin_full_screen_old">Belum layar penuh</string>
+    <string name="henshin_full_screen_forced">Dipaksa layar penuh</string>
+    <string name="henshin_full_screen_bars">Mungkin ada bilah hitam</string>
+    <string name="henshin_full_screen_full">Sudah layar penuh</string>
+    <plurals name="henshin_full_screen_count">
+        <item quantity="other"><xliff:g id="count" example="21">%d</xliff:g> aplikasi</item>
+    </plurals>
+
     <!-- Text and display size -->
     <string name="henshin_text_size_title">Teks dan ukuran tampilan</string>
     <string name="henshin_text_size_keywords">ukuran font, huruf besar, zoom, skala, densitas, dpi, tebal, garis tepi, lebar terkecil</string>
