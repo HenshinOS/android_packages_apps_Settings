@@ -17,9 +17,6 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import androidx.preference.TwoStatePreference
 import com.android.settings.R
-import com.android.settings.SettingsActivity
-import com.android.settings.accessibility.TextReadingPreferenceFragment
-import com.android.settings.accessibility.textreading.data.BoldTextDataStore
 import com.android.settings.dashboard.DashboardFragment
 import com.android.settings.display.darkmode.DarkModeObserver
 import com.android.settings.display.darkmode.DarkModeSchedulePreference
@@ -29,7 +26,6 @@ import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.system.ShadePanelsPreferenceController
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
 import com.android.settingslib.Utils
-import com.android.settingslib.display.DisplayDensityUtils
 import com.android.settingslib.search.SearchIndexable
 
 /** Theme and viewing preferences backed by the same stores as the Android detail pages. */
@@ -37,20 +33,11 @@ import com.android.settingslib.search.SearchIndexable
 class HenshinAppearanceFragment : DashboardFragment() {
     private val mode by lazy { DarkModeStorage(requireContext()) }
     private val schedule by lazy { DarkModeScheduleStorage(requireContext()) }
-    private val bold by lazy {
-        BoldTextDataStore(
-            requireContext(),
-            TextReadingPreferenceFragment.EntryPoint.DISPLAY_SETTINGS,
-        )
-    }
     private val picker
         get() = requireNotNull(findPreference<HenshinThemePickerPreference>("henshin_theme_picker"))
 
     private val automatic
         get() = requireNotNull(findPreference<TwoStatePreference>("henshin_automatic"))
-
-    private val boldText
-        get() = requireNotNull(findPreference<TwoStatePreference>("henshin_bold"))
 
     private var choices: AlertDialog? = null
     private val observer by lazy { DarkModeObserver(requireContext()) }
@@ -86,20 +73,6 @@ class HenshinAppearanceFragment : DashboardFragment() {
             explainPanels(combined as Boolean)
             true
         }
-        boldText.setOnPreferenceChangeListener { _, enabled ->
-            bold.setBoolean(BoldTextDataStore.KEY, enabled as Boolean)
-            boldText.isChecked = bold.getBoolean(BoldTextDataStore.KEY) == true
-            false
-        }
-        for ((key, target) in listOf("henshin_size" to "font_size", "henshin_zoom" to "display_size")) {
-            findPreference<Preference>(key)?.extras?.apply {
-                putInt(
-                    TextReadingPreferenceFragment.EXTRA_LAUNCHED_FROM,
-                    TextReadingPreferenceFragment.EntryPoint.DISPLAY_SETTINGS,
-                )
-                putString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY, target)
-            }
-        }
     }
 
     override fun onStart() {
@@ -111,12 +84,8 @@ class HenshinAppearanceFragment : DashboardFragment() {
         super.onResume()
         HenshinGlassIntensity.publish(requireContext())
         refreshTheme()
-        boldText.isChecked = bold.getBoolean(BoldTextDataStore.KEY) == true
-        val display = DisplayDensityUtils(requireContext())
-        findPreference<Preference>("henshin_zoom")?.summary =
-            display.entries?.getOrNull(display.currentIndex)
         findPreference<Preference>("henshin_size")?.summary =
-            Utils.formatPercentage(resources.configuration.fontScale.toDouble())
+            HenshinTextSizeFragment.summary(requireContext())
         findPreference<Preference>("henshin_glass")?.summary =
             Utils.formatPercentage(HenshinGlassIntensity.read(requireContext()))
     }

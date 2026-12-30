@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_text_size_screen"
+    android:title="@string/henshin_text_size_title"
+    settings:keywords="@string/henshin_text_size_keywords">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_text_sample_card">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_text_sample"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_text_sizes">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_text_font"
+            android:title="@string/henshin_text_size"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_text_display"
+            android:title="@string/henshin_display_zoom"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_text_bold"
+            android:persistent="false"
+            android:title="@string/henshin_text_bold"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_text_outline"
+            android:persistent="false"
+            android:title="@string/accessibility_toggle_maximize_text_contrast_preference_title"
+            android:summary="@string/henshin_text_outline_summary"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_text_custom"
+        android:title="@string/henshin_width_group">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_text_width"
+            android:title="@string/henshin_width_title"
+            settings:keywords="@string/henshin_width_keywords" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_text_width_note"
+        android:title="@string/henshin_width_note"
+        settings:searchable="false" />
+
+    <com.android.settings.spa.preference.ComposeGroupSectionPreference
+        android:key="henshin_text_reset"
+        settings:searchable="false" />
+</PreferenceScreen>

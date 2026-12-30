@@ -18,9 +18,9 @@
     <string name="henshin_theme_auto">Automatic</string>
     <string name="henshin_theme_options">Dark Mode Options</string>
     <string name="henshin_theme_saver">Battery Saver is controlling Dark Mode.</string>
-    <string name="henshin_text_size">Text Size</string>
-    <string name="henshin_text_bold">Bold Text</string>
-    <string name="henshin_display_zoom">Display Zoom</string>
+    <string name="henshin_text_size">Text size</string>
+    <string name="henshin_text_bold">Bold text</string>
+    <string name="henshin_display_zoom">Display size</string>
     <string name="henshin_glass_title">Liquid Glass</string>
     <string name="henshin_glass_hint">Customize the shape, color, light and motion of glass in Settings, volume and Control Center.</string>
     <string name="henshin_glass_clear">Clear</string>
@@ -809,6 +809,36 @@
     <string name="henshin_refresh_rate_style_lines">Speed lines</string>
     <string name="henshin_refresh_rate_style_badge">Badge</string>
     <string name="henshin_refresh_rate_note">The indicator shows the rate of the screen, not the frames of an app. Battery Saver limits the screen to 60 Hz. Some panels keep one rate while the screen is very dim, so that it does not flicker.</string>
+
+    <!-- Text and display size -->
+    <string name="henshin_text_size_title">Text and display size</string>
+    <string name="henshin_text_size_keywords">font size, big text, zoom, scale, density, dpi, bold, outline, smallest width</string>
+    <string name="henshin_text_size_summary"><xliff:g id="font" example="100%">%1$s</xliff:g>, <xliff:g id="size" example="Default">%2$s</xliff:g></string>
+    <string name="henshin_text_smaller"><xliff:g id="name" example="Text size">%1$s</xliff:g>, smaller</string>
+    <string name="henshin_text_larger"><xliff:g id="name" example="Text size">%1$s</xliff:g>, larger</string>
+    <string name="henshin_text_outline_summary">Black or white behind the text</string>
+    <string name="henshin_text_sample_name" translatable="false">Dimas</string>
+    <string name="henshin_text_sample_1">Is the text easy to read?</string>
+    <string name="henshin_text_sample_2">Yes, this looks just right.</string>
+    <string name="henshin_text_sample_3">Great, keep it like this.</string>
+    <string name="henshin_text_reset">Reset text and display size</string>
+    <string name="henshin_width_group">Custom size</string>
+    <string name="henshin_width_title">Smallest width</string>
+    <string name="henshin_width_keywords">dpi, dp, sw, density, developer options</string>
+    <string name="henshin_width_description">A higher number fits more on the screen</string>
+    <string name="henshin_width_unit" translatable="false">dp</string>
+    <string name="henshin_width_dpi">Equals <xliff:g id="dpi" example="440">%1$d</xliff:g> dpi</string>
+    <string name="henshin_width_limits">Between <xliff:g id="lowest" example="320">%1$d</xliff:g> and <xliff:g id="highest" example="1440">%2$d</xliff:g> dp</string>
+    <string name="henshin_width_apply">Apply</string>
+    <string name="henshin_width_applied">Applied</string>
+    <string name="henshin_width_note">After you apply it, you have 15 seconds to keep the size. Otherwise the old one comes back by itself.</string>
+    <string name="henshin_width_keep_title">Keep this size?</string>
+    <plurals name="henshin_width_keep_message">
+        <item quantity="one">The old size comes back in <xliff:g id="seconds" example="1">%d</xliff:g> second.</item>
+        <item quantity="other">The old size comes back in <xliff:g id="seconds" example="15">%d</xliff:g> seconds.</item>
+    </plurals>
+    <string name="henshin_width_keep">Keep</string>
+    <string name="henshin_width_revert">Go back</string>
 
     <!-- Screen color -->
     <string name="henshin_color_keywords">color temperature, saturation, warm, cool, vivid, natural, calibration, red, green, blue, RGB, tint</string>

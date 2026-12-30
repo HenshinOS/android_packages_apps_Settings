@@ -14,9 +14,9 @@
     <string name="henshin_theme_auto">Otomatis</string>
     <string name="henshin_theme_options">Pilihan Mode Gelap</string>
     <string name="henshin_theme_saver">Penghemat Baterai sedang mengatur Mode Gelap.</string>
-    <string name="henshin_text_size">Ukuran Teks</string>
-    <string name="henshin_text_bold">Teks Tebal</string>
-    <string name="henshin_display_zoom">Zoom Tampilan</string>
+    <string name="henshin_text_size">Ukuran teks</string>
+    <string name="henshin_text_bold">Teks tebal</string>
+    <string name="henshin_display_zoom">Ukuran tampilan</string>
     <string name="henshin_glass_title">Liquid Glass</string>
     <string name="henshin_glass_hint">Atur bentuk, warna, cahaya, dan gerak kaca di Setelan, volume, dan Pusat Kontrol.</string>
     <string name="henshin_glass_clear">Jernih</string>
@@ -704,6 +704,33 @@
     <string name="henshin_refresh_rate_style_lines">Garis laju</string>
     <string name="henshin_refresh_rate_style_badge">Lencana</string>
     <string name="henshin_refresh_rate_note">Indikator menampilkan laju layar, bukan FPS aplikasi. Penghemat Baterai membatasi layar ke 60 Hz. Sebagian panel bertahan di satu laju saat layar sangat redup supaya tidak berkedip.</string>
+
+    <!-- Text and display size -->
+    <string name="henshin_text_size_title">Teks dan ukuran tampilan</string>
+    <string name="henshin_text_size_keywords">ukuran font, huruf besar, zoom, skala, densitas, dpi, tebal, garis tepi, lebar terkecil</string>
+    <string name="henshin_text_size_summary"><xliff:g id="font" example="100%">%1$s</xliff:g>, <xliff:g id="size" example="Default">%2$s</xliff:g></string>
+    <string name="henshin_text_smaller"><xliff:g id="name" example="Text size">%1$s</xliff:g>, perkecil</string>
+    <string name="henshin_text_larger"><xliff:g id="name" example="Text size">%1$s</xliff:g>, perbesar</string>
+    <string name="henshin_text_outline_summary">Latar hitam atau putih di teks</string>
+    <string name="henshin_text_sample_1">Teksnya sudah pas belum?</string>
+    <string name="henshin_text_sample_2">Pas, enak dibaca.</string>
+    <string name="henshin_text_sample_3">Oke, kunci segini ya.</string>
+    <string name="henshin_text_reset">Kembalikan teks dan ukuran tampilan</string>
+    <string name="henshin_width_group">Ukuran khusus</string>
+    <string name="henshin_width_title">Lebar terkecil</string>
+    <string name="henshin_width_keywords">dpi, dp, sw, densitas, opsi developer</string>
+    <string name="henshin_width_description">Makin besar angkanya, makin banyak isi layar</string>
+    <string name="henshin_width_dpi">Setara <xliff:g id="dpi" example="440">%1$d</xliff:g> dpi</string>
+    <string name="henshin_width_limits">Antara <xliff:g id="lowest" example="320">%1$d</xliff:g> dan <xliff:g id="highest" example="1440">%2$d</xliff:g> dp</string>
+    <string name="henshin_width_apply">Terapkan</string>
+    <string name="henshin_width_applied">Terpasang</string>
+    <string name="henshin_width_note">Setelah diterapkan, kamu punya 15 detik untuk menyimpan. Kalau tidak, ukurannya kembali sendiri.</string>
+    <string name="henshin_width_keep_title">Simpan ukuran ini?</string>
+    <plurals name="henshin_width_keep_message">
+        <item quantity="other">Ukuran lama kembali dalam <xliff:g id="seconds" example="15">%d</xliff:g> detik.</item>
+    </plurals>
+    <string name="henshin_width_keep">Simpan</string>
+    <string name="henshin_width_revert">Kembalikan</string>
 
     <!-- Screen color -->
     <string name="henshin_color_keywords">suhu warna, saturasi, hangat, dingin, cerah, alami, kalibrasi, merah, hijau, biru, RGB, rona</string>

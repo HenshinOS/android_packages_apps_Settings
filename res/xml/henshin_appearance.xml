@@ -97,17 +97,7 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory>
         <Preference
             android:key="henshin_size"
-            android:title="@string/henshin_text_size"
-            android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
-            settings:searchable="false" />
-        <SwitchPreferenceCompat
-            android:key="henshin_bold"
-            android:persistent="false"
-            android:title="@string/henshin_text_bold" />
-        <Preference
-            android:key="henshin_zoom"
-            android:title="@string/henshin_display_zoom"
-            android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
-            settings:searchable="false" />
+            android:title="@string/henshin_text_size_title"
+            android:fragment="com.android.settings.henshin.HenshinTextSizeFragment" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 </PreferenceScreen>

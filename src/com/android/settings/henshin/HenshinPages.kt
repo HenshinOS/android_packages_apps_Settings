@@ -8,6 +8,7 @@ package com.android.settings.henshin
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import com.android.settings.accessibility.TextReadingPreferenceFragment
 import com.android.settings.display.ColorModePreferenceFragment
 import com.android.settings.utils.DesktopSettingsUtils
 import com.android.settingslib.widget.SettingsThemeHelper
@@ -44,6 +45,8 @@ object HenshinPages {
         mapOf(
             ColorModePreferenceFragment::class.java.name to
                 HenshinScreenColorFragment::class.java.name,
+            TextReadingPreferenceFragment::class.java.name to
+                HenshinTextSizeFragment::class.java.name,
         )
 
     /** The page to open for [fragment]. Search, other apps and Android rows name the Android one. */
