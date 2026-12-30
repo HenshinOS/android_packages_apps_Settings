@@ -25,6 +25,7 @@ data class StatusBarSample(
     val iconSpacingDp: Int = 0,
     val notifSpacingDp: Int = 0,
     val coloredNotifs: Boolean = false,
+    val compactNotifs: Boolean = true,
     val clockPosition: Int = CLOCK_LEFT,
     val clockSeconds: Boolean = false,
     /** 0 is hidden, 1 is inside the icon and 2 is next to it. */

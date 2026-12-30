@@ -44,6 +44,7 @@ private object HenshinStatusBarUtils {
     const val STYLE_IOS = 1
 
     const val KEY_COLORED_NOTIF = "henshin_sb_colored_notifs"
+    const val KEY_COMPACT_NOTIF = "henshin_sb_compact_notifs"
     const val KEY_DUAL_BAR = "henshin_sb_dual_bar"
     const val KEY_UNIFIED_CLUSTER = "henshin_sb_unified_cluster"
     const val KEY_DUAL_ROW2_HEIGHT_DP = "henshin_sb_row2_height_dp"
@@ -301,10 +302,18 @@ class HenshinStatusBarFragment : DashboardFragment() {
             )
         }
         card(HenshinStatusBarUtils.KEY_COLORED_NOTIF) {
-            StatusBarNotificationsCard(editor) {
-                put(HenshinStatusBarUtils.KEY_COLORED_NOTIF, if (it) 1 else 0)
-                editor.sample = editor.sample.copy(coloredNotifs = it)
-            }
+            StatusBarNotificationsCard(
+                editor,
+                onCompact = {
+                    put(HenshinStatusBarUtils.KEY_COMPACT_NOTIF, if (it) 1 else 0)
+                    editor.sample = editor.sample.copy(compactNotifs = it)
+                    editor.guide = null
+                },
+                onColored = {
+                    put(HenshinStatusBarUtils.KEY_COLORED_NOTIF, if (it) 1 else 0)
+                    editor.sample = editor.sample.copy(coloredNotifs = it)
+                },
+            )
         }
     }
 
@@ -379,6 +388,7 @@ class HenshinStatusBarFragment : DashboardFragment() {
                 notifSpacingDp =
                     get(HenshinStatusBarUtils.KEY_NOTIF_ICON_SPACING_DP, defaults.notifSpacingDp),
                 coloredNotifs = get(HenshinStatusBarUtils.KEY_COLORED_NOTIF, 0) != 0,
+                compactNotifs = get(HenshinStatusBarUtils.KEY_COMPACT_NOTIF, 1) != 0,
                 clockPosition =
                     LineageSettings.System.getInt(
                         resolver,

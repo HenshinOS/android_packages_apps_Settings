@@ -360,6 +360,9 @@
     <string name="henshin_status_bar_row_double">Dua baris</string>
     <string name="henshin_status_bar_notif_mono">Monokrom</string>
     <string name="henshin_status_bar_notif_colored">Warna aplikasi</string>
+    <string name="henshin_status_bar_notif_compact">Ringkas</string>
+    <string name="henshin_status_bar_notif_normal">Biasa</string>
+    <string name="henshin_status_bar_notif_compact_summary">Ikon lebih kecil dan rapat, jadi lebih banyak yang muat sebelum kamera</string>
     <string name="henshin_status_bar_unified_title">Kluster status terpadu</string>
     <string name="henshin_status_bar_unified_off">Mati</string>
     <string name="henshin_status_bar_unified_ring">Orbital Ring</string>

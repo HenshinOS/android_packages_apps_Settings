@@ -464,6 +464,9 @@
     <string name="henshin_status_bar_row_double">Two rows</string>
     <string name="henshin_status_bar_notif_mono">Monochrome</string>
     <string name="henshin_status_bar_notif_colored">App colors</string>
+    <string name="henshin_status_bar_notif_compact">Compact</string>
+    <string name="henshin_status_bar_notif_normal">Normal</string>
+    <string name="henshin_status_bar_notif_compact_summary">Smaller icons that are closer to each other, so that more of them fit before the camera</string>
     <string name="henshin_status_bar_unified_title">Unified status cluster</string>
     <string name="henshin_status_bar_unified_off">Off</string>
     <string name="henshin_status_bar_unified_ring">Orbital Ring</string>

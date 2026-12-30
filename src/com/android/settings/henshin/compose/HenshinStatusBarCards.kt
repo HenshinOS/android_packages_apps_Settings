@@ -120,7 +120,12 @@ private fun signedDp(value: Int) =
 
 /** The space the rounded corners of the screen take from both ends. */
 private const val SCREEN_CORNER = 12f
-private const val NOTIFICATION_SIZE = 16f
+
+/** The size of the notification icons and the space between them. */
+private fun notificationSize(isCompact: Boolean) = if (isCompact) 12f else 15f
+
+private fun notificationGap(isCompact: Boolean) = if (isCompact) 3.2f else 7f
+
 private const val CLOCK_SIZE = 15f
 
 private fun DrawScope.drawStatusBar(
@@ -199,14 +204,15 @@ private fun DrawScope.drawStatusBar(
     // The notifications, in the row they are in.
     val notifY = if (sample.dualBar) row1 + sample.row2HeightDp / 2f else cy
     var x = if (sample.dualBar) side else left
-    val notifGap = 3f + sample.notifSpacingDp
-    for (i in 0 until 3) {
+    val notifSize = notificationSize(sample.compactNotifs)
+    val notifGap = notificationGap(sample.compactNotifs) + sample.notifSpacingDp
+    for (i in 0 until if (sample.compactNotifs) 5 else 3) {
         if (i > 0) {
             gap(StatusBarGuide.NOTIFICATIONS, x, x + notifGap, notifY)
             x += notifGap
         }
-        drawNotification(i, x, notifY, NOTIFICATION_SIZE, ink, paper, sample.coloredNotifs)
-        x += NOTIFICATION_SIZE
+        drawNotification(i, x, notifY, notifSize, ink, paper, sample.coloredNotifs)
+        x += notifSize
     }
 
     // The end side, from the edge to the middle.
@@ -364,11 +370,39 @@ fun StatusBarRowsCard(
     }
 }
 
-/** The icons of notifications in one color or in the colors of their apps. */
+/** How close the icons of notifications are, and if they have the colors of their apps. */
 @Composable
-fun StatusBarNotificationsCard(editor: HenshinStatusBarEditor, onColored: (Boolean) -> Unit) {
+fun StatusBarNotificationsCard(
+    editor: HenshinStatusBarEditor,
+    onCompact: (Boolean) -> Unit,
+    onColored: (Boolean) -> Unit,
+) {
     val sample = editor.sample
     CardColumn {
+        PictureChoice(
+            labels =
+                listOf(
+                    stringResource(R.string.henshin_status_bar_notif_compact),
+                    stringResource(R.string.henshin_status_bar_notif_normal),
+                ),
+            selected = if (sample.compactNotifs) 0 else 1,
+            onSelect = { onCompact(it == 0) },
+        ) { normal, width, height, ink, paper ->
+            // The same part of the bar in both, so that the number of icons can be compared.
+            val size = notificationSize(normal == 0)
+            val step = size + notificationGap(normal == 0)
+            val y = height / 2
+            val clock = labelWidth("9:41", CLOCK_SIZE, 600)
+            var x = 14f
+            drawLabel("9:41", x, y, CLOCK_SIZE, ink, 600)
+            x += clock + 6f
+            var i = 0
+            while (x + size <= width - 12f) {
+                drawNotification(i++, x, y, size, ink, paper, sample.coloredNotifs)
+                x += step
+            }
+        }
+        Caption(stringResource(R.string.henshin_status_bar_notif_compact_summary))
         PictureChoice(
             labels =
                 listOf(
