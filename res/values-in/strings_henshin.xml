@@ -777,4 +777,25 @@
     <string name="henshin_color_folded">Terlipat</string>
     <string name="henshin_color_live_summary">Mode baca dan lainnya</string>
     <string name="henshin_color_reset">Kembalikan penyesuaian</string>
+
+    <!-- Wallpaper and style -->
+    <string name="henshin_wallpaper_title">Wallpaper dan gaya</string>
+    <string name="henshin_wallpaper_keywords">wallpaper, latar, layar kunci, jam, ikon, bentuk, susunan, warna, tema, gaya</string>
+    <string name="henshin_wallpaper_lock">Layar kunci</string>
+    <string name="henshin_wallpaper_home">Layar utama</string>
+    <string name="henshin_wallpaper_change">Ganti wallpaper</string>
+    <string name="henshin_wallpaper_colors">Warna sistem</string>
+    <string name="henshin_wallpaper_color">Warna <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <string name="henshin_wallpaper_color_source">Warna dari wallpaper</string>
+    <string name="henshin_wallpaper_my_locks">Layar kunci saya</string>
+    <string name="henshin_wallpaper_lock_number">Layar kunci <xliff:g id="number" example="1">%1$d</xliff:g></string>
+    <string name="henshin_wallpaper_new_lock">Layar kunci baru</string>
+    <string name="henshin_wallpaper_appearance">Mode gelap dan kaca</string>
+    <string name="henshin_wallpaper_dim">Redupkan wallpaper saat gelap</string>
+    <string name="henshin_home_shape">Bentuk ikon</string>
+    <string name="henshin_home_themed">Ikon mengikuti warna</string>
+    <string name="henshin_home_grid">Susunan layar utama</string>
+    <string name="henshin_home_grid_size"><xliff:g id="columns" example="4">%1$d</xliff:g> × <xliff:g id="rows" example="5">%2$d</xliff:g></string>
+    <string name="henshin_home_labels">Nama aplikasi</string>
+    <string name="henshin_home_labels_summary">Tulisan di bawah ikon</string>
 </resources>

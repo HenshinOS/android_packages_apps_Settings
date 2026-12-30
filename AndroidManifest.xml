@@ -1720,6 +1720,26 @@
         </activity>
 
         <activity
+            android:name="Settings$HenshinWallpaperActivity"
+            android:label="@string/henshin_wallpaper_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.HENSHIN_WALLPAPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- For the home screen, which names this package. Others still find the apps that
+                 set a wallpaper. -->
+            <intent-filter android:priority="-1">
+                <action android:name="android.intent.action.SET_WALLPAPER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.android.settings.henshin.HenshinWallpaperFragment" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_wallpaper"/>
+        </activity>
+
+        <activity
             android:name="Settings$NightDisplaySettingsActivity"
             android:label="@string/night_display_title"
             android:enabled="@*android:bool/config_nightDisplayAvailable"

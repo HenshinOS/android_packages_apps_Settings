@@ -18,6 +18,7 @@ package com.android.settings.display;
 
 import static android.os.UserManager.DISALLOW_SET_WALLPAPER;
 
+import android.app.settings.SettingsEnums;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -33,6 +34,8 @@ import com.android.settings.R;
 import com.android.settings.activityembedding.ActivityEmbeddingRulesController;
 import com.android.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.henshin.HenshinWallpaperFragment;
 import com.android.settingslib.RestrictedTopLevelPreference;
 
 import java.util.List;
@@ -100,6 +103,14 @@ public class TopLevelWallpaperPreferenceController extends BasePreferenceControl
     @Override
     public boolean handlePreferenceTreeClick(Preference preference) {
         if (getPreferenceKey().equals(preference.getKey())) {
+            if (HenshinWallpaperFragment.isEnabled(preference.getContext())) {
+                new SubSettingLauncher(preference.getContext())
+                        .setDestination(HenshinWallpaperFragment.class.getName())
+                        .setTitleRes(R.string.henshin_wallpaper_title)
+                        .setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE)
+                        .launch();
+                return true;
+            }
             final Intent intent = new Intent().setComponent(
                     getComponentName()).putExtra(mWallpaperLaunchExtra, LAUNCHED_SETTINGS);
             if (areStylesAvailable() && !ActivityEmbeddingUtils.isEmbeddingActivityEnabled(

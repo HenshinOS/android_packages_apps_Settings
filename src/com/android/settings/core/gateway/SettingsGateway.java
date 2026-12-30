@@ -264,6 +264,7 @@ public class SettingsGateway {
             UserDictionarySettings.class.getName(),
             DisplaySettings.class.getName(),
             com.android.settings.henshin.HenshinAppearanceFragment.class.getName(),
+            com.android.settings.henshin.HenshinWallpaperFragment.class.getName(),
             com.android.settings.henshin.HenshinPerformanceFragment.class.getName(),
             com.android.settings.henshin.HenshinStatusBarFragment.class.getName(),
             com.android.settings.henshin.HenshinMagicBarFragment.class.getName(),

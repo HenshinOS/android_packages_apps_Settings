@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_wallpaper_screen"
+    android:title="@string/henshin_wallpaper_title"
+    settings:keywords="@string/henshin_wallpaper_keywords">
+
+    <com.android.settings.spa.preference.ComposeGroupSectionPreference
+        android:key="henshin_wallpaper_previews"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_wallpaper_color_category"
+        android:title="@string/henshin_wallpaper_colors">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_wallpaper_colors"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_wallpaper_color_source"
+            android:persistent="false"
+            android:title="@string/henshin_wallpaper_color_source" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_wallpaper_lock_category"
+        android:title="@string/henshin_wallpaper_my_locks">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_wallpaper_lockscreens"
+            settings:searchable="false" />
+        <com.android.settingslib.PrimarySwitchPreference
+            android:key="ambient_display_always_on_screen"
+            android:title="@string/doze_always_on_title2"
+            android:fragment="com.android.settings.display.AmbientPreferenceFragment"
+            settings:searchable="false"
+            settings:controller="com.android.settings.display.AmbientDisplayAlwaysOnPreferenceScreenController"
+            settings:userRestriction="no_ambient_display" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_home_category"
+        android:title="@string/henshin_home_shape">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_wallpaper_shapes"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_home_themed_icons"
+            android:persistent="false"
+            android:title="@string/henshin_home_themed" />
+        <ListPreference
+            android:key="henshin_home_grid"
+            android:persistent="false"
+            android:title="@string/henshin_home_grid"
+            android:dialogTitle="@string/henshin_home_grid"
+            settings:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:key="henshin_home_labels"
+            android:persistent="false"
+            android:title="@string/henshin_home_labels"
+            android:summary="@string/henshin_home_labels_summary" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_wallpaper_other">
+        <Preference
+            android:key="henshin_wallpaper_appearance"
+            android:fragment="com.android.settings.henshin.HenshinAppearanceFragment"
+            android:title="@string/henshin_wallpaper_appearance"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="henshin_wallpaper_dim"
+            android:persistent="false"
+            android:title="@string/henshin_wallpaper_dim" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

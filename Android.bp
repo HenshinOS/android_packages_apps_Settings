@@ -135,6 +135,10 @@ android_library {
 
         // iOS style: liquid glass (libs/backdrop)
         "SettingsBackdrop",
+
+        // Previews of the lock screens
+        "HenshinLockscreenLib",
+        "SystemUIPluginLib",
     ],
 
     plugins: [

@@ -819,4 +819,7 @@ public class Settings extends SettingsActivity {
             }
         }
     }
+
+    /** The wallpapers, the lock screens and the style of HenshinOS. */
+    public static class HenshinWallpaperActivity extends SettingsActivity { /* empty */ }
 }
