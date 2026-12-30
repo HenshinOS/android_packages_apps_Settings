@@ -24,6 +24,9 @@ import com.android.settingslib.widget.TopIntroPreference
 /** Marks rows that open details through onClick or a preference controller. */
 interface HenshinDetailRow
 
+/** A row that opens a menu of choices beside it instead of a page. */
+interface HenshinDropdownRow : HenshinDetailRow
+
 /** A row with a [value] of its own at the end, next to an optional summary below the title. */
 open class HenshinValuePreference
 @JvmOverloads
@@ -70,6 +73,10 @@ object HenshinRowBinder {
         val hasControl = hasControl(holder)
         val showChevron = !hasControl && opensSomething(preference)
         chevron.isVisible = showChevron
+        (chevron as? ImageView)?.setImageResource(
+            if (preference is HenshinDropdownRow) R.drawable.henshin_up_down
+            else R.drawable.henshin_chevron
+        )
 
         val ownValue = (preference as? HenshinValuePreference)?.value
         val text = summary?.text
