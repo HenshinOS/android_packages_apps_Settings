@@ -31,7 +31,6 @@ import com.android.settings.display.AmbientPreferenceFragment
 import com.android.settings.display.AutoBrightnessPreferenceController
 import com.android.settings.display.BrightnessLevelPreference
 import com.android.settings.display.ColorModePreferenceController
-import com.android.settings.display.ColorModePreferenceFragment
 import com.android.settings.display.NightDisplayPreferenceController
 import com.android.settings.display.NightDisplaySettings
 import com.android.settings.henshin.compose.DisplayDashboard
@@ -172,16 +171,19 @@ class HenshinDisplayPage(private val fragment: DashboardFragment) : DefaultLifec
                     )
                 )
             }
-            if (colors.isAvailable) {
+            if (colors.isAvailable || HenshinScreenColorFragment.canTune(context)) {
                 val open = {
-                    open(ColorModePreferenceFragment::class.java.name, R.string.color_mode_title)
+                    open(
+                        HenshinScreenColorFragment::class.java.name,
+                        R.string.henshin_display_colors,
+                    )
                 }
                 add(
                     HenshinDisplayTile(
                         icon = R.drawable.henshin_glyph_droplet,
                         title = R.string.henshin_display_colors,
                         checked = null,
-                        status = colors.summary?.toString(),
+                        status = if (colors.isAvailable) colors.summary?.toString() else null,
                         onToggle = open,
                         onOpen = open,
                     )

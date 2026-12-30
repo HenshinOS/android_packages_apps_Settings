@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_screen_color_screen"
+    android:title="@string/henshin_display_colors"
+    settings:keywords="@string/henshin_color_keywords">
+
+    <com.android.settings.spa.preference.ComposeGroupSectionPreference
+        android:key="henshin_color_pictures"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_color_modes_group"
+        android:title="@string/henshin_color_modes">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_color_modes"
+            settings:searchable="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="henshin_color_tuning"
+        android:title="@string/henshin_color_tuning">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_color_temperature"
+            android:title="@string/henshin_color_temperature" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_color_saturation"
+            android:title="@string/henshin_color_saturation" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_color_primaries_card">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_color_primaries"
+            android:title="@string/henshin_color_primaries" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_color_more">
+        <com.android.settings.henshin.HenshinValuePreference
+            android:key="henshin_color_night"
+            android:title="@string/night_display_title"
+            android:fragment="com.android.settings.display.NightDisplaySettings"
+            settings:searchable="false" />
+
+        <SwitchPreferenceCompat
+            android:key="display_white_balance"
+            android:title="@string/display_white_balance_title"
+            android:summary="@string/display_white_balance_summary"
+            settings:controller="com.android.settings.display.DisplayWhiteBalancePreferenceController" />
+
+        <lineageos.preference.LineagePartsPreference
+            android:key="live_display_color_profile"
+            settings:requiresConfig="@*lineageos.platform:bool/config_enableLiveDisplay"
+            settings:requiresFeature="lineagehardware:FEATURE_DISPLAY_MODES" />
+
+        <Preference
+            android:key="henshin_color_live"
+            android:title="@string/henshin_color_live"
+            android:summary="@string/henshin_color_live_summary"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settings.spa.preference.ComposeGroupSectionPreference
+        android:key="henshin_color_reset"
+        settings:searchable="false" />
+</PreferenceScreen>

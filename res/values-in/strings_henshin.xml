@@ -704,4 +704,27 @@
     <string name="henshin_refresh_rate_style_lines">Garis laju</string>
     <string name="henshin_refresh_rate_style_badge">Lencana</string>
     <string name="henshin_refresh_rate_note">Indikator menampilkan laju layar, bukan FPS aplikasi. Penghemat Baterai membatasi layar ke 60 Hz. Sebagian panel bertahan di satu laju saat layar sangat redup supaya tidak berkedip.</string>
+
+    <!-- Screen color -->
+    <string name="henshin_color_keywords">suhu warna, saturasi, hangat, dingin, cerah, alami, kalibrasi, merah, hijau, biru, RGB, rona</string>
+    <string name="henshin_color_modes">Mode warna</string>
+    <string name="henshin_color_tuning">Sesuaikan</string>
+    <string name="henshin_color_temperature">Suhu warna</string>
+    <string name="henshin_color_neutral">Netral</string>
+    <string name="henshin_color_warm">Hangat</string>
+    <string name="henshin_color_cool">Dingin</string>
+    <string name="henshin_color_warm_value">Hangat <xliff:g id="value" example="40">%1$d</xliff:g></string>
+    <string name="henshin_color_cool_value">Dingin <xliff:g id="value" example="40">%1$d</xliff:g></string>
+    <string name="henshin_color_saturation">Saturasi</string>
+    <string name="henshin_color_gray">Hitam putih</string>
+    <string name="henshin_color_rich">Pekat</string>
+    <string name="henshin_color_percent"><xliff:g id="value" example="100">%1$d</xliff:g>%%</string>
+    <string name="henshin_color_primaries">Merah, hijau, biru</string>
+    <string name="henshin_color_red">Merah</string>
+    <string name="henshin_color_green">Hijau</string>
+    <string name="henshin_color_blue">Biru</string>
+    <string name="henshin_color_expanded">Terbuka</string>
+    <string name="henshin_color_folded">Terlipat</string>
+    <string name="henshin_color_live_summary">Mode baca dan lainnya</string>
+    <string name="henshin_color_reset">Kembalikan penyesuaian</string>
 </resources>

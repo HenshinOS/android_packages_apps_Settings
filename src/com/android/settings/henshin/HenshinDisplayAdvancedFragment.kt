@@ -18,6 +18,7 @@ import com.android.settings.display.VrDisplayPreferenceController
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.core.AbstractPreferenceController
 import com.android.settingslib.drawer.CategoryKey
+import com.android.settingslib.drawer.Tile
 import com.android.settingslib.search.SearchIndexable
 
 /** The settings of the screen that are changed once and then left alone. */
@@ -29,12 +30,18 @@ class HenshinDisplayAdvancedFragment : DashboardFragment() {
 
     override fun getPreferenceScreenResId() = R.xml.henshin_display_advanced
 
-    /** LiveDisplay and the like, which other apps add to the Display page. */
+    /** The rows which other apps add to the Display page. */
     override fun getCategoryKey() = CategoryKey.CATEGORY_DISPLAY
+
+    /** LiveDisplay is with the screen color. */
+    override fun displayTile(tile: Tile) =
+        !tile.componentName.endsWith(LIVE_DISPLAY)
 
     override fun createPreferenceControllers(context: Context) = controllers(context)
 
     companion object {
+        private const val LIVE_DISPLAY = ".livedisplay.LiveDisplaySettings"
+
         private fun controllers(context: Context): List<AbstractPreferenceController> =
             listOf(
                 CameraGesturePreferenceController(context),

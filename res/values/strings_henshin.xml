@@ -809,4 +809,28 @@
     <string name="henshin_refresh_rate_style_lines">Speed lines</string>
     <string name="henshin_refresh_rate_style_badge">Badge</string>
     <string name="henshin_refresh_rate_note">The indicator shows the rate of the screen, not the frames of an app. Battery Saver limits the screen to 60 Hz. Some panels keep one rate while the screen is very dim, so that it does not flicker.</string>
+
+    <!-- Screen color -->
+    <string name="henshin_color_keywords">color temperature, saturation, warm, cool, vivid, natural, calibration, red, green, blue, RGB, tint</string>
+    <string name="henshin_color_modes">Color mode</string>
+    <string name="henshin_color_tuning">Adjust</string>
+    <string name="henshin_color_temperature">Color temperature</string>
+    <string name="henshin_color_neutral">Neutral</string>
+    <string name="henshin_color_warm">Warm</string>
+    <string name="henshin_color_cool">Cool</string>
+    <string name="henshin_color_warm_value">Warm <xliff:g id="value" example="40">%1$d</xliff:g></string>
+    <string name="henshin_color_cool_value">Cool <xliff:g id="value" example="40">%1$d</xliff:g></string>
+    <string name="henshin_color_saturation">Saturation</string>
+    <string name="henshin_color_gray">Black and white</string>
+    <string name="henshin_color_rich">Rich</string>
+    <string name="henshin_color_percent"><xliff:g id="value" example="100">%1$d</xliff:g>%%</string>
+    <string name="henshin_color_primaries">Red, green, blue</string>
+    <string name="henshin_color_red">Red</string>
+    <string name="henshin_color_green">Green</string>
+    <string name="henshin_color_blue">Blue</string>
+    <string name="henshin_color_expanded">Expanded</string>
+    <string name="henshin_color_folded">Folded</string>
+    <string name="henshin_color_live" translatable="false">LiveDisplay</string>
+    <string name="henshin_color_live_summary">Reading mode and more</string>
+    <string name="henshin_color_reset">Reset adjustments</string>
 </resources>

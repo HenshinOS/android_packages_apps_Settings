@@ -8,6 +8,7 @@ package com.android.settings.henshin
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import com.android.settings.display.ColorModePreferenceFragment
 import com.android.settings.utils.DesktopSettingsUtils
 import com.android.settingslib.widget.SettingsThemeHelper
 import com.google.android.setupcompat.util.WizardManagerHelper
@@ -38,6 +39,17 @@ object HenshinPages {
         generateSequence(this) { (it as? ContextWrapper)?.baseContext }
             .filterIsInstance<Activity>()
             .firstOrNull()
+
+    private val replaced =
+        mapOf(
+            ColorModePreferenceFragment::class.java.name to
+                HenshinScreenColorFragment::class.java.name,
+        )
+
+    /** The page to open for [fragment]. Search, other apps and Android rows name the Android one. */
+    @JvmStatic
+    fun destination(context: Context, fragment: String): String =
+        replaced[fragment]?.takeIf { isEnabled(context) } ?: fragment
 
     /** [ios] where these pages are enabled, otherwise [android]. */
     @JvmStatic
