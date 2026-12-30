@@ -15,6 +15,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.preference.DialogPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
@@ -54,6 +55,8 @@ object HenshinRowBinder {
     private const val CHEVRON_SPACE_DP = 20
     private const val TEXT_GAP_DP = 12
     private const val INTRO_TEXT_SP = 15f
+    private const val ROW_HEIGHT = "henshin_row_height"
+    private const val TALL_ROW_PADDING_DP = 8
 
     @JvmStatic
     fun bind(holder: PreferenceViewHolder, preference: Preference) {
@@ -77,6 +80,13 @@ object HenshinRowBinder {
             if (preference is HenshinDropdownRow) R.drawable.henshin_up_down
             else R.drawable.henshin_chevron
         )
+        // A page may ask for taller rows with an extra in dp.
+        preference.peekExtras()?.getInt(ROW_HEIGHT, 0)?.takeIf { it > 0 }?.let {
+            val density = holder.itemView.resources.displayMetrics.density
+            holder.itemView.minimumHeight = (it * density).toInt()
+            val padding = (TALL_ROW_PADDING_DP * density).toInt()
+            (title?.parent as? View)?.updatePadding(top = padding, bottom = padding)
+        }
 
         val ownValue = (preference as? HenshinValuePreference)?.value
         val text = summary?.text

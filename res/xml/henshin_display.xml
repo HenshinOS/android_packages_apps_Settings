@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="display_settings_screen"
+    android:title="@string/henshin_display_brightness_title"
+    settings:keywords="@string/keywords_display">
+
+    <com.android.settings.spa.preference.ComposeGroupSectionPreference
+        android:key="henshin_display_dashboard"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_display_rows"
+        settings:layout="@layout/henshin_tile_gap">
+        <com.android.settings.henshin.HenshinTimeoutPreference
+            android:key="screen_timeout"
+            android:title="@string/screen_timeout"
+            android:summary="@string/summary_placeholder"
+            settings:controller="com.android.settings.display.ScreenTimeoutPreferenceController">
+            <extra android:name="henshin_row_height" android:value="58" />
+        </com.android.settings.henshin.HenshinTimeoutPreference>
+
+        <Preference
+            android:key="lockscreen_from_display_settings"
+            android:title="@string/lockscreen_settings_title"
+            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
+            settings:keywords="@string/keywords_ambient_display_screen"
+            settings:controller="com.android.settings.security.screenlock.LockScreenPreferenceController">
+            <extra android:name="henshin_row_height" android:value="58" />
+        </Preference>
+
+        <Preference
+            android:key="henshin_display_advanced"
+            android:title="@string/henshin_display_advanced"
+            android:summary="@string/henshin_display_advanced_summary"
+            android:fragment="com.android.settings.henshin.HenshinDisplayAdvancedFragment">
+            <extra android:name="henshin_row_height" android:value="58" />
+        </Preference>
+
+        <Preference
+            android:key="henshin_display_appearance"
+            android:title="@string/henshin_display_appearance"
+            android:summary="@string/henshin_appearance_title"
+            android:fragment="com.android.settings.henshin.HenshinAppearanceFragment">
+            <extra android:name="henshin_row_height" android:value="58" />
+        </Preference>
+    </PreferenceCategory>
+</PreferenceScreen>

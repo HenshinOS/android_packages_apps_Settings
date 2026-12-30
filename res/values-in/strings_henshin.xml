@@ -668,6 +668,15 @@
     <string name="henshin_prof_footer">Ketuk kartu profil untuk mengaktifkan langsung. Gunakan Atur pemicu &amp; aturan untuk otomasi Wi-Fi atau Bluetooth.</string>
 
     <!-- Display and refresh rate -->
+    <string name="henshin_display_colors">Warna layar</string>
+    <string name="henshin_display_open">Buka <xliff:g id="name1" example="Night Light">%1$s</xliff:g></string>
+    <string name="henshin_display_advanced">Lanjutan</string>
+    <string name="henshin_display_advanced_summary">HDR, rotasi, kontras, dan gestur</string>
+    <string name="henshin_display_appearance">Tema &amp; ukuran teks</string>
+    <string name="henshin_display_group_image">Gambar</string>
+    <string name="henshin_display_group_rotation">Rotasi dan aplikasi</string>
+    <string name="henshin_display_group_wake">Menyala dan mati</string>
+    <string name="henshin_display_group_other">Lainnya</string>
     <string name="henshin_refresh_rate">Refresh rate</string>
     <string name="henshin_refresh_rate_keywords">hz, hertz, fps, layar mulus, kecepatan refresh, 60, 90, 120, 144</string>
     <string name="henshin_refresh_rate_hz"><xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>

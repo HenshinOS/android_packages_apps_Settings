@@ -34,10 +34,14 @@ import com.android.settings.display.ShowOperatorNamePreferenceController;
 import com.android.settings.display.TapToWakePreferenceController;
 import com.android.settings.display.ThemePreferenceController;
 import com.android.settings.display.VrDisplayPreferenceController;
+import com.android.settings.henshin.HenshinDisplayAdvancedFragment;
+import com.android.settings.henshin.HenshinDisplayPage;
+import com.android.settings.henshin.HenshinPages;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.utils.DesktopSettingsUtils;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
+import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.search.SearchIndexable;
 
 import lineageos.hardware.LineageHardwareManager;
@@ -66,7 +70,8 @@ public class DisplaySettings extends DashboardFragment {
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.display_settings;
+        return HenshinPages.select(
+                getContext(), R.xml.henshin_display, R.xml.display_settings);
     }
 
     @Override
@@ -75,7 +80,25 @@ public class DisplaySettings extends DashboardFragment {
     }
 
     @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        if (HenshinPages.isEnabled(requireContext())) {
+            new HenshinDisplayPage(this);
+        }
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        // The advanced page has them.
+        return !HenshinPages.isEnabled(requireContext());
+    }
+
+    @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        if (HenshinPages.isEnabled(context)) {
+            // Its rows have their controllers in the XML.
+            return new ArrayList<>();
+        }
         final List<AbstractPreferenceController> controllers =
                 buildPreferenceControllers(context, getSettingsLifecycle());
 
@@ -128,6 +151,9 @@ public class DisplaySettings extends DashboardFragment {
                             org.lineageos.platform.internal.R.bool.config_proximityCheckOnWake)) {
                         keys.add(KEY_PROXIMITY_ON_WAKE);
                     }
+                    if (HenshinPages.isEnabled(context)) {
+                        keys.addAll(HenshinDisplayAdvancedFragment.MOVED_KEYS);
+                    }
                     return keys;
                 }
 
@@ -140,7 +166,7 @@ public class DisplaySettings extends DashboardFragment {
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return DisplayScreen.KEY;
+        return HenshinPages.isEnabled(context) ? null : DisplayScreen.KEY;
     }
 }
 // LINT.ThenChange(com.android.settings.display.DisplayScreen.kt,

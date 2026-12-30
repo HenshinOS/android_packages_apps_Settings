@@ -267,6 +267,7 @@ public class SettingsGateway {
             com.android.settings.henshin.HenshinPerformanceFragment.class.getName(),
             com.android.settings.henshin.HenshinStatusBarFragment.class.getName(),
             com.android.settings.henshin.HenshinMagicBarFragment.class.getName(),
+            com.android.settings.henshin.HenshinDisplayAdvancedFragment.class.getName(),
             com.android.settings.henshin.HenshinRefreshRateFragment.class.getName(),
             com.android.settings.henshin.HenshinNetworkTrafficFragment.class.getName(),
             com.android.settings.henshin.HenshinUpdateFragment.class.getName(),

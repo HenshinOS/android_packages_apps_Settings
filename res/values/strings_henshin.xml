@@ -773,6 +773,15 @@
     <string name="henshin_prof_footer">Tap any profile card to activate immediately. Use Edit triggers &amp; rules to bind Wi-Fi or Bluetooth automation.</string>
 
     <!-- Display and refresh rate -->
+    <string name="henshin_display_colors">Screen color</string>
+    <string name="henshin_display_open">Open <xliff:g id="name1" example="Night Light">%1$s</xliff:g></string>
+    <string name="henshin_display_advanced">Advanced</string>
+    <string name="henshin_display_advanced_summary">HDR, rotation, contrast and gestures</string>
+    <string name="henshin_display_appearance">Theme &amp; text size</string>
+    <string name="henshin_display_group_image">Picture</string>
+    <string name="henshin_display_group_rotation">Rotation and apps</string>
+    <string name="henshin_display_group_wake">Waking and sleeping</string>
+    <string name="henshin_display_group_other">Other</string>
     <string name="henshin_refresh_rate">Refresh rate</string>
     <string name="henshin_refresh_rate_keywords">hz, hertz, fps, smooth display, 60, 90, 120, 144</string>
     <string name="henshin_refresh_rate_hz"><xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
