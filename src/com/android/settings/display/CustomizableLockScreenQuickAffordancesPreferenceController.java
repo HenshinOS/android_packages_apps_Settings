@@ -26,6 +26,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.PreferenceControllerMixin;
+import com.android.settings.henshin.HenshinLockscreens;
 import com.android.settingslib.utils.ThreadUtils;
 
 /**
@@ -51,6 +52,10 @@ public class CustomizableLockScreenQuickAffordancesPreferenceController extends
         final Preference preference = screen.findPreference(getPreferenceKey());
         if (preference != null) {
             preference.setOnPreferenceClickListener(preference1 -> {
+                if (HenshinLockscreens.isThere(mContext)) {
+                    mContext.startActivity(HenshinLockscreens.editor("shortcuts"));
+                    return true;
+                }
                 final Intent intent = CustomizableLockScreenUtils.newIntent();
                 final String packageName =
                         mContext.getString(R.string.config_wallpaper_picker_package);

@@ -36,6 +36,7 @@ import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.henshin.HenshinLockscreens;
 import com.android.settingslib.core.lifecycle.LifecycleObserver;
 import com.android.settingslib.core.lifecycle.events.OnResume;
 import com.android.settingslib.core.lifecycle.events.OnStart;
@@ -187,6 +188,10 @@ public class DoubleTapPowerLockscreenTipPreferenceController extends BasePrefere
                     }
             );
             mPreference.setOnPreferenceClickListener(preference -> {
+                if (HenshinLockscreens.isThere(mContext)) {
+                    mContext.startActivity(HenshinLockscreens.editor("shortcuts"));
+                    return true;
+                }
                 final Intent intent = new Intent(Intent.ACTION_SET_WALLPAPER);
                 intent.putExtra("destination", "quick_affordances");
                 // Informs destination it was launched within Settings
