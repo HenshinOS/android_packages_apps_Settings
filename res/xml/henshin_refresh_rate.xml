@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_refresh_rate_screen"
+    android:title="@string/henshin_refresh_rate"
+    settings:keywords="@string/henshin_refresh_rate_keywords">
+
+    <com.android.settings.spa.preference.ComposeGroupSectionPreference
+        android:key="henshin_refresh_rate_choice"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="henshin_refresh_rate_indicator_category"
+        android:title="@string/henshin_refresh_rate_indicator">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_refresh_rate_indicator"
+            android:title="@string/henshin_refresh_rate_indicator_show" />
+    </PreferenceCategory>
+
+    <com.android.settings.henshin.HenshinNotePreference
+        android:key="henshin_refresh_rate_note"
+        android:title="@string/henshin_refresh_rate_note"
+        settings:searchable="false" />
+</PreferenceScreen>

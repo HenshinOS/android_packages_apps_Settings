@@ -666,4 +666,30 @@
     <string name="henshin_prof_reset_confirm">Kembalikan seluruh profil sistem ke pengaturan bawaan?</string>
     <string name="henshin_prof_reset_done">Profil dikembalikan ke bawaan</string>
     <string name="henshin_prof_footer">Ketuk kartu profil untuk mengaktifkan langsung. Gunakan Atur pemicu &amp; aturan untuk otomasi Wi-Fi atau Bluetooth.</string>
+
+    <!-- Display and refresh rate -->
+    <string name="henshin_refresh_rate">Refresh rate</string>
+    <string name="henshin_refresh_rate_keywords">hz, hertz, fps, layar mulus, kecepatan refresh, 60, 90, 120, 144</string>
+    <string name="henshin_refresh_rate_hz"><xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
+    <string name="henshin_refresh_rate_auto">Otomatis</string>
+    <string name="henshin_refresh_rate_high">Tinggi</string>
+    <string name="henshin_refresh_rate_auto_summary">Otomatis, sesuai isi layar</string>
+    <string name="henshin_refresh_rate_high_summary">Tinggi, selalu <xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
+    <string name="henshin_refresh_rate_limit_summary">Hingga <xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
+    <string name="henshin_refresh_rate_auto_description">Naik turun sesuai isi layar, hingga <xliff:g id="value1" example="60">%1$d</xliff:g> Hz.</string>
+    <string name="henshin_refresh_rate_high_description">Bertahan di <xliff:g id="value1" example="60">%1$d</xliff:g> Hz selama memungkinkan. Paling boros baterai.</string>
+    <string name="henshin_refresh_rate_limit_description">Tidak pernah di atas <xliff:g id="value1" example="60">%1$d</xliff:g> Hz. Tetap mulus dan sedikit lebih hemat.</string>
+    <string name="henshin_refresh_rate_standard_description">Tetap di <xliff:g id="value1" example="60">%1$d</xliff:g> Hz. Paling hemat baterai.</string>
+    <string name="henshin_refresh_rate_saver">Penghemat Baterai menyala dan membatasi layar ke 60 Hz. Pilihanmu kembali setelah dimatikan.</string>
+    <string name="henshin_refresh_rate_smoothness">Kemulusan</string>
+    <string name="henshin_refresh_rate_battery">Pemakaian baterai</string>
+    <string name="henshin_refresh_rate_level"><xliff:g id="name1" example="Night Light">%1$s</xliff:g>, <xliff:g id="value2" example="60">%2$d</xliff:g> dari <xliff:g id="value3" example="60">%3$d</xliff:g></string>
+    <string name="henshin_refresh_rate_indicator">Indikator status bar</string>
+    <string name="henshin_refresh_rate_indicator_show">Tampilkan refresh rate</string>
+    <string name="henshin_refresh_rate_indicator_at_clock">Di samping jam</string>
+    <string name="henshin_refresh_rate_indicator_at_icons">Sebelum ikon status, karena Live Notifications ada di samping jam</string>
+    <string name="henshin_refresh_rate_style_classic">Klasik</string>
+    <string name="henshin_refresh_rate_style_lines">Garis laju</string>
+    <string name="henshin_refresh_rate_style_badge">Lencana</string>
+    <string name="henshin_refresh_rate_note">Indikator menampilkan laju layar, bukan FPS aplikasi. Penghemat Baterai membatasi layar ke 60 Hz. Sebagian panel bertahan di satu laju saat layar sangat redup supaya tidak berkedip.</string>
 </resources>

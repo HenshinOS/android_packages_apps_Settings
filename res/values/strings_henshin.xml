@@ -771,4 +771,30 @@
     <string name="henshin_prof_reset_confirm">Restore all system profiles back to default settings?</string>
     <string name="henshin_prof_reset_done">Profiles reset to defaults</string>
     <string name="henshin_prof_footer">Tap any profile card to activate immediately. Use Edit triggers &amp; rules to bind Wi-Fi or Bluetooth automation.</string>
+
+    <!-- Display and refresh rate -->
+    <string name="henshin_refresh_rate">Refresh rate</string>
+    <string name="henshin_refresh_rate_keywords">hz, hertz, fps, smooth display, 60, 90, 120, 144</string>
+    <string name="henshin_refresh_rate_hz"><xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
+    <string name="henshin_refresh_rate_auto">Auto</string>
+    <string name="henshin_refresh_rate_high">High</string>
+    <string name="henshin_refresh_rate_auto_summary">Auto, follows the content</string>
+    <string name="henshin_refresh_rate_high_summary">High, always <xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
+    <string name="henshin_refresh_rate_limit_summary">Up to <xliff:g id="value1" example="60">%1$d</xliff:g> Hz</string>
+    <string name="henshin_refresh_rate_auto_description">Goes up and down with what is on the screen, up to <xliff:g id="value1" example="60">%1$d</xliff:g> Hz.</string>
+    <string name="henshin_refresh_rate_high_description">Stays at <xliff:g id="value1" example="60">%1$d</xliff:g> Hz whenever it can. Uses the most battery.</string>
+    <string name="henshin_refresh_rate_limit_description">Never goes above <xliff:g id="value1" example="60">%1$d</xliff:g> Hz. Smooth, and saves some battery.</string>
+    <string name="henshin_refresh_rate_standard_description">Stays at <xliff:g id="value1" example="60">%1$d</xliff:g> Hz. Saves the most battery.</string>
+    <string name="henshin_refresh_rate_saver">Battery Saver is on and limits the screen to 60 Hz. Your choice returns when it is off.</string>
+    <string name="henshin_refresh_rate_smoothness">Smoothness</string>
+    <string name="henshin_refresh_rate_battery">Battery use</string>
+    <string name="henshin_refresh_rate_level"><xliff:g id="name1" example="Night Light">%1$s</xliff:g>, <xliff:g id="value2" example="60">%2$d</xliff:g> of <xliff:g id="value3" example="60">%3$d</xliff:g></string>
+    <string name="henshin_refresh_rate_indicator">Status bar indicator</string>
+    <string name="henshin_refresh_rate_indicator_show">Show refresh rate</string>
+    <string name="henshin_refresh_rate_indicator_at_clock">Next to the clock</string>
+    <string name="henshin_refresh_rate_indicator_at_icons">Before the status icons, as Live Notifications is next to the clock</string>
+    <string name="henshin_refresh_rate_style_classic">Classic</string>
+    <string name="henshin_refresh_rate_style_lines">Speed lines</string>
+    <string name="henshin_refresh_rate_style_badge">Badge</string>
+    <string name="henshin_refresh_rate_note">The indicator shows the rate of the screen, not the frames of an app. Battery Saver limits the screen to 60 Hz. Some panels keep one rate while the screen is very dim, so that it does not flicker.</string>
 </resources>
