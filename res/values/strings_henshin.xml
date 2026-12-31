@@ -888,6 +888,9 @@
     <string name="henshin_color_live_summary">Reading mode and more</string>
     <string name="henshin_color_reset">Reset adjustments</string>
 
+    <!-- Row of the homepage that opens the settings of the launcher -->
+    <string name="henshin_home_screen_title">Home screen</string>
+
     <!-- Wallpaper and style -->
     <string name="henshin_wallpaper_title">Wallpaper and style</string>
     <string name="henshin_wallpaper_keywords">wallpaper, background, lock screen, clock, icons, shape, grid, color, theme, style</string>

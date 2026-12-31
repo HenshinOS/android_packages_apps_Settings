@@ -58,6 +58,7 @@ object HenshinIcon {
                 Spec(R.drawable.henshin_glyph_appearance, R.color.henshin_icon_indigo),
             "top_level_display" to Spec(R.drawable.henshin_glyph_display, R.color.henshin_icon_blue),
             "top_level_wallpaper" to Spec(R.drawable.henshin_glyph_wallpaper, R.color.henshin_icon_sky),
+            "top_level_henshin_home" to Spec(R.drawable.henshin_glyph_home, R.color.henshin_icon_purple),
             "top_level_communal" to Spec(R.drawable.henshin_glyph_hub, R.color.henshin_icon_indigo),
             "top_level_notifications" to Spec(R.drawable.henshin_glyph_bell, R.color.henshin_icon_red),
             "top_level_sound" to Spec(R.drawable.henshin_glyph_sound, R.color.henshin_icon_pink),

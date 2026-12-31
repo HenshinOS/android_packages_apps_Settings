@@ -778,6 +778,9 @@
     <string name="henshin_color_live_summary">Mode baca dan lainnya</string>
     <string name="henshin_color_reset">Kembalikan penyesuaian</string>
 
+    <!-- Row of the homepage that opens the settings of the launcher -->
+    <string name="henshin_home_screen_title">Beranda</string>
+
     <!-- Wallpaper and style -->
     <string name="henshin_wallpaper_title">Wallpaper dan gaya</string>
     <string name="henshin_wallpaper_keywords">wallpaper, latar, layar kunci, jam, ikon, bentuk, susunan, warna, tema, gaya</string>
