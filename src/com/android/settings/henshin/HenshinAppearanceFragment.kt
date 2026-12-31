@@ -25,7 +25,6 @@ import com.android.settings.display.darkmode.DarkModeStorage
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settings.system.ShadePanelsPreferenceController
 import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
-import com.android.settingslib.Utils
 import com.android.settingslib.search.SearchIndexable
 
 /** Theme and viewing preferences backed by the same stores as the Android detail pages. */
@@ -87,7 +86,7 @@ class HenshinAppearanceFragment : DashboardFragment() {
         findPreference<Preference>("henshin_size")?.summary =
             HenshinTextSizeFragment.summary(requireContext())
         findPreference<Preference>("henshin_glass")?.summary =
-            Utils.formatPercentage(HenshinGlassIntensity.read(requireContext()))
+            getString(HenshinGlassFragment.readStyle(requireContext()).preset.label)
     }
 
     override fun onStop() {

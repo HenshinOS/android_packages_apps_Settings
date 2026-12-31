@@ -57,7 +57,7 @@ object HenshinCardMaterial {
         val dark = isDark(context)
         var base = style.surfaceColor ?: defaultCard
         if (style.tint != null && style.tintAlpha > 0f) {
-            val blendWeight = (style.tintAlpha * if (dark) 0.42f else 0.30f).coerceIn(0f, 0.85f)
+            val blendWeight = (style.surfaceTint * if (dark) 0.42f else 0.30f).coerceIn(0f, 0.85f)
             base = ColorUtils.blendARGB(base, style.tint, blendWeight)
         }
         if (style.brightness != 0f) {
@@ -67,7 +67,10 @@ object HenshinCardMaterial {
                 else ColorUtils.blendARGB(base, Color.BLACK, -shift)
         }
         if (style.surfaceColor == null) {
-            val intensity = HenshinGlassIntensity.intensity(style.blur)
+            // Nothing lies behind a card, so it does not get any clearer with clear glass.
+            val intensity =
+                if (style.isClear) HenshinGlassIntensity.DEFAULT
+                else HenshinGlassIntensity.intensity(style.blur)
             val baseAlpha = Color.alpha(base) / 255f
             val targetAlpha =
                 if (dark) HenshinGlassIntensity.opacity(intensity, 0.92f, 0.72f, 1.0f)
@@ -112,7 +115,9 @@ object HenshinCardMaterial {
     fun shadowColor(style: GlassStyle, dark: Boolean): Int {
         if (!style.shadow || style.shadowAlpha <= 0f) return Color.TRANSPARENT
         val base = style.shadowColor ?: 0xFF0B1220.toInt()
-        val factor = (style.shadowAlpha * if (dark) 0.6f else 1.0f).coerceIn(0f, 0.6f)
+        // Clear glass floats high above a wallpaper, but a card lies on a plain page.
+        val lift = if (style.isClear) 0.4f else 1.0f
+        val factor = (style.shadowAlpha * lift * if (dark) 0.6f else 1.0f).coerceIn(0f, 0.6f)
         return withAlpha(base, factor)
     }
 
@@ -138,7 +143,7 @@ object HenshinCardMaterial {
 
     /** Makes [tiles], such as the buttons inside a card, follow the same style and corners. */
     fun applyTiles(context: Context, vararg tiles: View) {
-        val style = HenshinGlassFragment.readStyle(context)
+        val style = HenshinGlassFragment.readStyle(context).onPage()
         val solid = isSolid(context)
         val density = context.resources.displayMetrics.density
         val ground = ContextCompat.getColor(context, R.color.henshin_aurora_tile)

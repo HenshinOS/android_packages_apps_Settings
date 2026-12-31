@@ -10,21 +10,21 @@ import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.ColorInt
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
@@ -37,20 +37,23 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.android.settings.R
 import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
 import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.GlassRim
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.colorControls
-import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.liquid
 import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.highlight.HighlightStyle
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.RoundedRectangle
-import androidx.compose.ui.unit.DpOffset
 
 private const val HEADER_SCALE = 2
+/** In dp. */
+private const val TEXT_BLUR = 12f
 
 /**
  * Liquid glass behind a view that floats over a scrolling list.
@@ -164,7 +167,14 @@ private fun GlassContent(
         }
     }
     val styleNow = glassStyle.value
-    val intensity = remember(styleNow) { HenshinGlassIntensity.intensity(styleNow.blur) }
+    val intensity =
+        remember(styleNow) {
+            if (styleNow.isClear) HenshinGlassIntensity.DEFAULT
+            else HenshinGlassIntensity.intensity(styleNow.blur)
+        }
+    // Rows of text pass below it, and those must not mix with what is written on it.
+    val blurNow = if (styleNow.isClear) maxOf(styleNow.blur, TEXT_BLUR) else styleNow.blur
+    val rim = remember { GlassRim() }
     val glassPosition = remember { FloatArray(2) }
     val sourcePosition = remember { IntArray(2) }
     val backdrop = rememberCanvasBackdrop {
@@ -239,7 +249,7 @@ private fun GlassContent(
                         androidx.compose.ui.graphics.lerp(
                             rawSurface,
                             Color(styleNow.tint),
-                            (styleNow.tintAlpha * if (dark) .45f else .35f).coerceIn(0f, .85f),
+                            (styleNow.surfaceTint * if (dark) .45f else .35f).coerceIn(0f, .85f),
                         )
                     } else {
                         rawSurface
@@ -248,10 +258,11 @@ private fun GlassContent(
                     backdrop = backdrop,
                     shape = { shape },
                     effects = {
-                        blur(styleNow.blur.dp.toPx())
-                        lens(
+                        blur(blurNow.dp.toPx())
+                        liquid(
                             styleNow.refractionHeight.dp.toPx(),
                             styleNow.refractionAmount.dp.toPx(),
+                            styleNow.wave.dp.toPx() / 2,
                             depthEffect = styleNow.depth,
                             chromaticAberration = styleNow.chromaticAberration,
                         )
@@ -262,7 +273,7 @@ private fun GlassContent(
                         )
                     },
                     highlight = {
-                        if (!styleNow.highlight) null
+                        if (!styleNow.highlight || styleNow.isClear) null
                         else
                             Highlight(
                                 width = styleNow.highlightWidth.dp,
@@ -294,7 +305,20 @@ private fun GlassContent(
                     },
                     onDrawSurface = { drawRect(surface) },
                     onDrawFront = {
-                        if (styleNow.border) {
+                        if (styleNow.isClear) {
+                            drawIntoCanvas {
+                                rim.draw(
+                                    it.nativeCanvas,
+                                    0f,
+                                    0f,
+                                    size.width,
+                                    size.height,
+                                    HenshinControlsShape.corner(cardCorner.value).dp.toPx(),
+                                    styleNow.rim * if (dark) .5f else 1f,
+                                    density,
+                                )
+                            }
+                        } else if (styleNow.border) {
                             val edge =
                                 styleNow.borderColor?.let { Color(it) }
                                     ?: Color.White.copy(alpha = .35f)
@@ -327,7 +351,7 @@ private fun GlassContent(
                         androidx.compose.ui.graphics.lerp(
                             rawHeaderSurface,
                             Color(styleNow.tint),
-                            (styleNow.tintAlpha * .28f).coerceIn(0f, .65f),
+                            (styleNow.surfaceTint * .28f).coerceIn(0f, .65f),
                         )
                     } else {
                         rawHeaderSurface
@@ -357,7 +381,7 @@ private fun GlassContent(
                         backdrop = backdrop,
                         shape = { RectangleShape },
                         effects = {
-                            blur(styleNow.blur.dp.toPx() / HEADER_SCALE)
+                            blur(blurNow.dp.toPx() / HEADER_SCALE)
                             colorControls(
                                 brightness = styleNow.brightness,
                                 contrast = styleNow.contrast,

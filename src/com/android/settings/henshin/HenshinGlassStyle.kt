@@ -61,11 +61,91 @@ data class GlassStyle(
     val stiffness: Float = 380f,
     val damping: Float = 1f,
     val touchHighlight: Boolean = true,
+    /** How far what is behind the glass sways over the whole pane, in dp. */
+    val wave: Float = 0f,
+    /**
+     * How much of a clear white, or of [tint], lies on glass through which the screen is seen. With
+     * a negative one it is the ground of the theme, as it was before there was this value.
+     */
+    val milk: Float = OF_THEME,
+    /** The strength of the crisp light on the edge. A negative one leaves it to the highlight. */
+    val rim: Float = OF_THEME,
 ) {
+    /** Whether this is glass of its own and not the theme with something seen through it. */
+    val isClear: Boolean
+        get() = milk >= 0f
+
+    /** How much of what lies on clear glass is drawn. A color needs more of it than white does. */
+    val milkAlpha: Float
+        get() = if (tint == null) milk.coerceAtLeast(0f) else (maxOf(milk, .1f) * 1.5f).coerceAtMost(1f)
+
+    /** This as glass that the page in Settings can change, if it is from before there was any. */
+    fun asClear(): GlassStyle =
+        if (isClear) this
+        else
+            copy(milk = Liquid.milk, tintAlpha = 1f, surfaceColor = null, borderColor = null)
+                .withBend(bend)
+                .withRim(if (highlight) highlightAlpha else 0f)
+
+    /** For a card on a plain page, which the light of an edge in front of a wallpaper would outdo. */
+    fun onPage(): GlassStyle =
+        if (isClear) copy(highlightAlpha = rim * .4f, borderAlpha = rim * .4f) else this
+
+    /** How strongly [tint] colors a ground that is there anyway. */
+    val surfaceTint: Float
+        get() = if (isClear) milkAlpha * 2f else tintAlpha
+
+    // What the page in Settings changes with one slider each
+
+    /** From flat to liquid, 0 to 1. */
+    val bend: Float
+        get() = (refractionAmount / FULL_BEND).coerceIn(0f, 1f)
+
+    fun withBend(bend: Float): GlassStyle =
+        copy(
+            refractionHeight = 6f + 18f * bend,
+            refractionAmount = FULL_BEND * bend,
+            wave = 46f * bend,
+        )
+
+    fun withRim(rim: Float): GlassStyle =
+        copy(
+            rim = rim,
+            highlight = rim > 0f,
+            highlightAlpha = rim,
+            border = rim > 0f,
+            borderAlpha = rim,
+        )
+
+    /** How deep the shadow is, 0 to 1. */
+    val shade: Float
+        get() = if (shadow) (shadowAlpha / FULL_SHADE).coerceIn(0f, 1f) else 0f
+
+    fun withShade(shade: Float): GlassStyle =
+        copy(
+            shadow = shade > 0f,
+            shadowAlpha = FULL_SHADE * shade,
+            shadowRadius = 14f,
+            shadowOffset = 4f,
+        )
+
+    /** How much a block gives way to a finger, 0 to 1. */
+    val bounce: Float
+        get() = ((1f - pressScale) / FULL_BOUNCE).coerceIn(0f, 1f)
+
+    fun withBounce(bounce: Float): GlassStyle =
+        copy(
+            pressScale = 1f - FULL_BOUNCE * bounce,
+            damping = 1.2f - .7f * bounce,
+            stiffness = 380f,
+            elastic = true,
+        )
+
     /** Which preset this is, or [GlassPreset.Custom] once any value differs. */
     val preset: GlassPreset
         get() =
-            when (this) {
+            // The corners have a setting of their own.
+            when (copy(corner = DEFAULT_CORNER)) {
                 Liquid -> GlassPreset.Liquid
                 Vibrant -> GlassPreset.Vibrant
                 Gaussian -> GlassPreset.Gaussian
@@ -118,6 +198,9 @@ data class GlassStyle(
             field("stiffness", stiffness)
             field("damping", damping)
             field("touchHighlight", touchHighlight)
+            field("wave", wave)
+            field("milk", milk)
+            field("rim", rim)
             append('}')
         }
 
@@ -130,31 +213,34 @@ data class GlassStyle(
         const val MAX_PRESS_SCALE = 1.2f
         const val MIN_STIFFNESS = 50f
 
-        /** The glass as it was before it could be changed. */
-        val Liquid = GlassStyle()
+        const val OF_THEME = -1f
+        private const val FULL_BEND = 58f
+        private const val FULL_SHADE = .4f
+        private const val FULL_BOUNCE = .08f
 
-        /** More color, a thinner tint, a firmer edge and more refraction. */
+        /** Nearly clear, with a bright edge and a sway like that of poured glass. */
+        val Liquid =
+            GlassStyle(blur = 3f, saturation = 1.3f, brightness = .02f, contrast = 1.04f, milk = .2f)
+                .withBend(.62f)
+                .withRim(.85f)
+                .withShade(.55f)
+                .withBounce(.5f)
+
+        /** Softer, and with much more of the colors behind it. */
         val Vibrant =
-            GlassStyle(
-                saturation = 2f,
-                tintAlpha = .65f,
-                highlightWidth = 1.5f,
-                refractionHeight = 20f,
-                refractionAmount = 40f,
-            )
+            GlassStyle(blur = 16f, saturation = 2.1f, brightness = .05f, contrast = 1.06f, milk = .08f)
+                .withBend(.3f)
+                .withRim(.55f)
+                .withShade(.45f)
+                .withBounce(.5f)
 
-        /** Only a blur: no refraction, no edge, and soft shadows. */
+        /** Frosted and even: nothing bends in it. */
         val Gaussian =
-            GlassStyle(
-                blur = 24f,
-                saturation = 1f,
-                refractionHeight = 0f,
-                refractionAmount = 0f,
-                highlight = false,
-                shadowRadius = 20f,
-                shadowOffset = 6f,
-                shadowAlpha = .06f,
-            )
+            GlassStyle(blur = 30f, saturation = 1.15f, brightness = .02f, milk = .18f)
+                .withBend(0f)
+                .withRim(.28f)
+                .withShade(.35f)
+                .withBounce(.3f)
 
         /** The presets by their name in the text, and [Liquid] for anything else. */
         fun preset(key: String?): GlassStyle =
@@ -163,6 +249,10 @@ data class GlassStyle(
                 GlassPreset.Gaussian.key -> Gaussian
                 else -> Liquid
             }
+
+        /** The preset glass with the blur that was chosen before there was a whole style. */
+        fun ofBlur(blur: Float, isUsual: Boolean): GlassStyle =
+            if (isUsual) Liquid else Liquid.copy(blur = blur)
 
         /** The style in the text, or [Liquid] when the text is empty or broken. */
         fun parse(text: String): GlassStyle {
@@ -173,7 +263,12 @@ data class GlassStyle(
                 } catch (_: Exception) {
                     return Liquid
                 }
-            val base = preset(values["preset"] as? String)
+            val name = values["preset"] as? String
+            val base = preset(name)
+            // A text from before these presets were made anew only says which one it was, but what
+            // the user made of the glass stays as it is.
+            val isOld = "milk" !in values
+            if (isOld && name != null && name != GlassPreset.Custom.key) return base
             fun number(name: String, fallback: Float, from: Float, to: Float) =
                 ((values[name] as? Number)?.toFloat() ?: fallback).coerceIn(from, to)
             fun color(name: String, fallback: Int?) =
@@ -219,6 +314,9 @@ data class GlassStyle(
                 stiffness = number("stiffness", base.stiffness, MIN_STIFFNESS, 2000f),
                 damping = number("damping", base.damping, .1f, 2f),
                 touchHighlight = flag("touchHighlight", base.touchHighlight),
+                wave = number("wave", if (isOld) 0f else base.wave, 0f, 60f),
+                milk = number("milk", OF_THEME, OF_THEME, 1f),
+                rim = number("rim", OF_THEME, OF_THEME, 1f),
             )
         }
     }

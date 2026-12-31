@@ -163,16 +163,7 @@ class HenshinPerformanceFragment : DashboardFragment() {
         memoryGuardSwitch.isChecked = Settings.Global.getInt(resolver, KEY_MEMORY_GUARD, 1) == 1
         idleZramSwitch.isChecked = Settings.Global.getInt(resolver, KEY_IDLE_ZRAM_POLISH, 1) == 1
 
-        val glassPreset = HenshinGlassFragment.readStyle(ctx).preset
-        liquidGlassPref.summary =
-            getString(
-                when (glassPreset) {
-                    GlassPreset.Liquid -> R.string.henshin_glass_preset_liquid
-                    GlassPreset.Vibrant -> R.string.henshin_glass_preset_vibrant
-                    GlassPreset.Gaussian -> R.string.henshin_glass_preset_gaussian
-                    GlassPreset.Custom -> R.string.henshin_glass_preset_custom
-                }
-            )
+        liquidGlassPref.summary = getString(HenshinGlassFragment.readStyle(ctx).preset.label)
 
         batteryTempC = readBatteryTemp()
         fasTier = detectFasTier()

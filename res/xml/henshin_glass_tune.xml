@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="henshin_glass_tune_screen"
+    android:title="@string/henshin_glass_tune">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_glass_tone_card">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_tone"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="henshin_glass_light_card">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="henshin_glass_light"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

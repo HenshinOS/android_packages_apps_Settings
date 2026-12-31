@@ -59,7 +59,7 @@ class HenshinCardPainter(private val context: Context) {
     /** Reads the settings again. */
     fun refresh() {
         solid = HenshinCardMaterial.isSolid(context)
-        style = HenshinGlassFragment.readStyle(context)
+        style = HenshinGlassFragment.readStyle(context).onPage()
         cornerPx = HenshinCardMaterial.cornerRadiusPx(context)
         fillPaint.color = HenshinCardMaterial.surfaceColor(context, style, solid)
     }

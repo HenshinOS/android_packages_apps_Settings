@@ -7,815 +7,567 @@ package com.android.settings.henshin.compose
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.android.settings.R
-import com.android.settings.henshin.GlassColorField
 import com.android.settings.henshin.GlassPreset
 import com.android.settings.henshin.GlassStyle
 import com.android.settings.henshin.HenshinGlassEditor
-import com.android.settings.henshin.HenshinGlassIntensity
+import com.android.settings.henshin.HenshinGlassWallpaper
+import com.android.settings.henshin.label
 import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
 import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.GlassRim
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.colorControls
-import com.kyant.backdrop.effects.lens
-import com.kyant.backdrop.highlight.Highlight
-import com.kyant.backdrop.highlight.HighlightStyle
+import com.kyant.backdrop.effects.liquid
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.RoundedRectangle
 import kotlin.math.roundToInt
 
-private fun Float.dpText() = "${roundToInt()} dp"
+private val StageShape = RoundedCornerShape(26.dp)
+private val Dark = Color(0xFF101A16)
 
-private fun Float.percentText() = "${(this * 100).roundToInt()}%"
-
-private fun Float.timesText() = "%.2f".format(this)
-
-/** The style with one color changed, or with the color of the theme back. */
-private fun GlassStyle.withColor(field: GlassColorField, color: Int?): GlassStyle =
-    when (field) {
-        GlassColorField.TINT -> copy(tint = color)
-        GlassColorField.SURFACE -> copy(surfaceColor = color)
-        GlassColorField.HIGHLIGHT -> copy(highlightColor = color)
-        GlassColorField.BORDER -> copy(borderColor = color)
-        GlassColorField.SHADOW -> copy(shadowColor = color)
-    }
-
-private fun GlassStyle.colorOf(field: GlassColorField): Int? =
-    when (field) {
-        GlassColorField.TINT -> tint
-        GlassColorField.SURFACE -> surfaceColor
-        GlassColorField.HIGHLIGHT -> highlightColor
-        GlassColorField.BORDER -> borderColor
-        GlassColorField.SHADOW -> shadowColor
-    }
-
+/** The glass on the wallpaper of the user: a tile, a button and a dock, which can be moved. */
 @Composable
-private fun glassTitle(field: GlassColorField): String =
-    stringResource(
-        when (field) {
-            GlassColorField.TINT -> R.string.henshin_glass_tint_color
-            GlassColorField.SURFACE -> R.string.henshin_glass_surface_color
-            GlassColorField.HIGHLIGHT -> R.string.henshin_glass_highlight_color
-            GlassColorField.BORDER -> R.string.henshin_glass_border_color
-            GlassColorField.SHADOW -> R.string.henshin_glass_shadow_color
+fun GlassStage(editor: HenshinGlassEditor) {
+    val picture = editor.picture
+    Stage(picture, 206.dp) { size ->
+        Movable(DpOffset(14.dp, 16.dp), DpSize(150.dp, 64.dp), 24.dp, size, editor.style, picture) {
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 13.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(38.dp).background(Color(0xFF2F7BE6), CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painterResource(R.drawable.henshin_glyph_wifi),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                        tint = Color.White,
+                    )
+                }
+                Column {
+                    Text(
+                        stringResource(R.string.henshin_glass_preview_tile_title),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(R.string.henshin_glass_preview_tile_status),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
         }
-    )
-
-/** Sticky live preview of the glass: draggable tile, volume pill, scene/theme chips, and presets. */
-@Composable
-fun GlassPreviewCard(editor: HenshinGlassEditor) {
-    val style = editor.style
-    val systemNight = isSystemInDarkTheme()
-    var previewDark by remember(systemNight) { mutableStateOf(systemNight) }
-    var gridScene by remember { mutableStateOf(true) }
-    HenshinCategory {
-        Row(
-            Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            PreviewChip(
-                label = stringResource(R.string.henshin_glass_bg_soft),
-                selected = !gridScene,
-                onClick = { gridScene = false },
-            )
-            PreviewChip(
-                label = stringResource(R.string.henshin_glass_bg_grid),
-                selected = gridScene,
-                onClick = { gridScene = true },
-            )
-            PreviewChip(
-                label =
-                    stringResource(
-                        if (previewDark) R.string.henshin_glass_theme_dark
-                        else R.string.henshin_glass_theme_light
-                    ),
-                selected = previewDark,
-                onClick = { previewDark = !previewDark },
-            )
-        }
-        GlassSample(
-            style = style,
-            night = previewDark,
-            grid = gridScene,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-        GlassChoiceRow(
-            title = stringResource(R.string.henshin_glass_preset),
-            choices =
-                listOf(
-                    stringResource(R.string.henshin_glass_preset_liquid),
-                    stringResource(R.string.henshin_glass_preset_vibrant),
-                    stringResource(R.string.henshin_glass_preset_gaussian),
-                    stringResource(R.string.henshin_glass_preset_custom),
-                ),
-            selected = style.preset.ordinal,
-            onSelect = { index ->
-                editor.style =
-                    when (GlassPreset.entries[index]) {
-                        GlassPreset.Liquid -> GlassStyle.Liquid
-                        GlassPreset.Vibrant -> GlassStyle.Vibrant
-                        GlassPreset.Gaussian -> GlassStyle.Gaussian
-                        GlassPreset.Custom -> style
-                    }
-            },
-        )
-    }
-}
-
-@Composable
-private fun PreviewChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    val bg =
-        if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.surfaceVariant
-    val fg =
-        if (selected) MaterialTheme.colorScheme.onPrimary
-        else MaterialTheme.colorScheme.onSurfaceVariant
-    Text(
-        text = label,
-        style = MaterialTheme.typography.labelSmall,
-        color = fg,
-        modifier =
-            Modifier.clip(RoundedCornerShape(10.dp))
-                .background(bg)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 10.dp, vertical = 5.dp),
-    )
-}
-
-/** Interactive preview scene with a draggable Control Center tile and a volume pill. */
-@Composable
-private fun GlassSample(
-    style: GlassStyle,
-    night: Boolean,
-    grid: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    val density = LocalDensity.current
-    val scene: DrawScope.() -> Unit = remember(night, grid) { { drawScene(night, grid) } }
-    val backdrop = rememberCanvasBackdrop(scene)
-    val interaction = remember { MutableInteractionSource() }
-    val isPressed by interaction.collectIsPressedAsState()
-    val damping = if (style.elastic) style.damping * .55f else style.damping
-    val scale by
-        animateFloatAsState(
-            targetValue = if (isPressed) style.pressScale else 1f,
-            animationSpec = spring(stiffness = style.stiffness, dampingRatio = damping),
-            label = "glassScale",
-        )
-    val sink by
-        animateFloatAsState(
-            targetValue = if (isPressed) style.pressDepth else 0f,
-            animationSpec = spring(stiffness = style.stiffness, dampingRatio = style.damping),
-            label = "glassSink",
-        )
-    val corner = com.android.settings.henshin.HenshinControlsShape.corner(com.android.settings.henshin.HenshinControlsShape.readCard(androidx.compose.ui.platform.LocalContext.current)).dp
-    val tileShape = RoundedRectangle(corner)
-    val pillShape = RoundedRectangle(24.dp)
-    val surface = MaterialTheme.colorScheme.surface
-    // Keep preview glass translucent so blur, refraction, and grid lines show through vividly.
-    // GlassStyle.Liquid defaults tintAlpha to 1f (opaque surface fallback in SystemUI).
-    val previewAlpha = (style.tintAlpha * 0.34f).coerceIn(0f, 0.55f)
-    val ground =
-        (style.surfaceColor?.let(::Color) ?: style.tint?.let(::Color) ?: surface).copy(
-            alpha = previewAlpha
-        )
-    val textPrimary = if (night) Color(0xFFFFFFFF) else Color(0xFF0F172A)
-    val textSecondary = if (night) Color(0xFFE2E8F0) else Color(0xFF1E293B)
-    var offsetX by remember { mutableFloatStateOf(with(density) { 14.dp.toPx() }) }
-    var offsetY by remember { mutableFloatStateOf(with(density) { 26.dp.toPx() }) }
-    val tileW = 166.dp
-    val tileH = 92.dp
-
-    BoxWithConstraints(
-        modifier
-            .fillMaxWidth()
-            .height(172.dp)
-            .graphicsLayer { clip = true }
-            .clip(RoundedCornerShape(18.dp))
-    ) {
-        val maxXPx = with(density) { (maxWidth - tileW - 8.dp).toPx().coerceAtLeast(0f) }
-        val maxYPx = with(density) { (maxHeight - tileH - 8.dp).toPx().coerceAtLeast(0f) }
-
-        // Background scene drawn via rememberCanvasBackdrop (reused by both glass surfaces)
-        androidx.compose.foundation.Canvas(Modifier.fillMaxSize(), onDraw = scene)
-
-        // Volume pill reference (stationary right-bottom)
-        Box(
-            Modifier.align(Alignment.BottomEnd)
-                .padding(end = 14.dp, bottom = 14.dp)
-                .width(134.dp)
-                .height(44.dp)
-                .drawBackdrop(
-                    backdrop = backdrop,
-                    shape = { pillShape },
-                    effects = {
-                        blur(style.blur.dp.toPx())
-                        lens(
-                            style.refractionHeight.dp.toPx(),
-                            style.refractionAmount.dp.toPx(),
-                            depthEffect = style.depth,
-                            chromaticAberration = style.chromaticAberration,
-                        )
-                        colorControls(
-                            brightness = style.brightness,
-                            contrast = style.contrast,
-                            saturation = style.saturation,
-                        )
-                    },
-                    onDrawSurface = { drawRect(ground) },
-                    onDrawFront = {
-                        if (style.border) {
-                            val edge =
-                                style.borderColor?.let(::Color) ?: Color.White.copy(alpha = .35f)
-                            val line = 1.dp.toPx()
-                            drawRoundRect(
-                                color = edge.copy(alpha = edge.alpha * style.borderAlpha),
-                                topLeft = Offset(line / 2, line / 2),
-                                size = Size(size.width - line, size.height - line),
-                                cornerRadius = CornerRadius(24.dp.toPx()),
-                                style = Stroke(line),
-                            )
-                        }
-                    },
+        Movable(DpOffset(196.dp, 26.dp), DpSize(118.dp, 44.dp), 22.dp, size, editor.style, picture) {
+            Row(
+                Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    painterResource(R.drawable.henshin_glyph_sound),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
                 )
-                .clip(pillShape),
-            contentAlignment = Alignment.Center,
+                Text(
+                    stringResource(R.string.henshin_glass_preview_pill),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+            }
+        }
+        val icons = editor.icons
+        Movable(DpOffset(28.dp, 112.dp), DpSize(276.dp, 74.dp), 28.dp, size, editor.style, picture) {
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 18.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                for (icon in icons) {
+                    Image(
+                        remember(icon) { icon.asImageBitmap() },
+                        contentDescription = null,
+                        modifier = Modifier.size(46.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** One pane of glass, for the page where only details change. */
+@Composable
+fun GlassSmallStage(editor: HenshinGlassEditor) {
+    Stage(editor.picture, 124.dp) { size ->
+        Movable(
+            DpOffset(size.width / 2 - 110.dp, 26.dp),
+            DpSize(220.dp, 72.dp),
+            28.dp,
+            size,
+            editor.style,
+            editor.picture,
         ) {
             Text(
-                text = stringResource(R.string.henshin_glass_preview_pill),
-                style = MaterialTheme.typography.labelMedium,
-                color = textPrimary,
+                stringResource(R.string.henshin_glass_title),
+                Modifier.align(Alignment.Center),
+                style = MaterialTheme.typography.titleMedium,
             )
         }
-
-        // Draggable Control Center tile
-        Box(
-            Modifier.offset { IntOffset(offsetX.roundToInt(), offsetY.roundToInt()) }
-                .size(width = tileW, height = tileH)
-                .graphicsLayer {
-                    scaleX = scale
-                    scaleY = scale
-                    translationY = sink.dp.toPx()
-                }
-                .pointerInput(maxXPx, maxYPx) {
-                    detectDragGestures { change, dragAmount ->
-                        change.consume()
-                        offsetX = (offsetX + dragAmount.x).coerceIn(0f, maxXPx)
-                        offsetY = (offsetY + dragAmount.y).coerceIn(0f, maxYPx)
-                    }
-                }
-                .drawBackdrop(
-                    backdrop = backdrop,
-                    shape = { tileShape },
-                    effects = {
-                        blur(style.blur.dp.toPx())
-                        lens(
-                            style.refractionHeight.dp.toPx(),
-                            style.refractionAmount.dp.toPx(),
-                            depthEffect = style.depth,
-                            chromaticAberration = style.chromaticAberration,
-                        )
-                        colorControls(
-                            brightness = style.brightness,
-                            contrast = style.contrast,
-                            saturation = style.saturation,
-                        )
-                    },
-                    highlight = {
-                        if (!style.highlight) null
-                        else
-                            Highlight(
-                                width = style.highlightWidth.dp,
-                                blurRadius = style.highlightBlur.dp,
-                                alpha =
-                                    if (night) style.highlightAlpha * .8f else style.highlightAlpha,
-                                style =
-                                    style.highlightColor?.let {
-                                        HighlightStyle.Default(color = Color(it))
-                                    } ?: HighlightStyle.Default,
-                            )
-                    },
-                    shadow = {
-                        if (!style.shadow) null
-                        else
-                            Shadow(
-                                radius = style.shadowRadius.dp,
-                                offset = DpOffset(0.dp, style.shadowOffset.dp),
-                                color =
-                                    (style.shadowColor?.let(::Color) ?: Color(0xFF0B1220)).copy(
-                                        alpha =
-                                            if (night) style.shadowAlpha * .6f
-                                            else style.shadowAlpha
-                                    ),
-                            )
-                    },
-                    onDrawSurface = { drawRect(ground) },
-                    onDrawFront = {
-                        if (style.border) {
-                            val edge =
-                                style.borderColor?.let(::Color) ?: Color.White.copy(alpha = .35f)
-                            val line = 1.dp.toPx()
-                            drawRoundRect(
-                                color = edge.copy(alpha = edge.alpha * style.borderAlpha),
-                                topLeft = Offset(line / 2, line / 2),
-                                size = Size(size.width - line, size.height - line),
-                                cornerRadius = CornerRadius(corner.toPx()),
-                                style = Stroke(line),
-                            )
-                        }
-                        if (isPressed && style.touchHighlight) {
-                            drawRoundRect(
-                                color = Color.White.copy(alpha = .1f),
-                                cornerRadius = CornerRadius(corner.toPx()),
-                            )
-                        }
-                    },
-                )
-                .clip(tileShape)
-                .clickable(interactionSource = interaction, indication = null) {}
-        ) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Box(
-                        Modifier.size(30.dp).clip(CircleShape).background(Color(0xFF007AFF)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("W", style = MaterialTheme.typography.labelMedium, color = Color.White)
-                    }
-                    Column {
-                        Text(
-                            text = stringResource(R.string.henshin_glass_preview_tile_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = textPrimary,
-                        )
-                        Text(
-                            text = stringResource(R.string.henshin_glass_preview_tile_status),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = textSecondary,
-                        )
-                    }
-                }
-                Text(
-                    text = stringResource(R.string.henshin_glass_preview_drag_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = textSecondary,
-                )
-            }
-        }
-    }
-}
-
-/** A lively picture behind the glass: color, light, and optional high-contrast grid lines to bend. */
-private fun DrawScope.drawScene(night: Boolean, grid: Boolean) {
-    drawRect(if (night) Color(0xFF0F172A) else Color(0xFFE6EEFA))
-    drawCircle(
-        color = Color(0xFF3B82F6).copy(alpha = .85f),
-        radius = size.minDimension * .62f,
-        center = Offset(size.width * .16f, size.height * .22f),
-    )
-    drawCircle(
-        color = Color(0xFF14B8A6).copy(alpha = .75f),
-        radius = size.minDimension * .55f,
-        center = Offset(size.width * .56f, size.height * .82f),
-    )
-    drawCircle(
-        color = Color(0xFFF59E0B).copy(alpha = .78f),
-        radius = size.minDimension * .48f,
-        center = Offset(size.width * .92f, size.height * .88f),
-    )
-    drawCircle(
-        color = Color(0xFF8B5CF6).copy(alpha = .72f),
-        radius = size.minDimension * .42f,
-        center = Offset(size.width * .78f, size.height * .10f),
-    )
-    if (grid) {
-        val lineColor = (if (night) Color.White else Color(0xFF0F172A)).copy(alpha = if (night) .18f else .14f)
-        val step = size.height / 6f
-        var x = step
-        while (x < size.width) {
-            drawLine(lineColor, Offset(x, 0f), Offset(x, size.height), strokeWidth = 2f)
-            x += step
-        }
-        var y = step
-        while (y < size.height) {
-            drawLine(lineColor, Offset(0f, y), Offset(size.width, y), strokeWidth = 2f)
-            y += step
-        }
-        drawLine(
-            Color.White.copy(alpha = if (night) .45f else .75f),
-            Offset(size.width * .08f, size.height * .92f),
-            Offset(size.width * .88f, size.height * .08f),
-            strokeWidth = 6f,
-            cap = StrokeCap.Round,
-        )
-    }
-    drawCircle(
-        color = Color.White.copy(alpha = if (night) .55f else .9f),
-        radius = size.minDimension * .08f,
-        center = Offset(size.width * .85f, size.height * .26f),
-    )
-}
-
-@Composable
-fun GlassShapeCard(editor: HenshinGlassEditor) {
-    val style = editor.style
-    HenshinCategory {
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_blur),
-            value = style.blur.dpText(),
-            from = 0f,
-            to = GlassStyle.MAX_BLUR,
-            current = style.blur,
-            onChange = { editor.style = style.copy(blur = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_saturation),
-            value = style.saturation.timesText(),
-            from = GlassStyle.MIN_SATURATION,
-            to = 3f,
-            current = style.saturation,
-            onChange = { editor.style = style.copy(saturation = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_brightness),
-            value = style.brightness.timesText(),
-            from = -1f,
-            to = 1f,
-            current = style.brightness,
-            onChange = { editor.style = style.copy(brightness = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_contrast),
-            value = style.contrast.timesText(),
-            from = .5f,
-            to = 1.5f,
-            current = style.contrast,
-            onChange = { editor.style = style.copy(contrast = it) },
-        )
     }
 }
 
 @Composable
-fun GlassRefractionCard(editor: HenshinGlassEditor) {
-    val style = editor.style
-    HenshinCategory {
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_refraction_height),
-            value = style.refractionHeight.dpText(),
-            from = 0f,
-            to = 60f,
-            current = style.refractionHeight,
-            onChange = { editor.style = style.copy(refractionHeight = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_refraction_amount),
-            value = style.refractionAmount.dpText(),
-            from = 0f,
-            to = 80f,
-            current = style.refractionAmount,
-            onChange = { editor.style = style.copy(refractionAmount = it) },
-        )
-        GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_depth),
-            checked = style.depth,
-            onChange = { editor.style = style.copy(depth = it) },
-        )
-        GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_chromatic),
-            checked = style.chromaticAberration,
-            onChange = { editor.style = style.copy(chromaticAberration = it) },
-        )
-    }
-}
-
-@Composable
-fun GlassColorsCard(editor: HenshinGlassEditor) {
-    val style = editor.style
-    val theme = MaterialTheme.colorScheme
-    HenshinCategory {
-        GlassColorRow(
-            title = glassTitle(GlassColorField.TINT),
-            color = style.tint,
-            themeColor = theme.surface,
-            onPick = { editor.picking = GlassColorField.TINT },
-            onClear = { editor.style = style.withColor(GlassColorField.TINT, null) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_tint_opacity),
-            value = style.tintAlpha.percentText(),
-            from = 0f,
-            to = 1f,
-            current = style.tintAlpha,
-            onChange = { editor.style = style.copy(tintAlpha = it) },
-        )
-        GlassColorRow(
-            title = glassTitle(GlassColorField.SURFACE),
-            color = style.surfaceColor,
-            themeColor = theme.surface,
-            onPick = { editor.picking = GlassColorField.SURFACE },
-            onClear = { editor.style = style.withColor(GlassColorField.SURFACE, null) },
-        )
-        GlassColorRow(
-            title = glassTitle(GlassColorField.HIGHLIGHT),
-            color = style.highlightColor,
-            themeColor = Color.White,
-            onPick = { editor.picking = GlassColorField.HIGHLIGHT },
-            onClear = { editor.style = style.withColor(GlassColorField.HIGHLIGHT, null) },
-        )
-        GlassColorRow(
-            title = glassTitle(GlassColorField.BORDER),
-            color = style.borderColor,
-            themeColor = theme.outline,
-            onPick = { editor.picking = GlassColorField.BORDER },
-            onClear = { editor.style = style.withColor(GlassColorField.BORDER, null) },
-        )
-        GlassColorRow(
-            title = glassTitle(GlassColorField.SHADOW),
-            color = style.shadowColor,
-            themeColor = Color(0xFF0B1220),
-            onPick = { editor.picking = GlassColorField.SHADOW },
-            onClear = { editor.style = style.withColor(GlassColorField.SHADOW, null) },
-        )
-    }
-    GlassColorDialog(editor)
-}
-
-@Composable
-private fun GlassColorDialog(editor: HenshinGlassEditor) {
-    val field = editor.picking ?: return
-    val current = editor.style.colorOf(field)
-    var color by remember(field) { mutableStateOf(current) }
-    val fallback =
-        when (field) {
-            GlassColorField.HIGHLIGHT -> Color.White
-            GlassColorField.SHADOW -> Color(0xFF0B1220)
-            else -> MaterialTheme.colorScheme.primary
-        }
-    Dialog(onDismissRequest = { editor.picking = null }) {
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = colorResource(R.color.henshin_alert_bg),
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        ) {
-            Column(
-                Modifier.padding(20.dp).verticalScroll(rememberScrollState()),
-            ) {
-                Text(
-                    text = glassTitle(field),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                GlassColorPicker(
-                    initial = color,
-                    fallback = fallback,
-                    onChange = { color = it },
-                    modifier = Modifier.padding(top = 12.dp),
-                )
-                Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-                    GlassDialogButton(
-                        text = stringResource(R.string.henshin_glass_color_clear),
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        editor.style = editor.style.withColor(field, null)
-                        editor.picking = null
-                    }
-                    GlassDialogButton(
-                        text = stringResource(R.string.cancel),
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        editor.picking = null
-                    }
-                    GlassDialogButton(
-                        text = stringResource(android.R.string.ok),
-                        isPrimary = true,
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        editor.style = editor.style.withColor(field, color)
-                        editor.picking = null
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun GlassDialogButton(
-    text: String,
-    modifier: Modifier = Modifier,
-    isPrimary: Boolean = false,
-    onClick: () -> Unit,
+private fun Stage(
+    picture: HenshinGlassWallpaper?,
+    height: Dp,
+    content: @Composable BoxScope.(DpSize) -> Unit,
 ) {
-    Box(
-        modifier =
-            modifier.padding(horizontal = 3.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .clickable(onClick = onClick)
-                .padding(vertical = 12.dp),
-        contentAlignment = androidx.compose.ui.Alignment.Center,
+    BoxWithConstraints(
+        Modifier.fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp)
+            .height(height)
+            .clip(StageShape)
+            // It shows what the sliders say already.
+            .clearAndSetSemantics {}
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyMedium,
-            color =
-                if (isPrimary) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurface,
+        Canvas(Modifier.fillMaxSize()) { drawWallpaper(picture, size) }
+        content(DpSize(maxWidth, maxHeight))
+    }
+}
+
+/** A part of the wallpaper as large as it is on the home screen, or something colorful. */
+private fun DrawScope.drawWallpaper(picture: HenshinGlassWallpaper?, area: Size) {
+    if (picture == null) {
+        drawRect(
+            Brush.linearGradient(
+                listOf(Color(0xFF0F3B3A), Color(0xFF2E7A6B), Color(0xFFE0A458), Color(0xFF6B3FA0)),
+                start = Offset.Zero,
+                end = Offset(area.width, area.height),
+            ),
+            topLeft = Offset(-area.width, -area.height),
+            size = area * 3f,
+        )
+        return
+    }
+    val image = picture.image
+    val zoom = maxOf(1f, area.width / image.width, area.height / image.height)
+    val part = Size(area.width / zoom, area.height / zoom)
+    val left = (image.width - part.width) / 2
+    val top = picture.topOf(part.height)
+    // What lies around it is there as well, for glass that hangs over the edge.
+    translate(-left * zoom, -top * zoom) {
+        drawImage(
+            image,
+            dstSize = IntSize((image.width * zoom).roundToInt(), (image.height * zoom).roundToInt()),
         )
     }
 }
 
+/** A pane that follows the finger and gives way to it. */
 @Composable
-fun GlassLightCard(editor: HenshinGlassEditor) {
+private fun Movable(
+    start: DpOffset,
+    pane: DpSize,
+    corner: Dp,
+    stage: DpSize,
+    style: GlassStyle,
+    picture: HenshinGlassWallpaper?,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val density = LocalDensity.current
+    val room =
+        with(density) {
+            Offset(
+                (stage.width - pane.width).toPx().coerceAtLeast(0f),
+                (stage.height - pane.height).toPx().coerceAtLeast(0f),
+            )
+        }
+    fun Offset.within() = Offset(x.coerceIn(0f, room.x), y.coerceIn(0f, room.y))
+    var place by
+        remember(room) {
+            mutableStateOf(with(density) { Offset(start.x.toPx(), start.y.toPx()).within() })
+        }
+    var isPressed by remember { mutableStateOf(false) }
+    val scale by
+        animateFloatAsState(
+            if (isPressed) style.pressScale else 1f,
+            spring(
+                stiffness = style.stiffness,
+                dampingRatio = if (style.elastic) style.damping * .55f else style.damping,
+            ),
+            label = "press",
+        )
+    Pane(
+        style,
+        picture,
+        corner,
+        with(density) { stage.toSize() },
+        { place },
+        Modifier.offset { IntOffset(place.x.roundToInt(), place.y.roundToInt()) }
+            .size(pane)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .pointerInput(room) {
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    down.consume()
+                    isPressed = true
+                    try {
+                        drag(down.id) { change ->
+                            place = (place + change.position - change.previousPosition).within()
+                            change.consume()
+                        }
+                    } finally {
+                        isPressed = false
+                    }
+                }
+            },
+        content,
+    )
+}
+
+/** Glass on the wallpaper of an [area], at a [place] in it. */
+@Composable
+private fun Pane(
+    style: GlassStyle,
+    picture: HenshinGlassWallpaper?,
+    corner: Dp,
+    area: Size,
+    place: () -> Offset,
+    modifier: Modifier,
+    content: @Composable BoxScope.() -> Unit = {},
+) {
+    val placeNow by rememberUpdatedState(place)
+    val scene: DrawScope.() -> Unit =
+        remember(picture, area) {
+            { translate(-placeNow().x, -placeNow().y) { drawWallpaper(picture, area) } }
+        }
+    val shape = remember(corner) { RoundedRectangle(corner) }
+    val rim = remember { GlassRim() }
+    val milk = (style.tint?.let(::Color) ?: Color.White).copy(alpha = style.milkAlpha)
+    // The glass keeps what it has recorded of a wallpaper, also once there is another one.
+    key(picture) {
+        Box(
+            modifier.drawBackdrop(
+                backdrop = rememberCanvasBackdrop(scene),
+                shape = { shape },
+                effects = {
+                    blur(style.blur.dp.toPx())
+                    liquid(
+                        style.refractionHeight.dp.toPx(),
+                        style.refractionAmount.dp.toPx(),
+                        style.wave.dp.toPx(),
+                        depthEffect = style.depth,
+                        chromaticAberration = style.chromaticAberration,
+                    )
+                    colorControls(
+                        brightness = style.brightness,
+                        contrast = style.contrast,
+                        saturation = style.saturation,
+                    )
+                },
+                highlight = null,
+                shadow = {
+                    if (!style.shadow) null
+                    else
+                        Shadow(
+                            radius = style.shadowRadius.dp,
+                            offset = DpOffset(0.dp, style.shadowOffset.dp),
+                            color = Color(0xFF0B1220).copy(alpha = style.shadowAlpha),
+                        )
+                },
+                onDrawSurface = { drawRect(milk) },
+                onDrawFront = {
+                    drawIntoCanvas {
+                        rim.draw(
+                            it.nativeCanvas,
+                            0f,
+                            0f,
+                            size.width,
+                            size.height,
+                            corner.toPx(),
+                            style.rim,
+                            density,
+                        )
+                    }
+                },
+            )
+        ) {
+            CompositionLocalProvider(LocalContentColor provides inkOn(style, picture)) { content() }
+        }
+    }
+}
+
+/** Dark on glass that is mostly bright, or else white. */
+private fun inkOn(style: GlassStyle, picture: HenshinGlassWallpaper?): Color {
+    val behind = picture?.light ?: .4f
+    val seen = ((behind - .5f) * style.contrast + .5f + style.brightness).coerceIn(0f, 1f)
+    val tint = style.tint?.let { HenshinGlassWallpaper.lightOf(it) } ?: 1f
+    val light = seen + (tint - seen) * style.milkAlpha
+    return if (light > .58f) Dark else Color.White
+}
+
+// The presets
+
+@Composable
+fun GlassPresets(editor: HenshinGlassEditor) {
+    val area = DpSize(98.dp, 84.dp)
+    val density = LocalDensity.current
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.SpaceAround,
+    ) {
+        for (preset in listOf(GlassPreset.Liquid, GlassPreset.Vibrant, GlassPreset.Gaussian)) {
+            val isChosen = editor.base == preset
+            val accent = MaterialTheme.colorScheme.primary
+            Column(
+                Modifier.selectable(isChosen, null, null, role = Role.RadioButton) {
+                    editor.choose(preset)
+                },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(
+                    Modifier.border(
+                            2.5.dp,
+                            if (isChosen) accent else Color.Transparent,
+                            RoundedCornerShape(24.dp),
+                        )
+                        .padding(5.dp)
+                        .size(area)
+                        .clip(RoundedCornerShape(19.dp))
+                ) {
+                    val size = with(density) { area.toSize() }
+                    val place = with(density) { Offset(15.dp.toPx(), 18.dp.toPx()) }
+                    Canvas(Modifier.fillMaxSize()) { drawWallpaper(editor.picture, size) }
+                    Pane(
+                        GlassStyle.preset(preset.key),
+                        editor.picture,
+                        20.dp,
+                        size,
+                        { place },
+                        Modifier.offset(15.dp, 18.dp).size(68.dp, 48.dp),
+                    )
+                }
+                Text(
+                    stringResource(preset.label),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = if (isChosen) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (isChosen) accent else MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
+    }
+}
+
+// What can be changed
+
+@Composable
+fun GlassLook(editor: HenshinGlassEditor) {
     val style = editor.style
-    HenshinCategory {
-        GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_highlight),
-            checked = style.highlight,
-            onChange = { editor.style = style.copy(highlight = it) },
+    Column {
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_blur),
+            stringResource(R.string.henshin_glass_blur_low),
+            stringResource(R.string.henshin_glass_blur_high),
+            style.blur,
+            { editor.change(style.copy(blur = it)) },
+            to = 36f,
         )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_highlight_width),
-            value = style.highlightWidth.dpText(),
-            from = 0f,
-            to = 4f,
-            current = style.highlightWidth,
-            onChange = { editor.style = style.copy(highlightWidth = it) },
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_bend),
+            stringResource(R.string.henshin_glass_bend_low),
+            stringResource(R.string.henshin_glass_bend_high),
+            style.bend,
+            { editor.change(style.withBend(it)) },
         )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_highlight_blur),
-            value = style.highlightBlur.dpText(),
-            from = 0f,
-            to = 8f,
-            current = style.highlightBlur,
-            onChange = { editor.style = style.copy(highlightBlur = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_highlight_opacity),
-            value = style.highlightAlpha.percentText(),
-            from = 0f,
-            to = 1f,
-            current = style.highlightAlpha,
-            onChange = { editor.style = style.copy(highlightAlpha = it) },
-        )
-        GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_border),
-            checked = style.border,
-            onChange = { editor.style = style.copy(border = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_border_opacity),
-            value = style.borderAlpha.percentText(),
-            from = 0f,
-            to = 1f,
-            current = style.borderAlpha,
-            onChange = { editor.style = style.copy(borderAlpha = it) },
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_color),
+            stringResource(R.string.henshin_glass_color_low),
+            stringResource(R.string.henshin_glass_color_high),
+            style.saturation,
+            { editor.change(style.copy(saturation = it)) },
+            from = .6f,
+            to = 2.6f,
         )
     }
 }
 
+private val Tints =
+    listOf(
+        null to R.string.henshin_glass_tint_none,
+        0xFF78BEFF.toInt() to R.string.henshin_glass_tint_blue,
+        0xFF6EE1AA.toInt() to R.string.henshin_glass_tint_green,
+        0xFFFFCD6E.toInt() to R.string.henshin_glass_tint_yellow,
+        0xFFFF8C96.toInt() to R.string.henshin_glass_tint_pink,
+        0xFF14181E.toInt() to R.string.henshin_glass_tint_dark,
+    )
+
 @Composable
-fun GlassShadowCard(editor: HenshinGlassEditor) {
+fun GlassTints(editor: HenshinGlassEditor) {
+    val ring = MaterialTheme.colorScheme.primary
+    val edge = MaterialTheme.colorScheme.onSurface.copy(alpha = .16f)
+    val clear =
+        listOf(
+            colorResource(android.R.color.system_accent1_200),
+            colorResource(android.R.color.system_accent1_500),
+            colorResource(android.R.color.system_accent1_800),
+            colorResource(android.R.color.system_accent1_200),
+        )
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 14.dp).selectableGroup(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        for ((tint, title) in Tints) {
+            val isChosen = editor.style.tint == tint
+            val name = stringResource(title)
+            Box(
+                Modifier.size(48.dp)
+                    .selectable(isChosen, null, null, role = Role.RadioButton) {
+                        editor.change(editor.style.copy(tint = tint))
+                    }
+                    .border(2.5.dp, if (isChosen) ring else Color.Transparent, CircleShape)
+                    .padding(6.dp)
+                    .clip(CircleShape)
+                    .background(tint?.let { Brush.linearGradient(listOf(Color(it), Color(it))) }
+                        ?: Brush.sweepGradient(clear))
+                    .border(1.dp, edge, CircleShape)
+                    .semantics { contentDescription = name }
+            )
+        }
+    }
+}
+
+@Composable
+fun GlassTone(editor: HenshinGlassEditor) {
     val style = editor.style
-    HenshinCategory {
-        GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_shadow_enabled),
-            checked = style.shadow,
-            onChange = { editor.style = style.copy(shadow = it) },
+    Column {
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_brightness),
+            stringResource(R.string.henshin_glass_brightness_low),
+            stringResource(R.string.henshin_glass_brightness_high),
+            style.brightness,
+            { editor.change(style.copy(brightness = it)) },
+            from = -.2f,
+            to = .24f,
         )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_shadow_radius),
-            value = style.shadowRadius.dpText(),
-            from = 0f,
-            to = 40f,
-            current = style.shadowRadius,
-            onChange = { editor.style = style.copy(shadowRadius = it) },
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_contrast),
+            stringResource(R.string.henshin_glass_contrast_low),
+            stringResource(R.string.henshin_glass_contrast_high),
+            style.contrast,
+            { editor.change(style.copy(contrast = it)) },
+            from = .7f,
+            to = 1.4f,
         )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_shadow_offset),
-            value = style.shadowOffset.dpText(),
-            from = -20f,
-            to = 20f,
-            current = style.shadowOffset,
-            onChange = { editor.style = style.copy(shadowOffset = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_shadow_opacity),
-            value = style.shadowAlpha.percentText(),
-            from = 0f,
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_tint_strength),
+            stringResource(R.string.henshin_glass_tint_low),
+            stringResource(R.string.henshin_glass_tint_high),
+            style.milk,
+            { editor.change(style.copy(milk = it)) },
             to = .6f,
-            current = style.shadowAlpha,
-            onChange = { editor.style = style.copy(shadowAlpha = it) },
         )
     }
 }
 
 @Composable
-fun GlassInteractionCard(editor: HenshinGlassEditor) {
+fun GlassLight(editor: HenshinGlassEditor) {
     val style = editor.style
-    HenshinCategory {
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_press_scale),
-            value = style.pressScale.timesText(),
-            from = GlassStyle.MIN_PRESS_SCALE,
-            to = GlassStyle.MAX_PRESS_SCALE,
-            current = style.pressScale,
-            onChange = { editor.style = style.copy(pressScale = it) },
+    Column {
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_edge),
+            stringResource(R.string.henshin_glass_edge_low),
+            stringResource(R.string.henshin_glass_edge_high),
+            style.rim,
+            { editor.change(style.withRim(it)) },
         )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_press_depth),
-            value = style.pressDepth.dpText(),
-            from = 0f,
-            to = 8f,
-            current = style.pressDepth,
-            onChange = { editor.style = style.copy(pressDepth = it) },
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_shade),
+            stringResource(R.string.henshin_glass_shade_low),
+            stringResource(R.string.henshin_glass_shade_high),
+            style.shade,
+            { editor.change(style.withShade(it)) },
         )
         GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_elastic),
-            checked = style.elastic,
-            onChange = { editor.style = style.copy(elastic = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_drag),
-            value = style.dragResponsiveness.timesText(),
-            from = .2f,
-            to = 2f,
-            current = style.dragResponsiveness,
-            onChange = { editor.style = style.copy(dragResponsiveness = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_stiffness),
-            value = style.stiffness.roundToInt().toString(),
-            from = GlassStyle.MIN_STIFFNESS,
-            to = 2000f,
-            current = style.stiffness,
-            onChange = { editor.style = style.copy(stiffness = it) },
-        )
-        GlassSliderRow(
-            title = stringResource(R.string.henshin_glass_damping),
-            value = style.damping.timesText(),
-            from = .1f,
-            to = 2f,
-            current = style.damping,
-            onChange = { editor.style = style.copy(damping = it) },
-        )
-        GlassSwitchRow(
-            title = stringResource(R.string.henshin_glass_touch_highlight),
-            checked = style.touchHighlight,
-            onChange = { editor.style = style.copy(touchHighlight = it) },
+            stringResource(R.string.henshin_glass_rainbow),
+            style.chromaticAberration,
+        ) {
+            editor.change(editor.style.copy(chromaticAberration = it))
+        }
+        GlassFeelRow(
+            stringResource(R.string.henshin_glass_bounce),
+            stringResource(R.string.henshin_glass_bounce_low),
+            stringResource(R.string.henshin_glass_bounce_high),
+            style.bounce,
+            { editor.change(style.withBounce(it)) },
         )
     }
 }
