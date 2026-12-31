@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
     Copyright (C) 2021 The Android Open Source Project
 
@@ -19,7 +20,10 @@
     android:viewportWidth="24"
     android:viewportHeight="24"
     android:tint="?android:attr/colorAccent">
-  <path
-      android:fillColor="@android:color/white"
-      android:pathData="M5.41,7.59L4,9l8,8 8,-8 -1.41,-1.41L12,14.17"/>
+    <path
+        android:strokeWidth="2.4"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5 8.7L12 15.5l7-6.8" />
 </vector>

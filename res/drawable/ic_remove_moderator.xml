@@ -15,12 +15,19 @@
     limitations under the License.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-        android:width="24dp"
-        android:height="24dp"
-        android:viewportWidth="960"
-        android:viewportHeight="960"
-        android:tint="?attr/colorControlNormal">
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
     <path
         android:fillColor="@android:color/white"
-        android:pathData="M754,642L694,580Q706,548 713,513.5Q720,479 720,444L720,255L480,165L334,220L272,158L480,80L800,200L800,444Q800,495 788.5,545Q777,595 754,642ZM792,904L662,774Q624,813 577.5,839.5Q531,866 480,880Q341,845 250.5,720.5Q160,596 160,444L160,272L56,168L112,112L848,848L792,904ZM423,535Q423,535 423,535Q423,535 423,535L423,535L423,535Q423,535 423,535Q423,535 423,535ZM514,400L514,400L514,400L514,400L514,400Q514,400 514,400Q514,400 514,400ZM480,796Q515,785 547,765Q579,745 606,718L240,352L240,444Q240,565 308,664Q376,763 480,796Z"/>
+        android:fillAlpha="0.4"
+        android:pathData="M12 1.8l7.6 2.7a1.2 1.2 0 0 1 .8 1.13V11c0 5.3-3.3 9.3-8.4 11.2C6.9 20.3 3.6 16.3 3.6 11V5.63a1.2 1.2 0 0 1 .8-1.13z" />
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9.3 9.3l5.4 5.4M14.7 9.3l-5.4 5.4" />
 </vector>

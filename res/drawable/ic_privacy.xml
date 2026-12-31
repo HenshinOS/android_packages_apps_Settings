@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><!--
+<?xml version="1.0" encoding="utf-8"?>
+<!--
   ~ Copyright (C) 2025 The Android Open Source Project
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License");
@@ -13,14 +14,20 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-
-<vector
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="16dp"
     android:height="20dp"
-    android:viewportWidth="16"
-    android:viewportHeight="20">
-    <path
-        android:pathData="M8,0L0,3V9.09C0,14.14 3.41,18.85 8,20C12.59,18.85 16,14.14 16,9.09V3L8,0ZM14,9.09C14,13.09 11.45,16.79 8,17.92C4.55,16.79 2,13.1 2,9.09V4.39L8,2.14L14,4.39V9.09ZM8.93,9.77L9.5,13H6.5L7.07,9.77C6.43,9.44 6,8.77 6,8C6,6.9 6.9,6 8,6C9.1,6 10,6.9 10,8C10,8.77 9.57,9.44 8.93,9.77Z"
-        android:fillColor="@color/materialColorOnSurfaceVariant"/>
+    android:viewportWidth="24"
+    android:viewportHeight="30">
+    <group
+        android:translateX="0"
+        android:translateY="3">
+        <path
+            android:fillColor="@color/materialColorOnSurfaceVariant"
+            android:fillAlpha="0.4"
+            android:pathData="M12 1.8l7.6 2.7a1.2 1.2 0 0 1 .8 1.13V11c0 5.3-3.3 9.3-8.4 11.2C6.9 20.3 3.6 16.3 3.6 11V5.63a1.2 1.2 0 0 1 .8-1.13z" />
+        <path
+            android:fillColor="@color/materialColorOnSurfaceVariant"
+            android:pathData="M12 1.8v20.4C6.9 20.3 3.6 16.3 3.6 11V5.63a1.2 1.2 0 0 1 .8-1.13z" />
+    </group>
 </vector>

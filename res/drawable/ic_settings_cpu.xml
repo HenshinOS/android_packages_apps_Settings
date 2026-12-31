@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <!--
     Copyright (C) 2023 The Android Open Source Project
 
@@ -14,12 +15,23 @@
     limitations under the License.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-        android:width="24dp"
-        android:height="24dp"
-        android:viewportWidth="24"
-        android:viewportHeight="24"
-        android:tint="@color/battery_usage_system_icon_color">
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/battery_usage_system_icon_color">
     <path
         android:fillColor="@android:color/white"
-        android:pathData="M9,15V9H15V15ZM11,13H13V11H11ZM9,21V19H7Q6.175,19 5.588,18.413Q5,17.825 5,17V15H3V13H5V11H3V9H5V7Q5,6.175 5.588,5.588Q6.175,5 7,5H9V3H11V5H13V3H15V5H17Q17.825,5 18.413,5.588Q19,6.175 19,7V9H21V11H19V13H21V15H19V17Q19,17.825 18.413,18.413Q17.825,19 17,19H15V21H13V19H11V21ZM17,17Q17,17 17,17Q17,17 17,17V7Q17,7 17,7Q17,7 17,7H7Q7,7 7,7Q7,7 7,7V17Q7,17 7,17Q7,17 7,17ZM12,12Z"/>
+        android:fillAlpha="0.4"
+        android:pathData="M8.8 5h6.4a3.8 3.8 0 0 1 3.8 3.8v6.4a3.8 3.8 0 0 1 -3.8 3.8h-6.4a3.8 3.8 0 0 1 -3.8 -3.8v-6.4a3.8 3.8 0 0 1 3.8 -3.8z" />
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M10.7 9h2.6a1.7 1.7 0 0 1 1.7 1.7v2.6a1.7 1.7 0 0 1 -1.7 1.7h-2.6a1.7 1.7 0 0 1 -1.7 -1.7v-2.6a1.7 1.7 0 0 1 1.7 -1.7z" />
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="@android:color/white"
+        android:strokeAlpha="0.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9 1.8V5M15 1.8V5M9 19v3.2M15 19v3.2M1.8 9H5M1.8 15H5M19 9h3.2M19 15h3.2" />
 </vector>

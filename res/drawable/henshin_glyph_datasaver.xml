@@ -9,15 +9,29 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
+        android:strokeWidth="2"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.6"
+        android:strokeAlpha="0.4"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M14.6 3.1A9.3 9.3 0 1 0 20.9 9.4" />
+        android:pathData="M12 3a9 9 0 1 0 8.4 12.2" />
     <path
+        android:strokeWidth="2"
         android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M12 8.2V15.8M8.2 12H15.8" />
+        android:pathData="M20.4 15.2L16 13.4" />
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12 3v3.5" />
+    <path
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12 8.2v7.6M8.2 12h7.6" />
 </vector>
