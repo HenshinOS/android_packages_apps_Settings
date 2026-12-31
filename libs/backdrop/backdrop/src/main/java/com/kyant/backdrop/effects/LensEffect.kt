@@ -9,12 +9,14 @@ import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
+import com.kyant.backdrop.LiquidGlassShaderString
 import com.kyant.backdrop.RoundedRectRefractionShaderString
 
-/** The same as [lens] for a View or a RenderNode, which have no [BackdropEffectScope]. */
+/** The same as [liquid] for a View or a RenderNode, which have no [BackdropEffectScope]. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 class LensEffect {
-    private val shader = RuntimeShader(RoundedRectRefractionShaderString)
+    private val shader by lazy { RuntimeShader(RoundedRectRefractionShaderString) }
+    private val liquid by lazy { RuntimeShader(LiquidGlassShaderString) }
 
     /** The effect for a surface of this size in pixels, whose corners all have the same radius. */
     fun of(
@@ -23,8 +25,23 @@ class LensEffect {
         radius: Float,
         refractionHeight: Float,
         refractionAmount: Float,
+        wave: Float = 0f,
+        density: Float = 1f,
     ): RenderEffect {
         val corner = radius.coerceAtMost(minOf(width, height) / 2f)
+        if (wave > 0f) {
+            liquid.setLiquid(
+                width,
+                height,
+                padding = 0f,
+                floatArrayOf(corner, corner, corner, corner),
+                refractionHeight,
+                refractionAmount,
+                wave,
+                density,
+            )
+            return RenderEffect.createRuntimeShaderEffect(liquid, "content")
+        }
         shader.setFloatUniform("size", width, height)
         shader.setFloatUniform("offset", 0f, 0f)
         shader.setFloatUniform("cornerRadii", corner, corner, corner, corner)
