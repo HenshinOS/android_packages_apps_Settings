@@ -14,6 +14,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.StateListDrawable
@@ -154,15 +155,24 @@ class HenshinGroupDividerDecoration(private val context: Context) : RecyclerView
      * background non-null and preserving any custom non-selector backgrounds.
      */
     private fun clearStockCardFill(child: View) {
-        val bg = child.background as? StateListDrawable ?: return
-        val mutated = bg.mutate() as? StateListDrawable ?: return
-        for (idx in 0 until mutated.stateCount) {
-            val stateDrawable = mutated.getStateDrawable(idx) ?: continue
-            val layer = stateDrawable as? LayerDrawable ?: continue
-            if (layer.numberOfLayers == 0) continue
-            val shape = layer.getDrawable(0) as? GradientDrawable ?: continue
-            shape.mutate()
-            shape.setColor(Color.TRANSPARENT)
+        clearFill((child.background as? StateListDrawable ?: return).mutate())
+    }
+
+    // The background for each place in a card lists the states of its row again.
+    private fun clearFill(background: Drawable) {
+        when (background) {
+            is StateListDrawable ->
+                for (index in 0 until background.stateCount) {
+                    background.getStateDrawable(index)?.let(::clearFill)
+                }
+            is LayerDrawable -> {
+                if (background.numberOfLayers == 0) return
+                val shape = background.getDrawable(0) as? GradientDrawable ?: return
+                // Each change asks for another frame.
+                if (shape.color?.defaultColor == Color.TRANSPARENT) return
+                shape.mutate()
+                shape.setColor(Color.TRANSPARENT)
+            }
         }
     }
 
