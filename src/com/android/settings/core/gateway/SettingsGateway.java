@@ -222,6 +222,15 @@ import com.android.settings.wifi.ConfigureWifiSettings;
 import com.android.settings.wifi.WifiAPITest;
 import com.android.settings.wifi.WifiInfo;
 import com.android.settings.wifi.calling.WifiCallingDisclaimerFragment;
+import com.android.settings.system.spoofing.HideAppListSettings;
+import com.android.settings.system.spoofing.IsolationPolicySettings;
+import com.android.settings.system.spoofing.PixelPropsSettings;
+import com.android.settings.system.spoofing.PlayIntegrityFix;
+import com.android.settings.system.spoofing.PlayStoreDetachSettings;
+import com.android.settings.system.spoofing.Spoofing;
+import com.android.settings.system.spoofing.TrickyStore;
+import com.android.settings.system.spoofing.TrickyStoreAppSettings;
+import com.android.settings.system.spoofing.UserSelectedAppSpoofSettings;
 import com.android.settings.wifi.calling.WifiCallingSettings;
 import com.android.settings.wifi.details.WifiNetworkDetailsFragment;
 import com.android.settings.wifi.p2p.WifiP2pSettings;
@@ -431,6 +440,15 @@ public class SettingsGateway {
             HenshinBatterySaverFragment.class.getName(),
             HenshinButtonsFragment.class.getName(),
             HenshinRkpFragment.class.getName(),
+            Spoofing.class.getName(),
+            TrickyStore.class.getName(),
+            TrickyStoreAppSettings.class.getName(),
+            PlayIntegrityFix.class.getName(),
+            HideAppListSettings.class.getName(),
+            PlayStoreDetachSettings.class.getName(),
+            IsolationPolicySettings.class.getName(),
+            PixelPropsSettings.class.getName(),
+            UserSelectedAppSpoofSettings.class.getName(),
             HenshinProfilesFragment.class.getName(),
             BatteryInfoFragment.class.getName(),
             UserAspectRatioDetails.class.getName(),

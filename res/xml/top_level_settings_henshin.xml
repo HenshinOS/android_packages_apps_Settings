@@ -288,6 +288,15 @@
             settings:highlightableMenuKey="@string/menu_key_security"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.system.spoofing.Spoofing"
+            android:icon="@drawable/ic_settings_privacy_expressive"
+            android:key="top_level_spoofing"
+            android:order="-5"
+            android:title="@string/spoofing_title"
+            android:summary="@string/play_integrity_fix_summary"
+            settings:highlightableMenuKey="@string/menu_key_security"/>
+
+        <com.android.settings.widget.HomepagePreference
             android:key="top_level_emergency"
             android:title="@string/emergency_settings_preference_title"
             android:summary="@string/emergency_dashboard_summary"
