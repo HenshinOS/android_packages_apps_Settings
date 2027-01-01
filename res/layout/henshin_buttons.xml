@@ -45,6 +45,27 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:paddingStart="6dp"
+            android:text="@string/henshin_btn_section_sidebar"
+            android:textColor="@color/henshin_label"
+            android:textSize="13.5sp" />
+
+        <LinearLayout
+            android:id="@+id/btn_sidebar_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/henshin_aurora_card"
+            android:divider="@drawable/henshin_row_divider"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:showDividers="middle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:paddingStart="6dp"
             android:text="@string/henshin_btn_section_power"
             android:textColor="@color/henshin_label"
             android:textSize="13.5sp" />

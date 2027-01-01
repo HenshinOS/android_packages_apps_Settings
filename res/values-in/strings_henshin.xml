@@ -626,6 +626,11 @@
     <string name="henshin_rkp_diag_copied">Diagnostik disalin</string>
     <string name="henshin_rkp_error_generic">Operasi gagal</string>
     <string name="henshin_rkp_footer">Memakai HAL AIDL vendor.aosp.duckrkp dan fallback post-processor sertifikat Keystore2 saat aktif.</string>
+    <string name="henshin_btn_section_sidebar">Sidebar</string>
+    <string name="henshin_btn_sidebar">Tampilkan sidebar</string>
+    <string name="henshin_btn_sidebar_desc">Usap dari garis di tepi layar untuk membuka aplikasi sebagai jendela atau berdampingan. Tahan garisnya untuk memindahkannya.</string>
+    <string name="henshin_btn_sidebar_left">Taruh di kiri</string>
+    <string name="henshin_btn_sidebar_left_desc">Memindahkan garis ke tepi kiri layar.</string>
     <string name="henshin_btn_section_power">Tombol Daya</string>
     <string name="henshin_btn_power_torch">Tahan daya untuk senter</string>
     <string name="henshin_btn_power_torch_desc">Nyalakan/matikan senter saat menahan tombol daya ketika layar mati.</string>

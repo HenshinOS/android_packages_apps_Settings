@@ -35,6 +35,7 @@ import lineageos.providers.LineageSettings
 class HenshinButtonsFragment : InstrumentedFragment() {
 
     private lateinit var gesturesCard: LinearLayout
+    private lateinit var sidebarCard: LinearLayout
     private lateinit var powerCard: LinearLayout
     private lateinit var powerTorchSlot: LinearLayout
     private lateinit var volumeCard: LinearLayout
@@ -62,6 +63,7 @@ class HenshinButtonsFragment : InstrumentedFragment() {
         activity?.title = getString(R.string.henshin_buttons_title)
 
         gesturesCard = view.findViewById(R.id.btn_gestures_card)
+        sidebarCard = view.findViewById(R.id.btn_sidebar_card)
         powerCard = view.findViewById(R.id.btn_power_card)
         powerTorchSlot = view.findViewById(R.id.btn_power_torch_slot)
         volumeCard = view.findViewById(R.id.btn_volume_card)
@@ -176,6 +178,31 @@ class HenshinButtonsFragment : InstrumentedFragment() {
                     if (next) 1 else 0,
                 )
             }
+
+        // Sidebar Card
+        sidebarCard.removeAllViews()
+        val sidebarEnabled = Settings.Secure.getInt(cr, KEY_SIDEBAR, 1) == 1
+        addSwitchRow(
+            inflater,
+            sidebarCard,
+            R.string.henshin_btn_sidebar,
+            R.string.henshin_btn_sidebar_desc,
+            sidebarEnabled,
+        ) { next ->
+            Settings.Secure.putInt(cr, KEY_SIDEBAR, if (next) 1 else 0)
+            renderAll()
+        }
+        if (sidebarEnabled) {
+            addSwitchRow(
+                inflater,
+                sidebarCard,
+                R.string.henshin_btn_sidebar_left,
+                R.string.henshin_btn_sidebar_left_desc,
+                Settings.Secure.getInt(cr, KEY_SIDEBAR_LEFT, 0) == 1,
+            ) { next ->
+                Settings.Secure.putInt(cr, KEY_SIDEBAR_LEFT, if (next) 1 else 0)
+            }
+        }
 
         // Power Button Card
         powerTorchSlot.removeAllViews()
@@ -305,7 +332,7 @@ class HenshinButtonsFragment : InstrumentedFragment() {
 
     private fun applyLinkedGlassCards() {
         val ctx = context ?: return
-        HenshinCardMaterial.applyCards(ctx, gesturesCard, powerCard, volumeCard)
+        HenshinCardMaterial.applyCards(ctx, gesturesCard, sidebarCard, powerCard, volumeCard)
     }
 
     private fun withAlpha(color: Int, factor: Float): Int {
@@ -316,6 +343,8 @@ class HenshinButtonsFragment : InstrumentedFragment() {
     companion object {
         const val KEY_THREE_FINGER = "henshin_three_finger_screenshot"
         const val KEY_THREE_FINGER_LAND = "henshin_three_finger_screenshot_landscape"
+        const val KEY_SIDEBAR = "henshin_sidebar"
+        const val KEY_SIDEBAR_LEFT = "henshin_sidebar_left"
         const val KEY_HIDE_IME_SPACE = "henshin_hide_ime_space"
     }
 }

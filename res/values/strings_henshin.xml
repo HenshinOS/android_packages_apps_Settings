@@ -731,6 +731,11 @@
     <string name="henshin_rkp_diag_copied">Diagnostics copied</string>
     <string name="henshin_rkp_error_generic">Operation failed</string>
     <string name="henshin_rkp_footer">Uses vendor.aosp.duckrkp AIDL HAL and Keystore2 certificate post-processor fallback when active.</string>
+    <string name="henshin_btn_section_sidebar">Sidebar</string>
+    <string name="henshin_btn_sidebar">Show sidebar</string>
+    <string name="henshin_btn_sidebar_desc">Swipe in from the line at the edge of the screen to open apps in a window or side by side. Hold the line to move it.</string>
+    <string name="henshin_btn_sidebar_left">Put it on the left</string>
+    <string name="henshin_btn_sidebar_left_desc">Moves the line to the left edge of the screen.</string>
     <string name="henshin_btn_section_power">Power Button</string>
     <string name="henshin_btn_power_torch">Long-press power for torch</string>
     <string name="henshin_btn_power_torch_desc">Toggle flashlight when holding the power button while screen is off.</string>
