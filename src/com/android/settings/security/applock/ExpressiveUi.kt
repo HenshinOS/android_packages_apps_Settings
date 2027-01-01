@@ -773,7 +773,7 @@ fun ExpressiveActionRow(
                         .insetFocusRing(if (checked) shapes.checkedShape else shapes.shape)
                         .heightIn(min = 48.dp),
                     shapes = shapes,
-                    colors = ToggleButtonDefaults.filledTonalToggleButtonColors(
+                    colors = ToggleButtonDefaults.tonalToggleButtonColors(
                         checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                         checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
